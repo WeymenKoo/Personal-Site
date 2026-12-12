@@ -1,0 +1,24 @@
+{
+  "title": "SoloPix",
+  "status": "wip",
+  "statusLabel": "Ordered",
+  "year": "2026",
+  "spec": "ESP32-C3 · I²S mic · 16 RGB LEDs · 1S LiPo · 35 × 44 mm",
+  "summary": "A wristband that hears music through its own microphone and lights up on the beat: no app, no phone, no venue equipment. The beat-tracking firmware runs on a breadboard prototype; the RevA board (4 layers, 16 LEDs, USB-C charging) is ordered, with bring-up in January 2027.",
+  "cover": {
+    "src": "card.jpg",
+    "alt": "Render of two white SoloPix RevA boards, one showing the 16 LEDs on top, the other the ESP32-C3 module and USB-C on the bottom",
+    "fit": "cover"
+  },
+  "tldr": {
+    "src": "tldr.jpg",
+    "webp": "tldr.webp",
+    "alt": "Render of two white SoloPix RevA boards, one showing the 16 LEDs on top, the other the ESP32-C3 module and USB-C on the bottom"
+  },
+  "strip": [
+    { "src": "thumb-breadboard.jpg", "alt": "The breadboard prototype: ESP32-C3 dev kit, microphone and a 5 × 5 LED grid", "caption": "Prototype" },
+    { "src": "thumb-board.jpg", "alt": "Render of the RevA boards", "caption": "RevA" },
+    { "src": "thumb-concept.jpg", "alt": "Concept render of the case, lit", "caption": "Case concept" }
+  ],
+  "link": "content/projects/solopix/index.html"
+}

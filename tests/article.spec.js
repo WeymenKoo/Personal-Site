@@ -322,7 +322,7 @@ test.describe('writing an article by following the README', () => {
 /* ================================================================= */
 test.describe('the seven articles, as shipped', () => {
   let server;
-  const SLUGS = ['fc-som', 'foc-controller', 'power-board', 'avionics-2024', 'kyogre-spirit', 'dc-load', 'micromouse', 'protoboard-avionics', 'water-rocket', 'rover'];
+  const SLUGS = ['fc-som', 'foc-controller', 'vestibular-stimulator', 'solopix', 'power-board', 'avionics-2024', 'kyogre-spirit', 'dc-load', 'micromouse', 'protoboard-avionics', 'water-rocket', 'rover'];
   const url = slug => `content/projects/${slug}/index.html`;
   test.beforeAll(async () => { server = await startServer(SITE); });
   test.afterAll(async () => { await server.close(); });
