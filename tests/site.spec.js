@@ -15,7 +15,7 @@ async function open(page, url) {
   await page.evaluate(() => window.entriesReady);
   return errors;
 }
-const TITLES = ['Flight controller SoM', 'FOC motor controller', 'AeroDesign power board', 'Shadow: power distribution',
+const TITLES = ['Flight controller SoM', 'FOC motor controller', 'Vestibular stimulator', 'SoloPix', 'AeroDesign power board', 'Shadow: power distribution',
   'Kyogre and Spirit', 'DC electronic load', 'Micromouse', 'Protoboard flight computers', 'Water rocket', 'Rovers'];
 
 /* ================================================================= */
@@ -30,12 +30,12 @@ test.describe('as shipped', () => {
     expect(errors).toEqual([]);
   });
 
-  test('just a title screen and the projects: ten, in order, numbered A1..A10', async ({ page }) => {
+  test('just a title screen and the projects: twelve, in order, numbered A1..A12', async ({ page }) => {
     await open(page, server.url);
     await expect(page.locator('.hero h1')).toHaveText('Weymen Koo');
     await expect(page.locator('.proj h3')).toHaveText(TITLES);
     await expect(page.locator('.proj .no')).toHaveText(TITLES.map((_, i) => 'A' + (i + 1)));
-    await expect(page.locator('#projectCount')).toHaveText('10');
+    await expect(page.locator('#projectCount')).toHaveText('12');
     // the old tape / record / hour machinery is gone
     for (const gone of ['.tape', '.rec', '.deck', '#side-b', '#records', '.tl']) await expect(page.locator(gone)).toHaveCount(0);
   });
@@ -54,7 +54,7 @@ test.describe('as shipped', () => {
       await expect(cards.nth(i)).toHaveAttribute('href', /^content\/projects\/[a-z0-9-]+\/index\.html$/);
       await expect(cards.nth(i).locator('.more')).toBeVisible();
     }
-    await cards.nth(5).locator('.pic img').click();
+    await cards.nth(7).locator('.pic img').click();
     await expect(page).toHaveURL(/content\/projects\/dc-load\/index\.html$/);
   });
 
@@ -64,7 +64,7 @@ test.describe('as shipped', () => {
     await page.waitForFunction(() => [...document.querySelectorAll('.proj img')].every(i => i.complete && i.naturalWidth > 0));
     expect(await page.evaluate(() => [...document.querySelectorAll('.proj img')].filter(i => i.dataset.ph).length)).toBe(0);
     // the card shows the centred README / PDF picture when the project has one
-    await expect(page.locator('.proj').nth(2).locator('img')).toHaveAttribute('src', /power-board\/tldr\.jpg$/);
+    await expect(page.locator('.proj').nth(4).locator('img')).toHaveAttribute('src', /power-board\/tldr\.jpg$/);
   });
 
   test('hover lifts the card and fills the Read button', async ({ page }) => {
