@@ -2,6 +2,8 @@
   "projects": [
     "fc-som",
     "foc-controller",
+    "vestibular-stimulator",
+    "solopix",
     "power-board",
     "avionics-2024",
     "kyogre-spirit",

@@ -25,7 +25,7 @@ content/
 design/                 logo sheet + toucan.svg (the favicon)
 ```
 
-There are ten projects: `fc-som`, `foc-controller`, `power-board`,
+There are twelve projects: `fc-som`, `foc-controller`, `vestibular-stimulator`, `solopix`, `power-board`,
 `avionics-2024`, `kyogre-spirit`, `dc-load`, `micromouse`, and the three
 pre-PCB ones, `protoboard-avionics`, `water-rocket` and `rover` (written with
 `layout: gallery`). The template to
