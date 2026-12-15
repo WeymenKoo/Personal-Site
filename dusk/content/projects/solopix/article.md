@@ -9,9 +9,9 @@ layout: gallery
 
 One microphone, an ESP32-C3 and 16 LEDs. No app, no phone, no venue equipment.
 
-![Render of two white SoloPix RevA boards: the LED side and the ESP32-C3 side](cover.jpg#wide)
+![Render of the two sides of the RevA board: 16 LEDs on one, the ESP32-C3 module, buttons, cell connector and USB-C on the other](two-boards.jpg#wide)
 
-<figure class="ar-fig"><video src="case-pulse.mp4" poster="case-pulse-poster.jpg" data-ambient muted loop playsinline preload="metadata" width="540" height="674" style="display:block;width:100%;max-width:26rem;height:auto;aspect-ratio:540/674;margin:0 auto"></video><figcaption>Case concept.</figcaption></figure>
+<figure class="ar-fig"><video src="hero.mp4" poster="hero-poster.jpg" data-ambient muted loop playsinline preload="metadata" width="720" height="900" style="display:block;width:100%;max-width:28rem;height:auto;aspect-ratio:4/5;margin:0 auto"></video><figcaption>Case concept.</figcaption></figure>
 
 | | |
 |---|---|
@@ -25,8 +25,8 @@ One microphone, an ESP32-C3 and 16 LEDs. No app, no phone, no venue equipment.
 
 ## Board | RevA
 
-![RevA top: 16 LEDs and the microphone hole](render-top.jpg "Top.")
-![RevA bottom: ESP32-C3 module, buttons, charger, USB-C and cell connector](render-bottom.jpg "Bottom.")
+![Render of the RevA board, LED side up, USB-C and cell connector underneath](board.jpg "As ordered.")
+![Exploded render: lid, board, cell and case on the strap](exploded.jpg "Lid, board, cell, case.")
 
 ## Light | On the beat
 
@@ -34,8 +34,8 @@ One microphone, an ESP32-C3 and 16 LEDs. No app, no phone, no venue equipment.
 
 ## Case | Concept
 
-![Concept render: the case open, with the board and cell inside](concept-open.jpg "Open.")
-![Concept render: exploded view of the shells, board, cell and strap](concept-exploded.jpg "Exploded.")
+![Render of the case lit on its strap](case-lit.jpg "Lit.")
+![Render of the case with the lid lifted, the board inside](case-open.jpg "Open.")
 
 ## Prototype | Where it started
 
