@@ -259,20 +259,39 @@
     );
   }
 
+  /* <video data-ambient>: a short silent loop that plays itself while on screen.
+     With reduced motion it stays on its poster and gets controls instead. */
+  function ambient() {
+    var vids = document.querySelectorAll("video[data-ambient]");
+    if (!vids.length) return;
+    var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    vids.forEach(function (v) {
+      v.muted = true;
+      if (still || !("IntersectionObserver" in window)) { v.controls = true; return; }
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () { v.controls = true; }); }
+          else v.pause();
+        });
+      }, { threshold: 0.25 }).observe(v);
+    });
+  }
+
   window.articleReady = Promise.all([
-    script(ASSETS + "vendor/marked.umd.js?v=c48f4e03"),
+    script(ASSETS + "vendor/marked.umd.js?v=84704b0b"),
     get("entry.json", "json").catch(function (e) { console.error("[article]", e.message); return {}; }),
     get("article.md", "text"),
     get("sizes.json", "json").catch(function () { return {}; })
   ]).then(function (r) {
     SIZES = r[3] || {};
     build(r[1], r[2]);
+    ambient();
   }).catch(sorry).then(function () {
     /* fx.js (quote, pets, lightbox) and article.js (text-message reveal)
        read the page when they start, so they load after it's built */
-    return script(ASSETS + "fx.js?v=c48f4e03");
+    return script(ASSETS + "fx.js?v=84704b0b");
   }).then(function () {
-    return script(ASSETS + "article.js?v=c48f4e03");
+    return script(ASSETS + "article.js?v=84704b0b");
   }).then(function () {
     if (location.hash.length > 1) {
       var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));

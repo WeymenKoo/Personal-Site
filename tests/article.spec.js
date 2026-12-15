@@ -327,6 +327,25 @@ test.describe('the seven articles, as shipped', () => {
   test.beforeAll(async () => { server = await startServer(SITE); });
   test.afterAll(async () => { await server.close(); });
 
+  /* project rule: respect prefers-reduced-motion. A data-ambient loop autoplays muted; with reduced motion it waits on its poster */
+  test('ambient video loops by itself, but not with reduced motion', async ({ browser }) => {
+    for (const reducedMotion of ['no-preference', 'reduce']) {
+      const ctx = await browser.newContext({ reducedMotion });
+      const page = await ctx.newPage();
+      await openArticle(page, server.url + url('solopix'));
+      const v = page.locator('video[data-ambient]');
+      await expect(v).toHaveCount(1);
+      const s = await v.evaluate(v => ({ muted: v.muted, loop: v.loop, controls: v.controls, autoplay: v.autoplay }));
+      expect(s.muted && s.loop && !s.autoplay).toBe(true);
+      if (reducedMotion === 'reduce') {
+        await v.scrollIntoViewIfNeeded();
+        await page.waitForTimeout(500);
+        expect(await v.evaluate(v => v.paused && v.controls)).toBe(true);
+      } else expect(s.controls).toBe(false);
+      await ctx.close();
+    }
+  });
+
   test('no picture is stored sideways or upside down (no EXIF rotation tag)', () => {
     const { orientation } = require('../tools/sizes');
     const root = `${SITE}/content/projects`, turned = [];
