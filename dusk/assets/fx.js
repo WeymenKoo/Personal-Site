@@ -178,7 +178,7 @@
     ["oj", "Fresh orange juice. 100% vitamin C, 0% capacitors."],
     ["watermelon", "Watermelon juice. Mostly water, like the flux washer."],
     ["lassi", "Mango lassi. Thick enough for thermal paste. Please don't."],
-    ["boba", "Brown sugar boba from Richmond. Mind the pearls in the straw."],
+    ["boba", "Brown sugar boba from Taiwan. Mind the pearls in the straw."],
     ["solo", "Red cup. Don't ask what's in it."]
   ];
   /* The cursor can push them along the counter (sweep across a glass),
