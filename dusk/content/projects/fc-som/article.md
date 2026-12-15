@@ -12,7 +12,7 @@ The 55 × 40 mm, 8-layer module carries the MCU, two IMUs, two barometers, a mag
 
 **My role:** I led the design: the architecture, the schematic, the layout and the manufacturing release. I brought a newer member onto the board to train him. He selected the eFuse, the buck and the LDO under my review and did early routing, which I took over and finished.
 
-**Status:** Rev A. Design complete. Altium DRC clean (0 violations, 14 Nov 2026). Manufacturing files exported 15 Nov 2026. Not yet fabricated or tested.
+**Status:** Rev A ordered, December 2026. Altium DRC clean (0 violations, 30 Nov 2026). Manufacturing files exported 30 Nov 2026. Not tested yet: bring-up starts when the boards arrive.
 
 | | |
 |---|---|
@@ -144,7 +144,7 @@ The upload set is in the repository under [`jlcpcb/`](https://github.com/WeymenK
 
 ## Status
 
-Rev A. Design complete, not yet fabricated or tested. The carrier board is in development; the plan is to order the module and the carrier together.
+Rev A ordered, December 2026, together with the carrier board. Not tested yet.
 
 Bring-up plan, in order; results go here as they come in:
 
