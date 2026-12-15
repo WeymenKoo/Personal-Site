@@ -54,9 +54,9 @@ The 55 × 40 mm, 8-layer module carries the MCU, two IMUs, two barometers, a mag
 | IMU 2 | TDK ICM-42688-P | SPI5 |
 | Barometer 1 | Infineon DPS368 | SPI1 |
 | Barometer 2 | TE MS5611 | SPI5 |
-| Magnetometer | ST LIS2MDL (optional) | I2C4, 0x1E |
+| Magnetometer | ST LIS2MDL (optional) | SPI1, CS on PJ2 |
 
-Each SPI bus carries one IMU and one barometer, so a single bus failure leaves a complete IMU and barometer pair.
+Each SPI bus carries one IMU and one barometer, so a single bus failure leaves a complete IMU and barometer pair. The magnetometer also sits on SPI1; R30 (10k) pulls its CS high so it stays deselected until the MCU drives it.
 
 ### Storage
 
@@ -86,7 +86,7 @@ I/O available through J4 and J5:
 
 - 16 PWM outputs on TIM4, TIM1, TIM8 and TIM5. CH1–4 support DShot; bidirectional DShot on CH1 and CH3.
 - 8 UARTs plus USB: telemetry (with RTS/CTS), companion, GPS 1, GPS 2, ELRS/CRSF, ESC telemetry (RX only), payload, debug.
-- 4 I2C buses: internal (magnetometer, EEPROM), GNSS, airspeed/power monitor, payload. Pull-ups are on the module.
+- 4 I2C buses: internal (EEPROM), GNSS, airspeed/power monitor, payload. Pull-ups are on the module.
 - 2 CAN buses with TI TCAN3414 transceivers on the module. Termination is on the carrier.
 - 5 ADC inputs with RC filters on the module. Voltage dividers are on the carrier.
 - SBUS input, safety switch and LED, buzzer, arming output, 6 GPIO.
