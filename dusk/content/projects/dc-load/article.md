@@ -75,8 +75,8 @@ What I took from it:
 ![The DAC and the 4.096 V reference](sch-dac-reference.png "The DAC and its reference.")
 ![The voltage-sense difference amplifier and the current-sense amplifier](sch-sense.png "Voltage and current sense. The voltage amplifier is the one with the swapped resistors.")
 
-## Rev B | The next board
+## Rev B | On hold
 
-Every one of those is fixed in the design: full gate drive, four bigger MOSFETs with a blower, a voltage sense that works, and protection in hardware instead of firmware. The target is 10 A and 150 W. The schematic is done and simulated, every part is placed, and routing comes next.
+Every one of those is fixed in the design: full gate drive, four bigger MOSFETs with a blower, a voltage sense that works, and protection in hardware instead of firmware. The target is 10 A and 150 W. The schematic is done and simulated and every part is placed. The project is on hiatus, so it stops there for now.
 
 The hardware, firmware, GUI, test scripts and the full bench report are in the [repository](https://github.com/WeymenKoo/DC-Electronic-Load).
