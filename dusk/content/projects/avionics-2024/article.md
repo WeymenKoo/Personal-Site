@@ -258,7 +258,7 @@ Reference: [ISL8117A datasheet](https://www.renesas.com/en/document/dst/isl8117a
 
 ### The final schematic
 
-![The final buck converter schematic, 5 V 15 A output](sch-buck.png#wide "Buck converter, 5 V 15 A output.")
+![The final buck converter schematic, 5 V output rated 15 A](sch-buck.png#wide "Buck converter, 5 V output rated 15 A.")
 
 ## Monitoring | Sensing and input protection
 

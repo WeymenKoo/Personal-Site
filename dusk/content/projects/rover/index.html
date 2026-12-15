@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script src="../../../assets/theme.js?v=7cdcc819"></script>
+<script src="../../../assets/theme.js?v=dfb362f0"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Weymen Koo</title>
+<title>Rovers — Weymen Koo</title>
+<meta name="description" content="A six-wheel lockdown rover inspired by the Mars rovers, rebuilt once, then a four-wheel one at university.">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0d0820" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f4eefb" media="(prefers-color-scheme: light)">
@@ -12,21 +13,84 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300..800;1,300..800&family=Noto+Sans+SC:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/site.css?v=7cdcc819">
-<link rel="stylesheet" href="../../../assets/article.css?v=7cdcc819">
+<link rel="stylesheet" href="../../../assets/site.css?v=dfb362f0">
+<link rel="stylesheet" href="../../../assets/article.css?v=dfb362f0">
 </head>
 <body class="article">
 
 <!-- =====================================================================
-     NOTHING TO EDIT HERE. This page is the same in every project folder.
+     NOTHING TO EDIT HERE. This page is the same in every project folder,
+     apart from what  npm run stamp  writes into <title>, the description
+     and <main> (tools/prerender.js), so the page reads without JavaScript.
      It shows  article.md  from this folder (the write-up, in Markdown)
      under the title and status from  entry.json.
      How to write article.md: dusk/README.md, "Writing an article".
      ===================================================================== -->
 
-<main id="article"></main>
-<noscript><p style="font-family:monospace;padding:2rem">This page needs JavaScript. The write-up itself is plain text: <a href="article.md">article.md</a>.</p></noscript>
+<main id="article"><!-- prerendered by tools/prerender.js from article.md: do not edit -->
+<section id="top"><div class="ar-bar"><a href="../../../index.html#projects">← Projects</a><span class="brand">WK<span class="long"> · TOP FLOOR</span></span></div><div class="ar"><header class="ar-head"><span class="st idle">Archived</span><h1>Rovers</h1><p class="ar-sub">A six-wheel lockdown rover inspired by the Mars rovers, rebuilt once, then a four-wheel one at university.</p><p class="ar-meta"><span><b>Individual work</b></span><span>Role/ <b>CAD, 3D printing, wiring, code</b></span><span>Date/ <b>Mar 2020 – Feb 2023</b></span></p></header><p class="ar-lead">A small six-wheeled RC rover, built from a lunchbox and aluminium extrusion. It was meant to drive itself eventually, at a more laid-back pace. It let me experiment with DC motor drivers and programming. The autonomous part turned out more complex than I expected, so I put it on hold. As it stands, it's an over-engineered Arduino RC car.</p>
+<div class="ar-scroll"><table class="ar-table nohead">
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>v1 · Mar 2020</td>
+<td>Mostly 3D printed, rocker-bogie, four steering servos</td>
+</tr>
+<tr>
+<td>v2 · Mar 2021</td>
+<td>Aluminium extrusion chassis, plastic electronics box</td>
+</tr>
+<tr>
+<td>Drive</td>
+<td>DC motors on two BTS7960 drivers, Arduino</td>
+</tr>
+<tr>
+<td>Navigation</td>
+<td>GPS and magnetometer, for ArduPilot</td>
+</tr>
+<tr>
+<td>Rover 2 · 2022</td>
+<td>Four wheels, designed in SolidWorks</td>
+</tr>
+</tbody></table></div>
+</div></section><section id="mar-2020" class="ar-ch"><div class="ar"><p class="ar-kick"><b>01</b><span>Mar 2020</span></p><h2>A 90% printed rover</h2>
+<p>It was lockdown, so I drew up a rover in Fusion 360 that would be about 90% 3D printed. It was inspired by the Mars rovers. This is the project where I spent the most time with my 3D printer and with Fusion 360.</p>
+<figure class="ar-fig wide" style="--r: 1.6933207902163687;"><a class="ar-full" href="cad.jpg" title="Enlarge"><img src="cad.jpg" alt="The rover's Fusion 360 model: a box body on six wheels with rocker-bogie legs" width="1800" height="1063" loading="lazy" decoding="async" style="--ar: 1800/1063; --w: 1800px; --r: 1.6933207902163687;"></a><figcaption>The Fusion 360 model.</figcaption></figure>
+</div></section><section id="printing-it" class="ar-ch"><div class="ar"><p class="ar-kick"><b>02</b></p><h2>Printing it</h2>
+<div class="ar-grid two nat"><figure style="--r: 0.75;"><a class="ar-full" href="printer-box.jpg" title="Enlarge"><img src="printer-box.jpg" alt="A new 3D printer in its foam-lined box" width="1200" height="1600" loading="lazy" decoding="async" style="--ar: 1200/1600; --w: 1200px; --r: 0.75;"></a><figcaption>The printer, September 2019.</figcaption></figure><figure style="--r: 0.75;"><a class="ar-full" href="printer-printing.jpg" title="Enlarge"><img src="printer-printing.jpg" alt="The printer's hot end over the bed, mid-print" width="1200" height="1600" loading="lazy" decoding="async" style="--ar: 1200/1600; --w: 1200px; --r: 0.75;"></a><figcaption>Printing.</figcaption></figure></div>
+<figure class="ar-fig" style="--r: 0.5625;"><a class="ar-full" href="first-legs.jpg" title="Enlarge"><img src="first-legs.jpg" alt="Grey printed leg parts and links laid out on a desk" width="828" height="1472" loading="lazy" decoding="async" style="--ar: 828/1472; --w: 828px; --r: 0.5625;"></a><figcaption>April 2020: the first legs.</figcaption></figure>
+<div class="ar-grid two nat"><figure style="--r: 0.75;"><a class="ar-full" href="printed-body.jpg" title="Enlarge"><img src="printed-body.jpg" alt="The white printed body with grey printed legs, on a desk" width="1146" height="1528" loading="lazy" decoding="async" style="--ar: 1146/1528; --w: 1146px; --r: 0.75;"></a><figcaption>Body and legs.</figcaption></figure><figure style="--r: 0.8835078534031413;"><a class="ar-full" href="printed-body-2.jpg" title="Enlarge"><img src="printed-body-2.jpg" alt="The printed body from the other side, with a small plant behind it" width="1350" height="1528" loading="lazy" decoding="async" style="--ar: 1350/1528; --w: 1350px; --r: 0.8835078534031413;"></a><figcaption>The other side.</figcaption></figure></div>
+<div class="ar-grid many" style="--cols:4"><figure style="--r: 0.75;"><a class="ar-full" href="printed-legs.jpg" title="Enlarge"><img src="printed-legs.jpg" alt="Printed rocker-bogie legs folded against the body" width="1146" height="1528" loading="lazy" decoding="async" style="--ar: 1146/1528; --w: 1146px; --r: 0.75;"></a><figcaption>The rocker-bogie legs.</figcaption></figure><figure style="--r: 0.75;"><a class="ar-full" href="printed-legs-2.jpg" title="Enlarge"><img src="printed-legs-2.jpg" alt="The legs from above, with a yellow cable running past" width="1146" height="1528" loading="lazy" decoding="async" style="--ar: 1146/1528; --w: 1146px; --r: 0.75;"></a><figcaption>From above.</figcaption></figure><figure style="--r: 1.3333333333333333;"><a class="ar-full" href="legs-wired.jpg" title="Enlarge"><img src="legs-wired.jpg" alt="The rover's legs with servo wiring, in front of a monitor" width="1800" height="1350" loading="lazy" decoding="async" style="--ar: 1800/1350; --w: 1800px; --r: 1.3333333333333333;"></a><figcaption>Servos and wiring in.</figcaption></figure><figure style="--r: 0.75;"><a class="ar-full" href="legs-wired-2.jpg" title="Enlarge"><img src="legs-wired-2.jpg" alt="A side view of the legs with wires running to the motors" width="1146" height="1528" loading="lazy" decoding="async" style="--ar: 1146/1528; --w: 1146px; --r: 0.75;"></a><figcaption>Side view.</figcaption></figure></div>
+<div class="ar-grid two nat"><figure style="--r: 1.3333333333333333;"><a class="ar-full" href="top-drivers.jpg" title="Enlarge"><img src="top-drivers.jpg" alt="Top view: two blue motor drivers inside the white body, legs out to the sides" width="1800" height="1350" loading="lazy" decoding="async" style="--ar: 1800/1350; --w: 1800px; --r: 1.3333333333333333;"></a><figcaption>Motor drivers in the body.</figcaption></figure><figure style="--r: 1.0719895287958114;"><a class="ar-full" href="top-drivers-2.jpg" title="Enlarge"><img src="top-drivers-2.jpg" alt="Top view of the whole rover with wheels and servos" width="1638" height="1528" loading="lazy" decoding="async" style="--ar: 1638/1528; --w: 1638px; --r: 1.0719895287958114;"></a><figcaption>From above.</figcaption></figure></div>
+<div class="ar-grid two nat"><figure style="--r: 1.3333333333333333;"><a class="ar-full" href="july-side.jpg" title="Enlarge"><img src="july-side.jpg" alt="The printed rover from the side on a tiled floor, the legs and servo wiring along it" width="1600" height="1200" loading="lazy" decoding="async" style="--ar: 1600/1200; --w: 1600px; --r: 1.3333333333333333;"></a><figcaption>July 2020, side.</figcaption></figure><figure style="--r: 1.3333333333333333;"><a class="ar-full" href="july-front.jpg" title="Enlarge"><img src="july-front.jpg" alt="The printed rover from the front on a tiled floor, the white body between the legs" width="1600" height="1200" loading="lazy" decoding="async" style="--ar: 1600/1200; --w: 1600px; --r: 1.3333333333333333;"></a><figcaption>Front.</figcaption></figure></div>
+</div></section><section id="motors" class="ar-ch"><div class="ar"><p class="ar-kick"><b>03</b><span>Motors</span></p><h2>Two BTS7960s</h2>
+<p>Testing the motors with two BTS7960 motor drivers. I also changed the differential bar design, because the old one was too weak and flimsy.</p>
+<div class="ar-grid two nat"><figure style="--r: 0.56282722513089;"><a class="ar-full" href="motor-test.jpg" title="Enlarge"><img src="motor-test.jpg" alt="Wiring laid out on the desk: an Arduino, a LiPo battery and motor leads" width="860" height="1528" loading="lazy" decoding="async" style="--ar: 860/1528; --w: 860px; --r: 0.56282722513089;"></a><figcaption>Motor test.</figcaption></figure><figure style="--r: 0.75;"><a class="ar-full" href="motor-test-top.jpg" title="Enlarge"><img src="motor-test-top.jpg" alt="Top view of the rover with both BTS7960 drivers mounted inside" width="1146" height="1528" loading="lazy" decoding="async" style="--ar: 1146/1528; --w: 1146px; --r: 0.75;"></a><figcaption>Both drivers mounted.</figcaption></figure></div>
+</div></section><section id="rocker-bogie" class="ar-ch"><div class="ar"><p class="ar-kick"><b>04</b><span>Rocker-bogie</span></p><h2>Too many parts</h2>
+<p>The rover has the iconic rocker-bogie mobility system. Four servos turn the wheels so the rover can turn on the spot.</p>
+<p>I started working two part-time jobs around this time, so the project went on hold. There were other issues too. The 3D-printed mechanisms on the front and rear wheels were weak and unreliable, and the joints were wobbly. There were too many bolts and nuts, and some weren't needed. The whole thing was more complex than it should have been. I want to build things as simply as possible: the fewer moving parts the better.</p>
+<div class="ar-grid three nat"><figure style="--r: 1.3333333333333333;"><a class="ar-full" href="servos.jpg" title="Enlarge"><img src="servos.jpg" alt="The printed rover with its legs, servos and wiring" width="1800" height="1350" loading="lazy" decoding="async" style="--ar: 1800/1350; --w: 1800px; --r: 1.3333333333333333;"></a><figcaption>Servos and wiring on the legs.</figcaption></figure><figure style="--r: 0.75;"><a class="ar-full" href="servos-rc.jpg" title="Enlarge"><img src="servos-rc.jpg" alt="The rover on the desk next to its RC transmitter" width="1146" height="1528" loading="lazy" decoding="async" style="--ar: 1146/1528; --w: 1146px; --r: 0.75;"></a><figcaption>With the transmitter.</figcaption></figure><figure style="--r: 1.3333333333333333;"><a class="ar-full" href="july-desk.jpg" title="Enlarge"><img src="july-desk.jpg" alt="The printed rover on a glass desk from above at an angle, the servos and wiring on its legs" width="1600" height="1200" loading="lazy" decoding="async" style="--ar: 1600/1200; --w: 1600px; --r: 1.3333333333333333;"></a><figcaption>July 2020.</figcaption></figure></div>
+</div></section><section id="mar-2021" class="ar-ch"><div class="ar"><p class="ar-kick"><b>05</b><span>Mar 2021</span></p><h2>Aluminium rebuild</h2>
+<p>Using the same parts, I abandoned the old mobility system. It was hard to print and had too many parts, each one a potential point of failure. I bought some aluminium extrusion and made it the main chassis, which is also more durable.</p>
+<p>I used a plastic food container to house all the electronics, added LEDs and printed a bracket to hold the motors in place. Also added decals.</p>
+<div class="ar-grid many" style="--cols:3"><figure style="--r: 1.3333333333333333;"><a class="ar-full" href="v2-electronics.jpg" title="Enlarge"><img src="v2-electronics.jpg" alt="The electronics laid out in the open plastic box: motor drivers, Arduino and wiring" width="1800" height="1350" loading="lazy" decoding="async" style="--ar: 1800/1350; --w: 1800px; --r: 1.3333333333333333;"></a><figcaption>The electronics box.</figcaption></figure><figure style="--r: 0.75;"><a class="ar-full" href="v2-side.jpg" title="Enlarge"><img src="v2-side.jpg" alt="The aluminium rover from the side, with the clear box on top" width="1146" height="1528" loading="lazy" decoding="async" style="--ar: 1146/1528; --w: 1146px; --r: 0.75;"></a><figcaption>On extrusion.</figcaption></figure><figure style="--r: 0.75;"><a class="ar-full" href="v2-front.jpg" title="Enlarge"><img src="v2-front.jpg" alt="The aluminium rover from the front" width="1146" height="1528" loading="lazy" decoding="async" style="--ar: 1146/1528; --w: 1146px; --r: 0.75;"></a><figcaption>Front.</figcaption></figure><figure style="--r: 0.75;"><a class="ar-full" href="v2-wheels.jpg" title="Enlarge"><img src="v2-wheels.jpg" alt="Close-up of the wheels and motor brackets on the extrusion" width="1146" height="1528" loading="lazy" decoding="async" style="--ar: 1146/1528; --w: 1146px; --r: 0.75;"></a><figcaption>Printed motor brackets.</figcaption></figure><figure style="--r: 0.75;"><a class="ar-full" href="v2-leds.jpg" title="Enlarge"><img src="v2-leds.jpg" alt="The rover in the dark with its red LEDs on" width="1146" height="1528" loading="lazy" decoding="async" style="--ar: 1146/1528; --w: 1146px; --r: 0.75;"></a><figcaption>LEDs.</figcaption></figure><figure style="--r: 0.75;"><a class="ar-full" href="v2-box.jpg" title="Enlarge"><img src="v2-box.jpg" alt="The rover on the floor from the front, with the clear box and decals" width="1146" height="1528" loading="lazy" decoding="async" style="--ar: 1146/1528; --w: 1146px; --r: 0.75;"></a><figcaption>Decals.</figcaption></figure></div>
+</div></section><section id="gps" class="ar-ch"><div class="ar"><p class="ar-kick"><b>06</b><span>GPS</span></p><h2>Trying for autonomy</h2>
+<p>I wanted to make it autonomous with ArduPilot, so I fitted a cheap GPS and magnetometer to get its location and heading. I fried the magnetometer, though: it runs on 3.3 V, not 5 V. I took a break from the project, and as it stands it's an RC car.</p>
+<div class="ar-grid two nat"><figure style="--r: 1.3333333333333333;"><a class="ar-full" href="v2-desk.jpg" title="Enlarge"><img src="v2-desk.jpg" alt="The rover with a GPS mast, a clear electronics box and danger decals, April 2021" width="1800" height="1350" loading="lazy" decoding="async" style="--ar: 1800/1350; --w: 1800px; --r: 1.3333333333333333;"></a><figcaption>With the GPS mast, April 2021.</figcaption></figure><figure style="--r: 1.3333333333333333;"><a class="ar-full" href="v2-desk-side.jpg" title="Enlarge"><img src="v2-desk-side.jpg" alt="The same rover side-on: six wheels on the aluminium frame" width="1800" height="1350" loading="lazy" decoding="async" style="--ar: 1800/1350; --w: 1800px; --r: 1.3333333333333333;"></a><figcaption>Side-on.</figcaption></figure></div>
+<p><a href="https://www.youtube.com/watch?v=HQ-1oEVmYHU" target="_blank" rel="noopener">▸ Watch it drive on YouTube</a></p>
+</div></section><section id="2022" class="ar-ch"><div class="ar"><p class="ar-kick"><b>07</b><span>2022</span></p><h2>Rover 2: four wheels</h2>
+<p>Rover 2 got paused. I didn't see the point in it anymore, and <a href="../kyogre-spirit/index.html">AeroDesign</a> became the focus that year.</p>
+<figure class="ar-fig wide" style="--r: 1.5394736842105263;"><a class="ar-full" href="rover2-cad.jpg" title="Enlarge"><img src="rover2-cad.jpg" alt="SolidWorks model of a four-wheel rover: a box chassis with an electronics bay, a fan cover and red-hubbed wheels" width="819" height="532" loading="lazy" decoding="async" style="--ar: 819/532; --w: 819px; --r: 1.5394736842105263;"></a><figcaption>The SolidWorks model, December 2022.</figcaption></figure>
+<div class="ar-grid many" style="--cols:4"><figure style="--r: 1.3333333333333333;"><a class="ar-full" href="rover2-dorm.jpg" title="Enlarge"><img src="rover2-dorm.jpg" alt="A four-wheel rover with a white printed chassis and big treaded wheels, on a desk" width="1800" height="1350" loading="lazy" decoding="async" style="--ar: 1800/1350; --w: 1800px; --r: 1.3333333333333333;"></a><figcaption>On the desk, March 2022.</figcaption></figure><figure style="--r: 1.3333333333333333;"><a class="ar-full" href="rover2-dorm-2.jpg" title="Enlarge"><img src="rover2-dorm-2.jpg" alt="The four-wheel rover from the front, with wiring across the top" width="1800" height="1350" loading="lazy" decoding="async" style="--ar: 1800/1350; --w: 1800px; --r: 1.3333333333333333;"></a><figcaption>April 2022.</figcaption></figure><figure style="--r: 0.75;"><a class="ar-full" href="rover2-cover.jpg" title="Enlarge"><img src="rover2-cover.jpg" alt="The rover in a workshop with a light-blue printed cover over the electronics" width="1350" height="1800" loading="lazy" decoding="async" style="--ar: 1350/1800; --w: 1350px; --r: 0.75;"></a><figcaption>With its blue cover, December 2022.</figcaption></figure><figure style="--r: 0.75;"><a class="ar-full" href="rover2-rc.jpg" title="Enlarge"><img src="rover2-rc.jpg" alt="The rover on a wooden floor from above, next to its RC transmitter" width="1350" height="1800" loading="lazy" decoding="async" style="--ar: 1350/1800; --w: 1350px; --r: 0.75;"></a><figcaption>With the transmitter, December 2022.</figcaption></figure></div>
+<figure class="ar-fig"><video src="rover2-drive.mp4" poster="rover2-drive-poster.jpg" controls="" muted="" playsinline="" preload="metadata" style="width:100%;max-width:24rem;height:auto"></video><figcaption>Driving on a workshop floor, February 2023.</figcaption></figure>
+<figure class="quote liner" id="offLine"><blockquote></blockquote><figcaption></figcaption></figure><div class="ar-end"><a href="../../../index.html#projects">← Back to projects</a></div></div></section>
+<!-- /prerendered --></main>
+<noscript><p style="font-family:monospace;padding:2rem">The write-up is also plain text: <a href="article.md">article.md</a>.</p></noscript>
 
-<script src="../../../assets/article-md.js?v=7cdcc819"></script>
+<script src="../../../assets/article-md.js?v=dfb362f0"></script>
 </body>
 </html>

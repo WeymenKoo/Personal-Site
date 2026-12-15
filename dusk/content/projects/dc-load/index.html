@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script src="../../../assets/theme.js?v=7cdcc819"></script>
+<script src="../../../assets/theme.js?v=dfb362f0"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Weymen Koo</title>
+<title>DC Electronic Load — Weymen Koo</title>
+<meta name="description" content="A programmable load for testing power supplies and batteries.">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0d0820" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f4eefb" media="(prefers-color-scheme: light)">
@@ -12,21 +13,68 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300..800;1,300..800&family=Noto+Sans+SC:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/site.css?v=7cdcc819">
-<link rel="stylesheet" href="../../../assets/article.css?v=7cdcc819">
+<link rel="stylesheet" href="../../../assets/site.css?v=dfb362f0">
+<link rel="stylesheet" href="../../../assets/article.css?v=dfb362f0">
 </head>
 <body class="article">
 
 <!-- =====================================================================
-     NOTHING TO EDIT HERE. This page is the same in every project folder.
+     NOTHING TO EDIT HERE. This page is the same in every project folder,
+     apart from what  npm run stamp  writes into <title>, the description
+     and <main> (tools/prerender.js), so the page reads without JavaScript.
      It shows  article.md  from this folder (the write-up, in Markdown)
      under the title and status from  entry.json.
      How to write article.md: dusk/README.md, "Writing an article".
      ===================================================================== -->
 
-<main id="article"></main>
-<noscript><p style="font-family:monospace;padding:2rem">This page needs JavaScript. The write-up itself is plain text: <a href="article.md">article.md</a>.</p></noscript>
+<main id="article"><!-- prerendered by tools/prerender.js from article.md: do not edit -->
+<section id="top"><div class="ar-bar"><a href="../../../index.html#projects">← Projects</a><span class="brand">WK<span class="long"> · TOP FLOOR</span></span></div><div class="ar"><header class="ar-head"><span class="st idle">On hiatus</span><h1>DC Electronic Load</h1><p class="ar-sub">A programmable load for testing power supplies and batteries.</p><p class="ar-meta"><span><b>Personal project</b></span><span>Role/ <b>Design, layout, simulation</b></span><span>Date/ <b>2024 – present</b></span></p></header><p class="ar-lead">An electronic load pulls a set current from whatever you plug into it, so you can see how a power supply holds up. I built Rev A in late 2024 and finally measured it properly in November 2026.</p>
+<p><strong>Does it work?</strong> Yes, up to 1.93 A and about 36 W. The silkscreen says 10 A. The bench found why it stops short, and Rev B is designed around that.</p>
+<p><strong>Measured / not tested:</strong> measured to 1.93 A, and 10, 20 and 30 W in a 23-minute thermal run with no fan (21 Nov 2026); the ≈ 36 W continuous figure comes from the thermal model fitted to that run. Voltage readback does not work. Not tested: a stiff source such as a battery. Rev B was never built.</p>
+</div></section><section id="rev-a" class="ar-ch"><div class="ar"><p class="ar-kick"><b>01</b><span>Rev A</span></p><h2>The board</h2>
+<figure class="ar-fig wide" style="--r: 1.3333333333333333;"><a class="ar-full" href="rev-a-hero.jpg" title="Enlarge"><img src="rev-a-hero.jpg" alt="Rev A on the bench: the control board stacked on the power board, scope probes clipped on, a scope glowing behind" width="1600" height="1200" loading="lazy" decoding="async" style="--ar: 1600/1200; --w: 1600px; --r: 1.3333333333333333;"></a><figcaption>Rev A, November 2026: the control board stacked on the power board, on a heat-pipe tower heatsink.</figcaption></figure>
+<p>Two boards. The control board has a microcontroller, a DAC to set the current, and USB-C to a GUI on the laptop. The power board has two MOSFETs, each with its own op-amp loop that holds its current to the setpoint, and the heatsink burns the power off.</p>
+<div class="ar-grid two nat"><figure style="--r: 1.3333333333333333;"><a class="ar-full" href="rev-a-boards-2024.jpg" title="Enlarge"><img src="rev-a-boards-2024.jpg" alt="The Rev A power board and control board side by side on a wooden desk" width="1600" height="1200" loading="lazy" decoding="async" style="--ar: 1600/1200; --w: 1600px; --r: 1.3333333333333333;"></a><figcaption>Fresh from the fab, December 2024. Power board top, control board bottom.</figcaption></figure><figure style="--r: 0.753125;"><a class="ar-full" href="rev-a-stack-2024.jpg" title="Enlarge"><img src="rev-a-stack-2024.jpg" alt="The two boards stacked" width="1205" height="1600" loading="lazy" decoding="async" style="--ar: 1205/1600; --w: 1205px; --r: 0.753125;"></a><figcaption>Stacked, December 2024.</figcaption></figure></div>
+<div class="ar-grid two nat"><figure style="--r: 0.753125;"><a class="ar-full" href="rev-a-bench-2024.jpg" title="Enlarge"><img src="rev-a-bench-2024.jpg" alt="The boards on a CPU cooler on the bench, wired to a supply and an ST-Link" width="1205" height="1600" loading="lazy" decoding="async" style="--ar: 1205/1600; --w: 1205px; --r: 0.753125;"></a><figcaption>First bring-up, December 2024.</figcaption></figure><figure style="--r: 0.75;"><a class="ar-full" href="rev-a-closeup.jpg" title="Enlarge"><img src="rev-a-closeup.jpg" alt="Close-up of the stacked boards on the heatsink" width="1200" height="1600" loading="lazy" decoding="async" style="--ar: 1200/1600; --w: 1200px; --r: 0.75;"></a><figcaption>On the heat-pipe tower, November 2026.</figcaption></figure></div>
+</div></section><section id="nov-2026" class="ar-ch"><div class="ar"><p class="ar-kick"><b>02</b><span>Nov 2026</span></p><h2>Bench test</h2>
+<p>Almost two years later, a proper day on the bench: a scope, a bench supply as the thing being tested, a meter and a thermocouple, all run from Python scripts with a safety monitor.</p>
+<div class="ar-grid two nat"><figure style="--r: 0.75;"><a class="ar-full" href="bench-setup.jpg" title="Enlarge"><img src="bench-setup.jpg" alt="The bench: a scope, a bench supply and a meter beside the load on its heatsink" width="1200" height="1600" loading="lazy" decoding="async" style="--ar: 1200/1600; --w: 1200px; --r: 0.75;"></a><figcaption>The bench.</figcaption></figure><figure style="--r: 0.75;"><a class="ar-full" href="bench-thermocouple.jpg" title="Enlarge"><img src="bench-thermocouple.jpg" alt="A thermocouple taped to the heatsink next to the MOSFET, under a scope probe" width="900" height="1200" loading="lazy" decoding="async" style="--ar: 900/1200; --w: 900px; --r: 0.75;"></a><figcaption>A thermocouple on the heatsink, for the thermal run.</figcaption></figure></div>
+<figure class="ar-fig wide" style="--r: 1.3333333333333333;"><a class="ar-full" href="bench-probing.jpg" title="Enlarge"><img src="bench-probing.jpg" alt="A hand holding a scope probe on the board, the supply and meter behind" width="1600" height="1200" loading="lazy" decoding="async" style="--ar: 1600/1200; --w: 1600px; --r: 1.3333333333333333;"></a><figcaption>Probing the gates.</figcaption></figure>
+<div class="ar-stats">
+<div><b>1.93 A</b><span>the most it will pull</span></div>
+<div><b>36 W</b><span>continuous, no fan (thermal model)</span></div>
+<div><b>12 µs</b><span>load steps, no ringing</span></div>
+<div><b>10 mA</b><span>current readback error, worst case</span></div>
+</div><figure class="ar-fig wide" style="--r: 1.7708333333333333;"><a class="ar-full" href="bench-envelope.png" title="Enlarge"><img src="bench-envelope.png" alt="The operating envelope: current against input voltage, bounded by the on-resistance, the gate-drive ceiling and the thermal limit" width="1105" height="624" loading="lazy" decoding="async" style="--ar: 1105/624; --w: 1105px; --r: 1.7708333333333333;"></a><figcaption>What it can do: current against the voltage it's connected to.</figcaption></figure>
+<div class="ar-grid two nat"><figure style="--r: 1.1082251082251082;"><a class="ar-full" href="scope-step.png" title="Enlarge"><img src="scope-step.png" alt="Labelled scope capture of a 0.1 to 1.8 A step, with the 11.6 µs rise marked" width="1024" height="924" loading="lazy" decoding="async" style="--ar: 1024/924; --w: 1024px; --r: 1.1082251082251082;"></a><figcaption>A load step from 0.1 to 1.8 A: fast and clean, both MOSFETs tracking.</figcaption></figure><figure style="--r: 1.0365853658536586;"><a class="ar-full" href="bench-thermal.png" title="Enlarge"><img src="bench-thermal.png" alt="Heatsink temperature over a 23-minute run at 10, 20 and 30 W, with the fitted thermal model" width="1105" height="1066" loading="lazy" decoding="async" style="--ar: 1105/1066; --w: 1105px; --r: 1.0365853658536586;"></a><figcaption>The thermal run: 10, 20 and 30 W for three minutes each, no fan.</figcaption></figure></div>
+<p>It's been a working tool since: it was the load for the <a href="../power-board/index.html">AeroDesign power board's bench tests</a>.</p>
+</div></section><section id="findings" class="ar-ch"><div class="ar"><p class="ar-kick"><b>03</b><span>Findings</span></p><h2>What failed, and what I learned</h2>
+<table class="ar-fix">
+<thead><tr><th>What broke</th><th></th><th>Why, and the fix</th></tr></thead>
+<tbody>
+<tr><td>It stops at 1.93 A, not 10 A.</td><td>→</td><td>The op-amps run from a 4.096 V reference, so they can't drive the MOSFET gates any higher. Rev B gives them a 12 V rail.</td></tr>
+<tr><td>Voltage readback is stuck at 3.98 V, whatever's connected.</td><td>→</td><td>Two resistors swapped in the schematic turned the amplifier into a latch. Swap them back.</td></tr>
+<tr><td>Every setpoint reads 8 % low.</td><td>→</td><td>6.6 mΩ of copper in the return path counts as sense resistance. Found with a meter, one trace segment at a time.</td></tr>
+<tr><td>At power-up, it asked for 5.6 A before the microcontroller even started.</td><td>→</td><td>The DAC remembers its last value. Zeroed, and the firmware checks it at every boot.</td></tr>
+</tbody>
+</table><div class="ar-grid two nat"><figure style="--r: 1.6666666666666667;"><a class="ar-full" href="bench-current-ceiling.png" title="Enlarge"><img src="bench-current-ceiling.png" alt="Requested against delivered current, flattening at 1.93 A" width="910" height="546" loading="lazy" decoding="async" style="--ar: 910/546; --w: 910px; --r: 1.6666666666666667;"></a><figcaption>Ask for more, get 1.93 A.</figcaption></figure><figure style="--r: 1.2161520190023754;"><a class="ar-full" href="scope-vsen.png" title="Enlarge"><img src="scope-vsen.png" alt="Labelled scope capture of the voltage-sense output at 3.96 V with 20 V on the input" width="1024" height="842" loading="lazy" decoding="async" style="--ar: 1024/842; --w: 1024px; --r: 1.2161520190023754;"></a><figcaption>20 V in, and it should read 2.0 V. It reads 3.96.</figcaption></figure></div>
+<p>What I took from it:</p>
+<ul>
+<li><strong>Check what drives a part, not just the part.</strong> The MOSFETs were fine; the rail feeding their gates wasn't.</li>
+<li><strong>Copper is a resistor.</strong> When you're sensing in milliohms, the trace back to the connector matters as much as the shunt.</li>
+<li><strong>Know what every part does at power-up,</strong> before any code runs.</li>
+</ul>
+</div></section><section id="design" class="ar-ch"><div class="ar"><p class="ar-kick"><b>04</b><span>Design</span></p><h2>Layout and schematic</h2>
+<figure class="ar-fig wide" style="--r: 1.1018181818181818;"><a class="ar-full" href="layout-annotated.png" title="Enlarge"><img src="layout-annotated.png" alt="The e-load layout plotted from the fabrication Gerbers: the power board and the control board side by side, with nine numbered call-outs and a key" width="1515" height="1375" loading="lazy" decoding="async" style="--ar: 1515/1375; --w: 1515px; --r: 1.1018181818181818;"></a><figcaption>A power board and a control board that stack.</figcaption></figure>
+<figure class="ar-fig wide" style="--r: 3.481624758220503;"><a class="ar-full" href="sch-power-stage.png" title="Enlarge"><img src="sch-power-stage.png" alt="The power stage schematic: two op-amp loops, each driving one MOSFET with its source resistors, into a shared shunt" width="1800" height="517" loading="lazy" decoding="async" style="--ar: 1800/517; --w: 1800px; --r: 3.481624758220503;"></a><figcaption>The power stage: one op-amp loop per MOSFET. The 4.096 V supply on these op-amps is the 1.93 A ceiling.</figcaption></figure>
+<div class="ar-grid two nat"><figure style="--r: 1.4473684210526316;"><a class="ar-full" href="sch-dac-reference.png" title="Enlarge"><img src="sch-dac-reference.png" alt="The DAC and the 4.096 V reference" width="1815" height="1254" loading="lazy" decoding="async" style="--ar: 1815/1254; --w: 1815px; --r: 1.4473684210526316;"></a><figcaption>The DAC and its reference.</figcaption></figure><figure style="--r: 1.603448275862069;"><a class="ar-full" href="sch-sense.png" title="Enlarge"><img src="sch-sense.png" alt="The voltage-sense difference amplifier and the current-sense amplifier" width="2046" height="1276" loading="lazy" decoding="async" style="--ar: 2046/1276; --w: 2046px; --r: 1.603448275862069;"></a><figcaption>Voltage and current sense. The voltage amplifier is the one with the swapped resistors.</figcaption></figure></div>
+</div></section><section id="rev-b" class="ar-ch"><div class="ar"><p class="ar-kick"><b>05</b><span>Rev B</span></p><h2>On hold</h2>
+<p>Every one of those is fixed in the design: full gate drive, four bigger MOSFETs with a blower, a voltage sense that works, and protection in hardware instead of firmware. The target is 10 A and 150 W. The schematic is done and every part is placed; nothing is routed or built. The project is on hiatus, so it stops there for now.</p>
+<p>The hardware, firmware, GUI, test scripts and the full bench report are in the <a href="https://github.com/WeymenKoo/DC-Electronic-Load" target="_blank" rel="noopener">repository</a>.</p>
+<figure class="quote liner" id="offLine"><blockquote></blockquote><figcaption></figcaption></figure><div class="ar-end"><a href="../../../index.html#projects">← Back to projects</a></div></div></section>
+<!-- /prerendered --></main>
+<noscript><p style="font-family:monospace;padding:2rem">The write-up is also plain text: <a href="article.md">article.md</a>.</p></noscript>
 
-<script src="../../../assets/article-md.js?v=7cdcc819"></script>
+<script src="../../../assets/article-md.js?v=dfb362f0"></script>
 </body>
 </html>

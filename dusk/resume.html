@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script src="assets/theme.js?v=7cdcc819"></script>
+<script src="assets/theme.js?v=dfb362f0"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Résumé — Weymen Koo</title>
 <meta name="description" content="Weymen Koo's work history: education, skills and experience.">
@@ -24,8 +24,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300..800;1,300..800&family=Noto+Sans+SC:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=7cdcc819">
-<link rel="stylesheet" href="assets/resume.css?v=7cdcc819">
+<link rel="stylesheet" href="assets/site.css?v=dfb362f0">
+<link rel="stylesheet" href="assets/resume.css?v=dfb362f0">
 </head>
 <body class="resume">
 
@@ -88,7 +88,7 @@
       <div class="job-top"><p class="org"><a class="org-link" href="https://ubcaerodesign.com/" target="_blank" rel="noopener">UBC AeroDesign</a></p><h3>Senior Hardware Member and Advisor</h3><span class="when">05/2025 – present</span></div>
       <ul>
         <li>Most senior member of the team; advise the avionics hardware, firmware and software work and review designs.</li>
-        <li>Lead designer of the <a href="content/projects/fc-som/index.html"><b>flight controller SoM</b></a> (STM32H757, 8 layers, 240-ball BGA, ArduPilot): architecture, schematic, layout and manufacturing release. Rev A ordered December 2026; bring-up when the boards arrive.</li>
+        <li>Lead designer of the <a href="content/projects/fc-som/index.html"><b>flight controller SoM</b></a> (STM32H757, 8 layers, 265-ball BGA, ArduPilot): architecture, schematic, layout and manufacturing release. Rev A ordered December 2026; bring-up when the boards arrive.</li>
         <li>Train newer members by bringing them onto my boards: component selection and routing under review.</li>
       </ul>
     </article>
@@ -97,7 +97,7 @@
       <div class="job-top"><p class="org"><a class="org-link" href="https://ubcaerodesign.com/" target="_blank" rel="noopener">UBC AeroDesign</a></p><h3>Avionics Lead</h3><span class="when">05/2024 – 05/2025</span></div>
       <ul>
         <li>Led avionics hardware, firmware and software (<b>about 30 members</b>, 3 subteams) for the 2024–25 autonomous aircraft; the team placed <b>6th overall</b> at SAE Aero Design 2025, Advanced Class.</li>
-        <li>Lead designer of the aircraft's <a href="content/projects/power-board/index.html"><b>power board</b></a> (5 V, 15 A, eFuse-protected, 6 layers), a clean-sheet redesign after the previous revision did not work. Directed the flight controller's design and bring-up.</li>
+        <li>Lead designer of the aircraft's <a href="content/projects/power-board/index.html"><b>power board</b></a> (5 V, rated 15 A, eFuse-protected, 6 layers), a clean-sheet redesign after the previous revision did not work. Directed the flight controller's design and bring-up.</li>
         <li>Ran technical reviews and program coordination.</li>
       </ul>
     </article>
@@ -129,7 +129,7 @@
     <article class="job">
       <div class="job-top"><p class="org"><a class="proj-link" href="content/projects/power-board/index.html">AeroDesign Power Board</a><span class="where"><a class="repo-link" href="https://github.com/WeymenKoo/AeroDesign-Power-Board" target="_blank" rel="noopener">GitHub ↗</a></span></p><h3>Lead designer</h3><span class="when">2025</span></div>
       <ul>
-        <li>6-layer board in Altium: 2S–4S LiPo to 5 V, 15 A synchronous buck (LM5146), eFuses on the input and servo output (TPS25983), servo current sense (INA240). Flown at SAE Aero Design 2025.</li>
+        <li>6-layer board in Altium: 2S–4S LiPo to a 5 V synchronous buck rated 15 A (LM5146), eFuses on the input and servo output (TPS25983), servo current sense (INA240). Flown at SAE Aero Design 2025.</li>
         <li>Bench-characterized with a scripted PSU, scope and e-load: protection thresholds <b>within 1 % of design</b>, <b>91–94 % efficient</b> at 1.9 A (load-limited); root-caused <b>3 design faults</b> (hot-plug overshoot, load dump on an eFuse trip, current-sense gain).</li>
       </ul>
     </article>
@@ -138,15 +138,15 @@
       <div class="job-top"><p class="org"><a class="proj-link" href="content/projects/foc-controller/index.html">FOC Motor Controller</a><span class="where"><a class="repo-link" href="https://github.com/WeymenKoo/FOC-Motor-Controller" target="_blank" rel="noopener">GitHub ↗</a></span></p><h3>Designer</h3><span class="when">2026</span></div>
       <ul>
         <li>6-layer KiCad board for a robot leg joint: 12S bus, 10 A RMS design target, STM32G431 + DRV8323S, 14-bit encoder, CAN-FD.</li>
-        <li>Rev 1 bench-characterized at up to 30 V and 10 A per phase with scripted scope and PSU runs: found <b>−10 V on a −7 V gate-driver pin</b> and a <b>280 A short-circuit trip</b> at the driver's power-on defaults, fixed both, and set the Rev 2 list. <b>LTspice models checked against scope captures</b>.</li>
+        <li>Rev 1 bench-characterized at up to 30 V and 10 A DC in one phase with scripted scope and PSU runs: found <b>−10 V on a −7 V gate-driver pin</b> and a <b>280 A short-circuit trip</b> at the driver's power-on defaults, fixed both, and set the Rev 2 list. <b>LTspice models checked against scope captures</b>.</li>
       </ul>
     </article>
 
     <article class="job">
       <div class="job-top"><p class="org"><a class="proj-link" href="content/projects/dc-load/index.html">DC Electronic Load</a><span class="where"><a class="repo-link" href="https://github.com/WeymenKoo/DC-Electronic-Load" target="_blank" rel="noopener">GitHub ↗</a></span></p><h3>Designer</h3><span class="when">2024 – 2026</span></div>
       <ul>
-        <li>Programmable load for testing my own converters: an STM32F103 and an MCP4725 DAC driving two IRF530s, each in its own op-amp current loop; USB-C control with a desktop GUI. Rev B (150 W, 4 × IRFP250N) placed; project on hiatus.</li>
-        <li>Bench-characterized Rev A with scripted tests: <b>11–16 µs load steps</b> with no ringing, ±7 mA calibrated setpoint, 36 W thermal limit; root-caused the <b>1.93 A ceiling</b> (gate drive capped at the 4.096 V reference) and a latched voltage-sense amplifier.</li>
+        <li>Programmable load for testing my own converters: an STM32F103 and an MCP4725 DAC driving two IRF530s, each in its own op-amp current loop; USB-C control with a desktop GUI. Rev B (150 W target, 4 × TO-247 MOSFETs) placed, not built; project on hiatus.</li>
+        <li>Bench-characterized Rev A with scripted tests: <b>11–16 µs load steps</b> with no ringing, ±7 mA calibrated setpoint, ≈ 36 W thermal limit (modelled from a 10–30 W run); root-caused the <b>1.93 A ceiling</b> (gate drive capped at the 4.096 V reference) and a latched voltage-sense amplifier.</li>
       </ul>
     </article>
   </section>
@@ -184,7 +184,7 @@
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="assets/fx.js?v=7cdcc819"></script>
-<script src="assets/depths.js?v=7cdcc819"></script>
+<script src="assets/fx.js?v=dfb362f0"></script>
+<script src="assets/depths.js?v=dfb362f0"></script>
 </body>
 </html>

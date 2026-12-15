@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script src="../../../assets/theme.js?v=7cdcc819"></script>
+<script src="../../../assets/theme.js?v=dfb362f0"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Weymen Koo</title>
+<title>Micromouse — Weymen Koo</title>
+<meta name="description" content="A small maze-solving robot, built twice.">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0d0820" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f4eefb" media="(prefers-color-scheme: light)">
@@ -12,21 +13,111 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300..800;1,300..800&family=Noto+Sans+SC:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/site.css?v=7cdcc819">
-<link rel="stylesheet" href="../../../assets/article.css?v=7cdcc819">
+<link rel="stylesheet" href="../../../assets/site.css?v=dfb362f0">
+<link rel="stylesheet" href="../../../assets/article.css?v=dfb362f0">
 </head>
 <body class="article">
 
 <!-- =====================================================================
-     NOTHING TO EDIT HERE. This page is the same in every project folder.
+     NOTHING TO EDIT HERE. This page is the same in every project folder,
+     apart from what  npm run stamp  writes into <title>, the description
+     and <main> (tools/prerender.js), so the page reads without JavaScript.
      It shows  article.md  from this folder (the write-up, in Markdown)
      under the title and status from  entry.json.
      How to write article.md: dusk/README.md, "Writing an article".
      ===================================================================== -->
 
-<main id="article"></main>
-<noscript><p style="font-family:monospace;padding:2rem">This page needs JavaScript. The write-up itself is plain text: <a href="article.md">article.md</a>.</p></noscript>
+<main id="article"><!-- prerendered by tools/prerender.js from article.md: do not edit -->
+<section id="top"><div class="ar-bar"><a href="../../../index.html#projects">← Projects</a><span class="brand">WK<span class="long"> · TOP FLOOR</span></span></div><div class="ar"><header class="ar-head"><span class="st ok">V2 built</span><h1>Micromouse</h1><p class="ar-sub">A small maze-solving robot, built twice.</p><p class="ar-meta"><span><b>Personal project</b></span><span>Role/ <b>Hardware and firmware</b></span><span>Date/ <b>2023–24</b></span></p></header><p class="ar-lead">A micromouse is a small autonomous robot that drives through a maze. This one is a single board that carries the electronics and the two motors. V1 failed; V2 fixed it.</p>
+<figure class="ar-fig wide" style="--r: 1.3333333333333333;"><a class="ar-full" href="v2-built.jpg" title="Enlarge"><img src="v2-built.jpg" alt="Micromouse V2" width="1600" height="1200" loading="lazy" decoding="async" style="--ar: 1600/1200; --w: 1600px; --r: 1.3333333333333333;"></a><figcaption>Micromouse V2, February 2024.</figcaption></figure>
+<p><strong>Status:</strong> V2 built.</p>
+</div></section><section id="v1" class="ar-ch"><div class="ar"><p class="ar-kick"><b>01</b></p><h2>V1</h2>
+<div class="ar-grid two nat"><figure style="--r: 0.753125;"><a class="ar-full" href="v1-powered.jpg" title="Enlarge"><img src="v1-powered.jpg" alt="Micromouse V1 powered" width="1205" height="1600" loading="lazy" decoding="async" style="--ar: 1205/1600; --w: 1205px; --r: 0.753125;"></a><figcaption>V1 powered from a battery, January 2024.</figcaption></figure><figure style="--r: 0.753125;"><a class="ar-full" href="v1-bare.jpg" title="Enlarge"><img src="v1-bare.jpg" alt="Micromouse V1 bare" width="1205" height="1600" loading="lazy" decoding="async" style="--ar: 1205/1600; --w: 1205px; --r: 0.753125;"></a><figcaption>V1 with its gear motors fitted.</figcaption></figure></div>
+<div class="ar-scroll"><table class="ar-table nohead">
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>MCU</td>
+<td>STM32F411CEU6, 25 MHz crystal</td>
+</tr>
+<tr>
+<td>Motor drivers</td>
+<td>2 × DRV8874 (phase / enable)</td>
+</tr>
+<tr>
+<td>Sensing</td>
+<td>LIS3DHTR accelerometer · IR emitters (2N7002 switched) and receivers</td>
+</tr>
+<tr>
+<td>Power</td>
+<td>AMS1117 and AP2112K 3.3 V</td>
+</tr>
+<tr>
+<td>USB</td>
+<td>USB-C</td>
+</tr>
+<tr>
+<td>Tools</td>
+<td>Altium Designer, STM32CubeIDE</td>
+</tr>
+</tbody></table></div>
+<p><strong>Why it failed:</strong> bad pinout. I didn't check the STM32 pinout properly and put the motor driver inputs on pins without timer channels, so the motors couldn't be driven with hardware PWM. In the V1 firmware configuration the left driver's enable is on PA4, which has no timer on the STM32F411.</p>
+</div></section><section id="v2" class="ar-ch"><div class="ar"><p class="ar-kick"><b>02</b></p><h2>V2</h2>
+<figure class="ar-fig wide" style="--r: 1.2941176470588236;"><a class="ar-full" href="sch-v2.jpg" title="Enlarge"><img src="sch-v2.jpg" alt="Micromouse V2 schematic" width="1760" height="1360" loading="lazy" decoding="async" style="--ar: 1760/1360; --w: 1760px; --r: 1.2941176470588236;"></a><figcaption>The V2 schematic, one sheet.</figcaption></figure>
+<div class="ar-scroll"><table class="ar-table nohead">
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>MCU</td>
+<td>STM32F411CEU6, 25 MHz crystal</td>
+</tr>
+<tr>
+<td>Motor driver</td>
+<td>DRV8833 (dual H-bridge); all four inputs on TIM2 channels 1 to 4</td>
+</tr>
+<tr>
+<td>Encoders</td>
+<td>Left on TIM3, right on TIM4 (encoder mode)</td>
+</tr>
+<tr>
+<td>Wall sensors</td>
+<td>4 × SFH4545 IR emitters, pulsed through 2N7002s from TIM5 · 4 × TEFT4300 phototransistors into the ADC</td>
+</tr>
+<tr>
+<td>IMU</td>
+<td>LSM6DS3TR-C, I2C</td>
+</tr>
+<tr>
+<td>Power</td>
+<td>2-pin JST-XH battery · AMS1117 5 V · AP2112K 3.3 V</td>
+</tr>
+<tr>
+<td>Other</td>
+<td>USB-C (USB CDC and DFU boot) · buzzer · RGB LED</td>
+</tr>
+<tr>
+<td>Board</td>
+<td>4 layers</td>
+</tr>
+<tr>
+<td>Tools</td>
+<td>Altium Designer, STM32CubeIDE</td>
+</tr>
+</tbody></table></div>
+<p>The firmware runs a proportional wall-centring loop at 1 kHz: it reads the left and right IR receivers, steers by their difference, and sets the two motors' PWM.</p>
+<figure><video src="v2-wall-test.mp4" poster="v2-wall-test-poster.jpg" controls="" muted="" playsinline="" preload="metadata" style="width:100%;height:auto"></video><figcaption>V2 with its IR sensors running and a metal plate held beside it as a wall, February 2024.</figcaption></figure><figure class="ar-fig" style="--r: 0.753125;"><a class="ar-full" href="v2-march.jpg" title="Enlarge"><img src="v2-march.jpg" alt="Micromouse V2 in March" width="1205" height="1600" loading="lazy" decoding="async" style="--ar: 1205/1600; --w: 1205px; --r: 0.753125;"></a><figcaption>V2 in March 2024, with larger wheels.</figcaption></figure>
+<figure class="quote liner" id="offLine"><blockquote></blockquote><figcaption></figcaption></figure><div class="ar-end"><a href="../../../index.html#projects">← Back to projects</a></div></div></section>
+<!-- /prerendered --></main>
+<noscript><p style="font-family:monospace;padding:2rem">The write-up is also plain text: <a href="article.md">article.md</a>.</p></noscript>
 
-<script src="../../../assets/article-md.js?v=7cdcc819"></script>
+<script src="../../../assets/article-md.js?v=dfb362f0"></script>
 </body>
 </html>

@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script src="../../../assets/theme.js?v=7cdcc819"></script>
+<script src="../../../assets/theme.js?v=dfb362f0"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Weymen Koo</title>
+<title>Kyogre and Spirit — Weymen Koo</title>
+<meta name="description" content="Two seasons of wings and tails for UBC AeroDesign's Advanced Class aircraft. One crash, one flight, and two shipments UPS would rather not talk about.">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0d0820" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f4eefb" media="(prefers-color-scheme: light)">
@@ -12,21 +13,74 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300..800;1,300..800&family=Noto+Sans+SC:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/site.css?v=7cdcc819">
-<link rel="stylesheet" href="../../../assets/article.css?v=7cdcc819">
+<link rel="stylesheet" href="../../../assets/site.css?v=dfb362f0">
+<link rel="stylesheet" href="../../../assets/article.css?v=dfb362f0">
 </head>
 <body class="article">
 
 <!-- =====================================================================
-     NOTHING TO EDIT HERE. This page is the same in every project folder.
+     NOTHING TO EDIT HERE. This page is the same in every project folder,
+     apart from what  npm run stamp  writes into <title>, the description
+     and <main> (tools/prerender.js), so the page reads without JavaScript.
      It shows  article.md  from this folder (the write-up, in Markdown)
      under the title and status from  entry.json.
      How to write article.md: dusk/README.md, "Writing an article".
      ===================================================================== -->
 
-<main id="article"></main>
-<noscript><p style="font-family:monospace;padding:2rem">This page needs JavaScript. The write-up itself is plain text: <a href="article.md">article.md</a>.</p></noscript>
+<main id="article"><!-- prerendered by tools/prerender.js from article.md: do not edit -->
+<section id="top"><div class="ar-bar"><a href="../../../index.html#projects">← Projects</a><span class="brand">WK<span class="long"> · TOP FLOOR</span></span></div><div class="ar"><header class="ar-head"><span class="st ok">Flown once</span><h1>Kyogre and Spirit</h1><p class="ar-sub">Two seasons of wings and tails for UBC AeroDesign's Advanced Class aircraft. One crash, one flight, and two shipments UPS would rather not talk about.</p><p class="ar-meta"><span><b>UBC AeroDesign</b></span><span>Role/ <b>Mechanical lead, lifting surfaces and aerodynamics</b></span><span>Date/ <b>2021–23</b></span></p></header><p class="ar-lead">Before I moved to the electrical side of UBC AeroDesign, I spent two seasons as mechanical lead for lifting surfaces and aerodynamics: the wings, the flaps and the tail. <em>Kyogre</em>, the blue one, was the 2021–22 plane. <em>Spirit</em>, the 2022–23 plane, was built twice.</p>
+<div class="ar-grid two land"><figure style="--r: 0.75;"><a class="ar-full" href="kyogre-test-field.jpg" title="Enlarge"><img src="kyogre-test-field.jpg" alt="Kyogre on the turf at Thunderbird Stadium, blue with red wingtips" width="1200" height="1600" loading="lazy" decoding="async" style="--ar: 1200/1600; --w: 1200px; --r: 0.75;"></a><figcaption>Kyogre, April 2022.</figcaption></figure><figure style="--r: 1.7857142857142858;"><a class="ar-full" href="spirit-final.jpg" title="Enlarge"><img src="spirit-final.jpg" alt="The second Spirit airframe on a concrete apron, in transparent red with 221 UBC on the wings" width="2000" height="1120" loading="lazy" decoding="async" style="--ar: 2000/1120; --w: 2000px; --r: 1.7857142857142858;"></a><figcaption>Spirit, second build, April 2023.</figcaption></figure></div>
+<div class="ar-scroll"><table class="ar-table nohead">
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Kyogre</td>
+<td>2021–22 · blended wing and fuselage · <code class="ar-num">119 in</code> span · aspect ratio <code class="ar-num">6.37</code> · E591 root, S1223 RTL tip, S8035 tail</td>
+</tr>
+<tr>
+<td>Spirit</td>
+<td>2022–23 · blended wing body · <code class="ar-num">120 in</code> span · S808 fuselage, S1223 inner, S1223 RTL outer, NACA 0012 tail</td>
+</tr>
+<tr>
+<td>Structure</td>
+<td>Laser-cut balsa and plywood ribs · carbon fibre spar and tail boom · MonoKote</td>
+</tr>
+<tr>
+<td>Tools</td>
+<td>XFLR5 · MATLAB · SolidWorks · AutoCAD</td>
+</tr>
+</tbody></table></div>
+</div></section><section id="drafting" class="ar-ch"><div class="ar"><p class="ar-kick"><b>01</b><span>Drafting</span></p><h2>Paper first</h2>
+<div class="ar-grid two land"><figure style="--r: 1.3864734299516908;"><a class="ar-full" href="concept-sketch-1.jpg" title="Enlarge"><img src="concept-sketch-1.jpg" alt="Notebook sketch of a high-wing aircraft with a tail boom, annotated with wing separation options and where the PADA goes" width="1148" height="828" loading="lazy" decoding="async" style="--ar: 1148/828; --w: 1148px; --r: 1.3864734299516908;"></a><figcaption>16 June 2022: a carbon tail boom and two options for where the wing splits.</figcaption></figure><figure style="--r: 1.3333333333333333;"><a class="ar-full" href="concept-sketch-2.jpg" title="Enlarge"><img src="concept-sketch-2.jpg" alt="Notebook sketch of a low-wing aircraft, annotated with notes on the landing gear, spar and tail" width="1800" height="1350" loading="lazy" decoding="async" style="--ar: 1800/1350; --w: 1800px; --r: 1.3333333333333333;"></a><figcaption>Same day, low-wing version.</figcaption></figure></div>
+<p>Neither sketch is the plane that got built: after the trade study, Spirit became a blended wing body. The single carbon tail boom and the wing that splits into sections carried over.</p>
+<figure class="ar-fig wide" style="--r: 3.1847133757961785;"><a class="ar-full" href="concept-chalkboard.jpg" title="Enlarge"><img src="concept-chalkboard.jpg" alt="A long chalkboard covered in a planform drawing of the wing, with rib positions and notes" width="2000" height="628" loading="lazy" decoding="async" style="--ar: 2000/628; --w: 2000px; --r: 3.1847133757961785;"></a><figcaption>12 November 2022: the structure, on a chalkboard.</figcaption></figure>
+<figure class="ar-fig wide" style="--r: 1.8173996175908222;"><a class="ar-full" href="concept-structure-plan.jpg" title="Enlarge"><img src="concept-structure-plan.jpg" alt="Annotated top view of Spirit's wing and tail, colour-coded by rib material, with servos, hatches, landing gear and control surfaces marked" width="1901" height="1046" loading="lazy" decoding="async" style="--ar: 1901/1046; --w: 1901px; --r: 1.8173996175908222;"></a><figcaption>The plan that came out of it. Grey: carbon fibre ribs. Orange: plywood. Brown: balsa. Green: control surfaces. Blue: servos.</figcaption></figure>
+</div></section><section id="analysis" class="ar-ch"><div class="ar"><p class="ar-kick"><b>02</b><span>Analysis</span></p><h2>XFLR5, then the design report</h2>
+<p>More than 30 low-Reynolds-number airfoils went through XFLR5. The wing and tail were then modelled in it as a whole, and those runs fed the figures in the design report.</p>
+<figure class="ar-fig wide" style="--r: 1.787593984962406;"><a class="ar-full" href="xflr5-spirit-streamlines.png" title="Enlarge"><img src="xflr5-spirit-streamlines.png" alt="XFLR5 3D view of Spirit's wing and tail with streamlines trailing behind" width="951" height="532" loading="lazy" decoding="async" style="--ar: 951/532; --w: 951px; --r: 1.787593984962406;"></a><figcaption>Spirit's wing and tail in XFLR5, November 2022.</figcaption></figure>
+<div class="ar-grid two nat"><figure style="--r: 1.3966712898751734;"><a class="ar-full" href="kyogre-mtow-ar.png" title="Enlarge"><img src="kyogre-mtow-ar.png" alt="Line chart of maximum takeoff weight against aspect ratio for four airfoils, with the E591 curve peaking at an aspect ratio of 6" width="1007" height="721" loading="lazy" decoding="async" style="--ar: 1007/721; --w: 1007px; --r: 1.3966712898751734;"></a><figcaption>Max takeoff weight against aspect ratio. The E591 peaks at 6; with the S1223 RTL at the tip, Kyogre landed on <code class="ar-num">6.37</code>.</figcaption></figure><figure style="--r: 1.1885245901639345;"><a class="ar-full" href="kyogre-lift-distribution.png" title="Enlarge"><img src="kyogre-lift-distribution.png" alt="Kyogre's spanwise lift distribution at 4 degrees, almost on top of an elliptical curve, with the wing planform drawn underneath" width="1015" height="854" loading="lazy" decoding="async" style="--ar: 1015/854; --w: 1015px; --r: 1.1885245901639345;"></a><figcaption>Lift along the span at 4°. Taper <code class="ar-num">0.36</code> and <code class="ar-num">1°</code> of twist put it almost on the ellipse.</figcaption></figure></div>
+<figure class="ar-fig wide" style="--r: 1.4657179818887451;"><a class="ar-full" href="kyogre-static-margin.png" title="Enlarge"><img src="kyogre-static-margin.png" alt="Chart of static margin against centre of gravity location for each loading condition, inside the forward and aft limits" width="1133" height="773" loading="lazy" decoding="async" style="--ar: 1133/773; --w: 1133px; --r: 1.4657179818887451;"></a><figcaption>Static margin against CG. Empty, Kyogre sits at 30.6% MAC with a 10.7% margin; the neutral point is at 41%.</figcaption></figure>
+</div></section><section id="cad" class="ar-ch"><div class="ar"><p class="ar-kick"><b>03</b><span>CAD</span></p><h2>SolidWorks, reviewed</h2>
+<p>Every rib, strap and piece of sheeting was modelled in SolidWorks, flattened to DXF and nested in AutoCAD for the laser cutter. On Spirit the wing was split between several of us, so the CAD went through marked-up reviews.</p>
+<figure class="ar-fig wide" style="--r: 1.8034265103697025;"><a class="ar-full" href="review-outer-wing.jpg" title="Enlarge"><img src="review-outer-wing.jpg" alt="Marked-up screenshots of the outer wing CAD with numbered review notes" width="2000" height="1109" loading="lazy" decoding="async" style="--ar: 2000/1109; --w: 2000px; --r: 1.8034265103697025;"></a><figcaption>Outer wing review, 10 November 2022.</figcaption></figure>
+<div class="ar-grid two nat"><figure style="--r: 1.2103559870550162;"><a class="ar-full" href="kyogre-cad-final.png" title="Enlarge"><img src="kyogre-cad-final.png" alt="CAD render of Kyogre's full airframe structure" width="374" height="309" loading="lazy" decoding="async" style="--ar: 374/309; --w: 374px; --r: 1.2103559870550162;"></a><figcaption>Kyogre, final assembly.</figcaption></figure><figure style="--r: 1.5545977011494252;"><a class="ar-full" href="spirit-cad.jpg" title="Enlarge"><img src="spirit-cad.jpg" alt="CAD render of Spirit's full airframe: blended fuselage, tapered wings, tail boom and tail" width="1082" height="696" loading="lazy" decoding="async" style="--ar: 1082/696; --w: 1082px; --r: 1.5545977011494252;"></a><figcaption>Spirit, final assembly.</figcaption></figure></div>
+</div></section><section id="build" class="ar-ch"><div class="ar"><p class="ar-kick"><b>04</b><span>Build</span></p><h2>Ribs, carbon and MonoKote</h2>
+<div class="ar-grid two"><figure style="--r: 0.75;"><a class="ar-full" href="kyogre-build-ribs.jpg" title="Enlarge"><img src="kyogre-build-ribs.jpg" alt="A set of ribs slotted onto their straps, held up by hand" width="1350" height="1800" loading="lazy" decoding="async" style="--ar: 1350/1800; --w: 1350px; --r: 0.75;"></a><figcaption>Kyogre's ribs on their straps, March 2022.</figcaption></figure><figure style="--r: 0.75;"><a class="ar-full" href="kyogre-build-wing.jpg" title="Enlarge"><img src="kyogre-build-wing.jpg" alt="One half of Kyogre's wing on a bench, covered in blue with a red tip" width="1350" height="1800" loading="lazy" decoding="async" style="--ar: 1350/1800; --w: 1350px; --r: 0.75;"></a><figcaption>26 March, 2:26 am.</figcaption></figure></div>
+<div class="ar-grid two nat"><figure style="--r: 1.3333333333333333;"><a class="ar-full" href="spirit-build-parts.jpg" title="Enlarge"><img src="spirit-build-parts.jpg" alt="A table covered in laser-cut ribs, straps and a carbon spar, with a laptop showing the CAD" width="1800" height="1350" loading="lazy" decoding="async" style="--ar: 1800/1350; --w: 1800px; --r: 1.3333333333333333;"></a><figcaption>Spirit's parts, March 2023.</figcaption></figure><figure style="--r: 0.75;"><a class="ar-full" href="spirit-build-covering.jpg" title="Enlarge"><img src="spirit-build-covering.jpg" alt="Outer wing panels on a table, covered in transparent red film, with servos being fitted" width="1350" height="1800" loading="lazy" decoding="async" style="--ar: 1350/1800; --w: 1350px; --r: 0.75;"></a><figcaption>Outer wings in red, servos going in.</figcaption></figure></div>
+</div></section><section id="fate" class="ar-ch"><div class="ar"><p class="ar-kick"><b>05</b><span>Fate</span></p><h2>One crash, one flight</h2>
+<p><strong>Kyogre</strong> crashed on a test flight on 9 April 2022. The tail clamp was loose. The analysis covered the boom in a 45° bank; it did not cover a clamp that wasn't tight. It was rebuilt, then UPS lost the shipment to Fort Worth. UBC placed 5th of 18 without a flight.</p>
+<figure class="ar-fig wide" style="--r: 1.3333333333333333;"><a class="ar-full" href="kyogre-test-after-1.jpg" title="Enlarge"><img src="kyogre-test-after-1.jpg" alt="Kyogre's wreckage on the turf: the centre section and tail, with balsa fragments around them" width="1600" height="1200" loading="lazy" decoding="async" style="--ar: 1600/1200; --w: 1600px; --r: 1.3333333333333333;"></a><figcaption>12:33 pm. Nineteen minutes after preflight.</figcaption></figure>
+<p><strong>Spirit</strong> came out at <code class="ar-num">22.92 lb</code> against a <code class="ar-num">20 lb</code> target, with the CG too far aft, so it was built again. UPS lost that one too, then delivered it late. We reached the flight line one minute before the cutoff, and UBC placed 7th of 12 without a flight.</p>
+<p>It flew once, at dusk on 15 April 2023, outside the competition rounds.</p>
+<figure class="ar-bleed" style="--r: 1.3333333333333333;"><a class="ar-full" href="spirit-flight-takeoff.jpg" title="Enlarge"><img src="spirit-flight-takeoff.jpg" alt="Spirit banking just after takeoff over a grass runway at dusk" width="1080" height="810" loading="lazy" decoding="async" style="--ar: 1080/810; --w: 1080px; --r: 1.3333333333333333;"></a><figcaption>15 April 2023, dusk.</figcaption></figure>
+<figure class="quote liner" id="offLine"><blockquote></blockquote><figcaption></figcaption></figure><div class="ar-end"><a href="../../../index.html#projects">← Back to projects</a></div></div></section>
+<!-- /prerendered --></main>
+<noscript><p style="font-family:monospace;padding:2rem">The write-up is also plain text: <a href="article.md">article.md</a>.</p></noscript>
 
-<script src="../../../assets/article-md.js?v=7cdcc819"></script>
+<script src="../../../assets/article-md.js?v=dfb362f0"></script>
 </body>
 </html>

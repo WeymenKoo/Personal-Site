@@ -10,16 +10,18 @@ An electronic load pulls a set current from whatever you plug into it, so you ca
 
 **Does it work?** Yes, up to 1.93 A and about 36 W. The silkscreen says 10 A. The bench found why it stops short, and Rev B is designed around that.
 
+**Measured / not tested:** measured to 1.93 A, and 10, 20 and 30 W in a 23-minute thermal run with no fan (21 Nov 2026); the ≈ 36 W continuous figure comes from the thermal model fitted to that run. Voltage readback does not work. Not tested: a stiff source such as a battery. Rev B was never built.
+
 ## Rev A | The board
 
 ![Rev A on the bench: the control board stacked on the power board, scope probes clipped on, a scope glowing behind](rev-a-hero.jpg#wide "Rev A, November 2026: the control board stacked on the power board, on a heat-pipe tower heatsink.")
 
 Two boards. The control board has a microcontroller, a DAC to set the current, and USB-C to a GUI on the laptop. The power board has two MOSFETs, each with its own op-amp loop that holds its current to the setpoint, and the heatsink burns the power off.
 
-![The Rev A power board and control board side by side on a wooden desk](rev-b-boards.jpg "Fresh from the fab, December 2024. Power board top, control board bottom.")
-![The two boards stacked](rev-b-stack.jpg "Stacked, December 2024.")
+![The Rev A power board and control board side by side on a wooden desk](rev-a-boards-2024.jpg "Fresh from the fab, December 2024. Power board top, control board bottom.")
+![The two boards stacked](rev-a-stack-2024.jpg "Stacked, December 2024.")
 
-![The boards on a CPU cooler on the bench, wired to a supply and an ST-Link](rev-b-bench.jpg "First bring-up, December 2024.")
+![The boards on a CPU cooler on the bench, wired to a supply and an ST-Link](rev-a-bench-2024.jpg "First bring-up, December 2024.")
 ![Close-up of the stacked boards on the heatsink](rev-a-closeup.jpg "On the heat-pipe tower, November 2026.")
 
 ## Nov 2026 | Bench test
@@ -33,7 +35,7 @@ Almost two years later, a proper day on the bench: a scope, a bench supply as th
 
 <div class="ar-stats">
 <div><b>1.93 A</b><span>the most it will pull</span></div>
-<div><b>36 W</b><span>continuous, no fan</span></div>
+<div><b>36 W</b><span>continuous, no fan (thermal model)</span></div>
 <div><b>12 µs</b><span>load steps, no ringing</span></div>
 <div><b>10 mA</b><span>current readback error, worst case</span></div>
 </div>
@@ -77,6 +79,6 @@ What I took from it:
 
 ## Rev B | On hold
 
-Every one of those is fixed in the design: full gate drive, four bigger MOSFETs with a blower, a voltage sense that works, and protection in hardware instead of firmware. The target is 10 A and 150 W. The schematic is done and simulated and every part is placed. The project is on hiatus, so it stops there for now.
+Every one of those is fixed in the design: full gate drive, four bigger MOSFETs with a blower, a voltage sense that works, and protection in hardware instead of firmware. The target is 10 A and 150 W. The schematic is done and every part is placed; nothing is routed or built. The project is on hiatus, so it stops there for now.
 
 The hardware, firmware, GUI, test scripts and the full bench report are in the [repository](https://github.com/WeymenKoo/DC-Electronic-Load).

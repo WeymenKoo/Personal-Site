@@ -4,11 +4,13 @@ subtitle: A motor controller for one joint of a cat-sized walking robot.
 date: Rev 1 · 2026
 ---
 
-70 × 70 mm, six layers, built for a 12S battery. One board drives one joint. Six of them will share the battery and talk to each other over CAN-FD.
+70 × 70 mm, six layers, designed for a 12S battery. One board drives one joint. Six of them are meant to share the battery and talk to each other over CAN-FD.
+
+**Measured / not tested:** measured at 30 V and 10 A DC in one phase, sensorless, 3000 rpm unloaded (22 Nov 2026). Not tested: the 12S bus, 10 A RMS, shaft load, the encoder, CAN-FD.
 
 ![Render of two boards on brass standoffs, one top side up and one flipped](render-pair.jpg#wide "Top and bottom, rendered in Blender from the KiCad board.")
 
-**Does it work?** On the bench, yes: at 30 V and up to 10 A per phase it spins a motor, measures its own current and shuts itself off when it should. It hasn't run on the 12S battery, at full current or under load yet, and the bench found five things Rev 2 has to fix.
+**Does it work?** On the bench, yes: at 30 V and up to 10 A DC in one phase it spins a motor, measures its own current and shuts itself off when it should. It hasn't run on the 12S battery, at full current or under load yet, and the bench found five things Rev 2 has to fix.
 
 **Who did what.** The electrical design, the bench work and the Rev 2 decisions are mine. The firmware and the bench GUI were written by Claude (Anthropic's AI model), which also ran the scripted bench tests; I reviewed its work and set the limits saved to the board.
 
@@ -21,7 +23,7 @@ date: Rev 1 · 2026
 
 | | |
 |---|---|
-| Battery | 12S lithium, `50.4 V` full |
+| Battery | 12S lithium, `50.4 V` full; `51 V` continuous limit (design) |
 | Current | `10 A` RMS per phase (design target) |
 | Brain | STM32G431 and a DRV8323S gate driver |
 | Power stage | 6 Infineon 100 V MOSFETs |
@@ -39,7 +41,7 @@ One day on the bench with a 30 V supply, a scope and a small drone motor standin
 <div class="ar-stats">
 <div><b>3000 rpm</b><span>spun with no encoder, unloaded</span></div>
 <div><b>50 / 50</b><span>clean starts without the encoder</span></div>
-<div><b>10 A</b><span>held per phase at 30 V</span></div>
+<div><b>10 A</b><span>DC, held in one phase at 30 V</span></div>
 <div><b>1–2 %</b><span>current reading, against a meter</span></div>
 </div>
 

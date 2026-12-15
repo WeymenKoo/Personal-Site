@@ -318,17 +318,25 @@ The work history is written straight into `resume.html`: education,
 skills, then one `<article class="job">` per role (company, title, dates,
 bullets).
 
-### After editing anything in assets/
+### After editing anything in assets/, an article.md or an entry.json
 
     npm run stamp
 
 This puts a fresh `?v=…` on every link to the CSS, JS and images, so a
 returning visitor's browser can't pair the new page with an old cached
 script (that shows up as a broken-looking page for ten minutes). `npm test`
-fails if you forget. Editing `article.md` or `entry.json` doesn't need it,
-but adding or changing pictures in a project folder does: it also rewrites
-that folder's `sizes.json`, so phones hold each picture's space while it
-loads instead of jumping as you scroll.
+fails if you forget. Adding or changing pictures in a project folder needs
+it too: it also rewrites that folder's `sizes.json`, so phones hold each
+picture's space while it loads instead of jumping as you scroll.
+
+It also saves every page's content into its HTML (`tools/prerender.js`), so
+the home page, the project cards and each article read without JavaScript:
+curl, link previews, crawlers. After editing an `article.md` or `entry.json`,
+run it again; `npm test` fails if a saved page is out of date.
+
+`npm run check-claims` checks the pages the way a no-JS client sees them
+against `claims.md` (every number with its label), and for names, other
+email addresses, user paths and EXIF data. CI runs it too.
 
 On phones (`html.lite`, set by `theme.js`) nothing flies or swims: the
 stars are drawn once, and the underground and sea are one still picture

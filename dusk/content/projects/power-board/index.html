@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script src="../../../assets/theme.js?v=7cdcc819"></script>
+<script src="../../../assets/theme.js?v=dfb362f0"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Weymen Koo</title>
+<title>AeroDesign Power Board — Weymen Koo</title>
+<meta name="description" content="The 5 V power board, rated 15 A, for UBC AeroDesign's 2025 Advanced Class aircraft.">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0d0820" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f4eefb" media="(prefers-color-scheme: light)">
@@ -12,21 +13,489 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300..800;1,300..800&family=Noto+Sans+SC:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/site.css?v=7cdcc819">
-<link rel="stylesheet" href="../../../assets/article.css?v=7cdcc819">
+<link rel="stylesheet" href="../../../assets/site.css?v=dfb362f0">
+<link rel="stylesheet" href="../../../assets/article.css?v=dfb362f0">
 </head>
 <body class="article">
 
 <!-- =====================================================================
-     NOTHING TO EDIT HERE. This page is the same in every project folder.
+     NOTHING TO EDIT HERE. This page is the same in every project folder,
+     apart from what  npm run stamp  writes into <title>, the description
+     and <main> (tools/prerender.js), so the page reads without JavaScript.
      It shows  article.md  from this folder (the write-up, in Markdown)
      under the title and status from  entry.json.
      How to write article.md: dusk/README.md, "Writing an article".
      ===================================================================== -->
 
-<main id="article"></main>
-<noscript><p style="font-family:monospace;padding:2rem">This page needs JavaScript. The write-up itself is plain text: <a href="article.md">article.md</a>.</p></noscript>
+<main id="article"><!-- prerendered by tools/prerender.js from article.md: do not edit -->
+<section id="top"><div class="ar-bar"><a href="../../../index.html#projects">← Projects</a><span class="brand">WK<span class="long"> · TOP FLOOR</span></span></div><div class="ar"><header class="ar-head"><span class="st ok">Flown 2025</span><h1>AeroDesign Power Board</h1><p class="ar-sub">The 5 V power board, rated 15 A, for UBC AeroDesign's 2025 Advanced Class aircraft.</p><p class="ar-meta"><span><b>UBC AeroDesign</b></span><span>Role/ <b>Lead designer: schematic, layout, bring-up</b></span><span>Date/ <b>2024–25 season</b></span></p></header><p class="ar-lead">The power board sits between the flight battery and everything else in the aircraft. It takes a 2S–4S LiPo, makes one protected 5 V rail, and distributes it to nine servo outputs, the receiver, the telemetry radio, the camera, the sensors and the flight controller, which plugs into it from above.</p>
+<figure class="ar-fig wide" style="--r: 1.7786561264822134;"><a class="ar-full" href="render-stack.jpg" title="Enlarge"><img src="render-stack.jpg" alt="Render of Flight Controller v2 seated on the power board" width="1800" height="1012" loading="lazy" decoding="async" style="--ar: 1800/1012; --w: 1800px; --r: 1.7786561264822134;"></a><figcaption>The power board with Flight Controller v2 plugged in, rendered in Blender from the Altium STEP models and Gerbers.</figcaption></figure>
+<p>I was the lead designer of this board, a clean-sheet redesign after the previous revision did not work. An AeroDesign teammate is credited on the silkscreen for groundwork from that earlier revision.</p>
+<p><strong>Status:</strong> built and flown in UBC AeroDesign's aircraft in the Advanced Class of SAE Aero Design 2025. Bench-characterised in November 2026 up to 1.9 A: the protection and regulation match the design, and three faults turned up; see <a href="#validation">Validation</a> at the end.</p>
+<p><strong>Measured / not tested:</strong> measured from 0 to 1.9 A (Nov 2026, limited by the load). Not tested: 2 to 15 A, the 17.81 A current limit, a 15 A thermal soak, a real LiPo plug-in.</p>
+<div class="ar-scroll"><table class="ar-table nohead">
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Input</td>
+<td>2S–4S LiPo; input eFuse window <code class="ar-num">5.97–24.86 V</code></td>
+</tr>
+<tr>
+<td>Output</td>
+<td>5 V, 15 A maximum (design)</td>
+</tr>
+<tr>
+<td>Buck</td>
+<td>TI LM5146 controller, 2 × AON7534 FETs, 3.3 µH, 300 kHz</td>
+</tr>
+<tr>
+<td>Protection</td>
+<td>TPS25983 eFuse on the input and on the servo output · P-channel reverse-polarity FET · TVS diodes · an ESD array on every connector</td>
+</tr>
+<tr>
+<td>Sensing</td>
+<td>Servo-rail current: INA240A2 across a 5 mΩ shunt, to the flight controller's ADC</td>
+</tr>
+<tr>
+<td>Outputs</td>
+<td>9 PWM servo channels · ELRS receiver · telemetry radio · CAN · ArduCam (SPI) · external power sensing</td>
+</tr>
+<tr>
+<td>Flight controller</td>
+<td>Plugs in through two 1 × 14, 2.54 mm headers (J12, J13)</td>
+</tr>
+<tr>
+<td>Board</td>
+<td>110 × 60 mm, 6 layers</td>
+</tr>
+<tr>
+<td>Tools</td>
+<td>Altium Designer</td>
+</tr>
+<tr>
+<td>Designers</td>
+<td>W. Koo (lead) · an AeroDesign teammate (earlier revision)</td>
+</tr>
+</tbody></table></div>
+</div></section><section id="planning" class="ar-ch"><div class="ar"><p class="ar-kick"><b>01</b><span>Planning</span></p><h2>From the chalkboard</h2>
+<p>The avionics for the 2024–25 aircraft were planned on a chalkboard first: the flight controller, the receiver, the radios, the camera and the power budget. The stack itself was sketched on paper: the flight controller sitting on 2 × 17, 2.54 mm headers above the power board.</p>
+<div class="ar-grid three nat wide"><figure style="--r: 1.3278008298755186;"><a class="ar-full" href="plan-chalkboard.jpg" title="Enlarge"><img src="plan-chalkboard.jpg" alt="The 2024–25 avionics system drawn out on a chalkboard: flight controller, receiver, radios, camera, ESC and a power budget" width="1600" height="1205" loading="lazy" decoding="async" style="--ar: 1600/1205; --w: 1600px; --r: 1.3278008298755186;"></a><figcaption>Planning the avionics on a chalkboard, 5 October 2024.</figcaption></figure><figure style="--r: 0.72875;"><a class="ar-full" href="plan-sketch.jpg" title="Enlarge"><img src="plan-sketch.jpg" alt="A pen sketch of the flight controller stacked above the power board on 2.54 mm headers" width="1166" height="1600" loading="lazy" decoding="async" style="--ar: 1166/1600; --w: 1166px; --r: 0.72875;"></a><figcaption>The stack, sketched on paper, 20 October 2024.</figcaption></figure><figure style="--r: 1.3278008298755186;"><a class="ar-full" href="bench-solder.jpg" title="Enlarge"><img src="bench-solder.jpg" alt="The assembled power board on the bench next to a roll of solder and a pair of tweezers" width="1600" height="1205" loading="lazy" decoding="async" style="--ar: 1600/1205; --w: 1600px; --r: 1.3278008298755186;"></a><figcaption>The power board on the bench, 22 March 2025.</figcaption></figure></div>
+</div></section><section id="power-flow" class="ar-ch"><div class="ar"><p class="ar-kick"><b>02</b></p><h2>Power flow</h2>
+<figure class="ar-fig wide" style="--r: 2.2598870056497176;"><a class="ar-full" href="plan-vs-built.jpg" title="Enlarge"><img src="plan-vs-built.jpg" alt="Block diagram from the top schematic sheet, with the dropped blocks crossed out in red" width="1600" height="708" loading="lazy" decoding="async" style="--ar: 1600/708; --w: 1600px; --r: 2.2598870056497176;"></a><figcaption>The block diagram on the top schematic sheet. The blocks crossed out in red were dropped from the design.</figcaption></figure>
+<p>The board as built has one path:</p>
+<ol>
+<li><strong>Input eFuse</strong> (TPS25983) with reverse-polarity protection, from the battery to <code class="ar-num">VBATT_PROT</code>.</li>
+<li><strong>LM5146 buck</strong>, from <code class="ar-num">VBATT_PROT</code> to <code class="ar-num">VBUCK_OUT</code>, 5 V.</li>
+<li><strong>Servo output eFuse</strong> (a second TPS25983) and a 5 mΩ current shunt, from <code class="ar-num">VBUCK_OUT</code> to <code class="ar-num">5V_PROT</code>.</li>
+<li><strong>Connectors</strong>: every connector on the board, servo or otherwise, is supplied from <code class="ar-num">5V_PROT</code>.</li>
+</ol>
+<p>Each stage has a power-good signal brought out to a test pad: <code class="ar-num">IPGD</code> (input eFuse), <code class="ar-num">BKPGD</code> (buck) and <code class="ar-num">OPGD</code> (output eFuse). <code class="ar-num">OPGD</code> also drives a status LED through a 2N7002.</p>
+<p>The crossed-out blocks are what the design started with: a second battery with its own input eFuse, an LM5050 ideal-diode OR between the two packs, current sensing on each battery input, and a second 5 A buck with its own ideal diode.</p>
+</div></section><section id="input-protection" class="ar-ch"><div class="ar"><p class="ar-kick"><b>03</b><span>Input protection</span></p><h2>Input eFuse and reverse polarity</h2>
+<figure class="ar-fig wide" style="--r: 2.2900763358778624;"><a class="ar-full" href="sch-2-input-efuse.jpg" title="Enlarge"><img src="sch-2-input-efuse.jpg" alt="Input eFuse schematic sheet" width="2400" height="1048" loading="lazy" decoding="async" style="--ar: 2400/1048; --w: 2400px; --r: 2.2900763358778624;"></a><figcaption>Input eFuse sheet.</figcaption></figure>
+<ul>
+<li><strong>Reverse polarity:</strong> a P-channel MOSFET (Infineon BSC030P03NS3, Q4) in the battery path. Its gate is pulled to ground through 100 kΩ and clamped by a 6 V zener.</li>
+<li><strong>Surge:</strong> a 1.5 kW TVS (38.9 V) across the battery input.</li>
+<li><strong>eFuse:</strong> TI TPS25983 (U4), set with resistor dividers and capacitors on its pins:</li>
+</ul>
+<div class="ar-scroll"><table class="ar-table">
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Undervoltage</td>
+<td>on at <code class="ar-num">5.97 V</code>, off at <code class="ar-num">5.48 V</code></td>
+</tr>
+<tr>
+<td>Overvoltage</td>
+<td>off at <code class="ar-num">24.86 V</code></td>
+</tr>
+<tr>
+<td>Current limit</td>
+<td><code class="ar-num">17.81 A</code></td>
+</tr>
+<tr>
+<td>Transient overcurrent blanking</td>
+<td><code class="ar-num">2021 µs</code></td>
+</tr>
+<tr>
+<td>Inrush</td>
+<td><code class="ar-num">0.46 A</code>, no dV/dt start-up required</td>
+</tr>
+<tr>
+<td>On a fault</td>
+<td>latches off</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>A solder jumper bypasses the eFuse. Pulling <code class="ar-num">EN/UVLO</code> below 0.8 V shuts it down.</li>
+<li>A 30 V, 5 A diode (D24) sits between the eFuse output and ground.</li>
+</ul>
+</div></section><section id="buck-converter" class="ar-ch"><div class="ar"><p class="ar-kick"><b>04</b><span>Buck converter</span></p><h2>5 V, 15 A: LM5146</h2>
+<figure class="ar-fig wide" style="--r: 2.479338842975207;"><a class="ar-full" href="sch-3-buck.jpg" title="Enlarge"><img src="sch-3-buck.jpg" alt="LM5146 buck schematic sheet" width="2400" height="968" loading="lazy" decoding="async" style="--ar: 2400/968; --w: 2400px; --r: 2.479338842975207;"></a><figcaption>LM5146 buck sheet.</figcaption></figure>
+<p>The design targets, as written on the sheet:</p>
+<div class="ar-scroll"><table class="ar-table nohead">
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Input</td>
+<td><code class="ar-num">7–30 V</code> (controller on at <code class="ar-num">6 V</code>, off at <code class="ar-num">5.5 V</code>)</td>
+</tr>
+<tr>
+<td>Output</td>
+<td><code class="ar-num">5 V</code>, <code class="ar-num">15 A</code> maximum (design)</td>
+</tr>
+<tr>
+<td>Switching frequency</td>
+<td><code class="ar-num">300 kHz</code></td>
+</tr>
+<tr>
+<td>Soft start</td>
+<td><code class="ar-num">4 ms</code></td>
+</tr>
+<tr>
+<td>Output ripple</td>
+<td><code class="ar-num">8 mV</code> peak-to-peak, with output capacitor ESR ≤ <code class="ar-num">2 mΩ</code></td>
+</tr>
+<tr>
+<td>Inductor ripple current</td>
+<td><code class="ar-num">3.7 A</code> peak-to-peak</td>
+</tr>
+<tr>
+<td>Loop crossover</td>
+<td><code class="ar-num">50 kHz</code></td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Controller:</strong> TI LM5146 (U3), synchronous, driving two AON7534 N-channel MOSFETs (Q2 high side, Q3 low side).</li>
+<li><strong>Inductor:</strong> Codaca CSBX1275-3R3M, 3.3 µH, saturating at 37 A. The sheet records the rule it was picked by: saturation current above the eFuse current limit (17.81 A).</li>
+<li><strong>Output voltage:</strong> 24.9 kΩ over 4.75 kΩ on the 0.8 V feedback pin, which sets <code class="ar-num">4.994 V</code>.</li>
+<li><strong>Capacitors:</strong> 4 × 4.7 µF ceramic on the input, 5 × 4.7 µF ceramic on the output; a 2.2 Ω + 100 nF RC across the input.</li>
+<li><strong>Compensation:</strong> a type III network (R15, C44, C46 on <code class="ar-num">COMP</code>; R16, R17, C47 on <code class="ar-num">FB</code>) for the 50 kHz crossover.</li>
+<li><strong>Light load:</strong> <code class="ar-num">SYNCIN</code> is left unconnected, so the controller runs in diode emulation (discontinuous conduction) at light load.</li>
+<li><strong>Grounds:</strong> analog ground for the IC reference and power ground for the high-current paths, joined at one net tie.</li>
+</ul>
+</div></section><section id="servo-output" class="ar-ch"><div class="ar"><p class="ar-kick"><b>05</b><span>Servo output</span></p><h2>Output eFuse and current sense</h2>
+<figure class="ar-fig wide" style="--r: 1.675977653631285;"><a class="ar-full" href="sch-4-servo-efuse.jpg" title="Enlarge"><img src="sch-4-servo-efuse.jpg" alt="Servo output eFuse and current sense schematic sheet" width="2400" height="1432" loading="lazy" decoding="async" style="--ar: 2400/1432; --w: 2400px; --r: 1.675977653631285;"></a><figcaption>Servo output eFuse and current sense sheet.</figcaption></figure>
+<p>A second TPS25983 (U1) sits between the buck and the connectors:</p>
+<div class="ar-scroll"><table class="ar-table">
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Undervoltage</td>
+<td>on at <code class="ar-num">2.99 V</code>, off at <code class="ar-num">2.74 V</code></td>
+</tr>
+<tr>
+<td>Overvoltage</td>
+<td>off at <code class="ar-num">7.93 V</code>, back on at <code class="ar-num">7.27 V</code></td>
+</tr>
+<tr>
+<td>Current limit</td>
+<td><code class="ar-num">17.81 A</code></td>
+</tr>
+<tr>
+<td>Transient overcurrent blanking</td>
+<td><code class="ar-num">2021 µs</code></td>
+</tr>
+<tr>
+<td>Inrush</td>
+<td><code class="ar-num">1.01 A</code></td>
+</tr>
+<tr>
+<td>On a fault</td>
+<td>retries 4 times, <code class="ar-num">94 ms</code> apart</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>An AON7534 (Q1) is driven from the eFuse's <code class="ar-num">DVDT/BGATE</code> pin.</li>
+<li>An SMCJ12A TVS on the buck side, a Schottky (RSX501L) from the output to ground, and 2 × 100 µF on the output.</li>
+</ul>
+<p><strong>Current sense.</strong> A 5 mΩ, 3 W shunt (R1) carries the whole servo rail. A TI INA240A2 reads it, referenced to mid-supply (2.5 V at 0 A). The sheet assumes a gain of 20 V/V; the A2 is a 50 V/V part, which the bench tests caught (see <a href="#validation">Validation</a>). The design numbers on the sheet:</p>
+<div class="ar-scroll"><table class="ar-table nohead">
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Full scale</td>
+<td><code class="ar-num">15 A</code> → <code class="ar-num">75 mV</code> across the shunt → <code class="ar-num">1.5 V</code> swing at the output</td>
+</tr>
+<tr>
+<td>Shunt loss at 15 A</td>
+<td><code class="ar-num">1.125 W</code></td>
+</tr>
+<tr>
+<td>Output</td>
+<td><code class="ar-num">SRV_Isns</code>, to the flight controller's <code class="ar-num">ADC1</code></td>
+</tr>
+</tbody></table></div>
+<p>The sheet requires a Kelvin connection from the shunt to the amplifier; it is made with two 0 Ω links (R4, R5).</p>
+</div></section><section id="connectors" class="ar-ch"><div class="ar"><p class="ar-kick"><b>06</b></p><h2>Connectors</h2>
+<figure class="ar-fig wide" style="--r: 1.6830294530154277;"><a class="ar-full" href="sch-5-connectors.jpg" title="Enlarge"><img src="sch-5-connectors.jpg" alt="Connectors schematic sheet" width="2400" height="1426" loading="lazy" decoding="async" style="--ar: 2400/1426; --w: 2400px; --r: 1.6830294530154277;"></a><figcaption>Connectors sheet.</figcaption></figure>
+<div class="ar-scroll"><table class="ar-table">
+<thead>
+<tr>
+<th>Ref</th>
+<th>Pins</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>J1–J3, J6–J8</td>
+<td>3</td>
+<td>Servo outputs, PWM 7, 8, 9, 1, 2, 3</td>
+</tr>
+<tr>
+<td>P1–P3</td>
+<td>3</td>
+<td>Header servo outputs, PWM 6, 5, 4</td>
+</tr>
+<tr>
+<td>J4</td>
+<td>4</td>
+<td>External power sensing: 5 V, <code class="ar-num">ADC_V2</code>, <code class="ar-num">ADC_I2</code>, GND</td>
+</tr>
+<tr>
+<td>J5</td>
+<td>4</td>
+<td>ELRS receiver: 5 V, TX, RX, GND</td>
+</tr>
+<tr>
+<td>J9</td>
+<td>4</td>
+<td>CAN: 5 V, CAN P, CAN N, GND</td>
+</tr>
+<tr>
+<td>J10</td>
+<td>4</td>
+<td>Telemetry radio: 5 V, TX, RX, GND</td>
+</tr>
+<tr>
+<td>J11</td>
+<td>6</td>
+<td>ArduCam: 5 V, SPI (MOSI, MISO, SCK, CS), GND</td>
+</tr>
+<tr>
+<td>J12, J13</td>
+<td>14 each</td>
+<td>Flight controller interface: PWM 1–9, CAN, UARTs, camera SPI, ADC, 5 V</td>
+</tr>
+</tbody></table></div>
+<p>Every connector has a 100 nF capacitor on its 5 V pin and a PACDN042 ESD array on its signal lines.</p>
+</div></section><section id="pcb-layout" class="ar-ch"><div class="ar"><p class="ar-kick"><b>07</b></p><h2>PCB layout</h2>
+<figure class="ar-bleed" style="--r: 1.7786561264822134;"><a class="ar-full" href="render-layers.jpg" title="Enlarge"><img src="render-layers.jpg" alt="Exploded view of the power board's six copper layers, labelled L1 to L6" width="1800" height="1012" loading="lazy" decoding="async" style="--ar: 1800/1012; --w: 1800px; --r: 1.7786561264822134;"></a><figcaption>The six copper layers, in Altium's layer colours.</figcaption></figure>
+<figure class="ar-fig wide" style="--r: 1.0922855082912761;"><a class="ar-full" href="layout-annotated.png" title="Enlarge"><img src="layout-annotated.png" alt="The power board layout plotted from the fabrication Gerbers, with ten numbered call-outs and a key" width="1515" height="1387" loading="lazy" decoding="async" style="--ar: 1515/1387; --w: 1515px; --r: 1.0922855082912761;"></a><figcaption>Power flows left to right on the top layer, from the battery pads to the 5 V output.</figcaption></figure>
+<div class="ar-scroll"><table class="ar-table">
+<thead>
+<tr>
+<th>Layer</th>
+<th>Use</th>
+<th>Copper</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>L1</td>
+<td>Power, top</td>
+<td>52.9 %</td>
+</tr>
+<tr>
+<td>L2</td>
+<td>Ground</td>
+<td>91.6 %</td>
+</tr>
+<tr>
+<td>L3</td>
+<td>Ground</td>
+<td>91.6 %</td>
+</tr>
+<tr>
+<td>L4</td>
+<td>Signal</td>
+<td>6.4 %</td>
+</tr>
+<tr>
+<td>L5</td>
+<td>Ground</td>
+<td>91.6 %</td>
+</tr>
+<tr>
+<td>L6</td>
+<td>Signal, bottom</td>
+<td>10.2 %</td>
+</tr>
+</tbody></table></div>
+<p>L2, L3 and L5 are the same solid ground pour. The battery comes in on the V+ and V− pads on one short edge; the 5 V and ground pads are on the other.</p>
+<figure class="ar-fig" style="--r: 0.5626666666666666;"><a class="ar-full" href="board-in-hand.jpg" title="Enlarge"><img src="board-in-hand.jpg" alt="The assembled power board held in a hand, top side, with the FORWARD arrow and the empty flight controller headers" width="844" height="1500" loading="lazy" decoding="async" style="--ar: 844/1500; --w: 844px; --r: 0.5626666666666666;"></a><figcaption>Assembled, 1 May 2025.</figcaption></figure>
+</div></section><section id="flight-controller-v2" class="ar-ch"><div class="ar"><p class="ar-kick"><b>08</b><span>Flight Controller v2</span></p><h2>The flight controller (not my design)</h2>
+<p>Flight Controller v2 was designed by another member of the avionics team. It is built around an STM32H723ZG, with a BNO055 IMU, a BMP390 barometer, a TCAN1042 CAN transceiver and a u-blox ZED-F9P GNSS board on top. It plugs into the power board's J12 and J13 and takes its 5 V and every servo, radio and camera signal through them.</p>
+<div class="ar-grid two nat"><figure style="--r: 0.5626666666666666;"><a class="ar-full" href="fc-on-power-board.jpg" title="Enlarge"><img src="fc-on-power-board.jpg" alt="Flight Controller v2 seated on the power board" width="844" height="1500" loading="lazy" decoding="async" style="--ar: 844/1500; --w: 844px; --r: 0.5626666666666666;"></a><figcaption>Flight Controller v2 on the power board, 4 May 2025.</figcaption></figure><figure style="--r: 0.5628571428571428;"><a class="ar-full" href="installed-2025.jpg" title="Enlarge"><img src="installed-2025.jpg" alt="The power board and flight controller installed in the fuselage, with the GNSS board on top and a telemetry radio in front" width="788" height="1400" loading="lazy" decoding="async" style="--ar: 788/1400; --w: 788px; --r: 0.5628571428571428;"></a><figcaption>Installed in the fuselage, 1 May 2025, with the ZED-F9P GNSS board and a Holybro 915 MHz telemetry radio.</figcaption></figure></div>
+</div></section><section id="rework" class="ar-ch"><div class="ar"><p class="ar-kick"><b>09</b><span>Rework</span></p><h2>The flight controller didn't fit</h2>
+<p>The connector spacing didn't match. Flight Controller v2's header rows came out narrower than the power board's J12 and J13, so the two boards couldn't plug together. Checking that the two designs mated was my job as avionics lead, and I missed it.</p>
+<p>The fix was rework, done on 22 March 2025: a strip of 2.54 mm perfboard with a header on it, soldered along one edge of the flight controller, and fine jumper wires.</p>
+<div class="ar-grid two natgrid"><figure style="--r: 0.753125;"><a class="ar-full" href="rework-fc-bottom.jpg" title="Enlarge"><img src="rework-fc-bottom.jpg" alt="The flight controller from below, with a strip of yellow-green perfboard and a header soldered along one edge, and fine red jumper wires" width="1205" height="1600" loading="lazy" decoding="async" style="--ar: 1205/1600; --w: 1205px; --r: 0.753125;"></a><figcaption>The flight controller from below: the perfboard strip along the top, and the jumper wires.</figcaption></figure><figure style="--r: 0.753125;"><a class="ar-full" href="rework-fc-top.jpg" title="Enlarge"><img src="rework-fc-top.jpg" alt="The flight controller from above, with red jumper wires along the header and pins sticking out of the side" width="1205" height="1600" loading="lazy" decoding="async" style="--ar: 1205/1600; --w: 1205px; --r: 0.753125;"></a><figcaption>From above.</figcaption></figure><figure style="--r: 0.753125;"><a class="ar-full" href="rework-fitted.jpg" title="Enlarge"><img src="rework-fitted.jpg" alt="The reworked flight controller seated on the power board" width="1205" height="1600" loading="lazy" decoding="async" style="--ar: 1205/1600; --w: 1205px; --r: 0.753125;"></a><figcaption>Seated on the power board.</figcaption></figure><figure style="--r: 0.753125;"><a class="ar-full" href="rework-stack-side.jpg" title="Enlarge"><img src="rework-stack-side.jpg" alt="The stack held up from the side, the flight controller above the power board" width="1205" height="1600" loading="lazy" decoding="async" style="--ar: 1205/1600; --w: 1205px; --r: 0.753125;"></a><figcaption>The stack from the side.</figcaption></figure></div>
+</div></section><section id="sae-aero-design-2025" class="ar-ch"><div class="ar"><p class="ar-kick"><b>10</b></p><h2>SAE Aero Design 2025</h2>
+<p>The power board and Flight Controller v2 flew in UBC AeroDesign's aircraft, number 221, in the Advanced Class of SAE Aero Design 2025.</p>
+<figure class="ar-fig wide" style="--r: 1.5050167224080269;"><a class="ar-full" href="comp-2025-launch.jpg" title="Enlarge"><img src="comp-2025-launch.jpg" alt="Team members holding aircraft 221 up before a flight" width="1800" height="1196" loading="lazy" decoding="async" style="--ar: 1800/1196; --w: 1800px; --r: 1.5050167224080269;"></a><figcaption>Aircraft 221 at SAE Aero Design 2025.</figcaption></figure>
+<figure class="ar-bleed" style="--r: 1.5050167224080269;"><a class="ar-full" href="comp-2025-flight.jpg" title="Enlarge"><img src="comp-2025-flight.jpg" alt="Aircraft 221 in flight against a clear sky, a flag on the right" width="1800" height="1196" loading="lazy" decoding="async" style="--ar: 1800/1196; --w: 1800px; --r: 1.5050167224080269;"></a><figcaption>In flight.</figcaption></figure>
+<p>Results: <a href="https://www.saeaerodesign.com/content/Advanced-Class-Results.pdf" target="_blank" rel="noopener">SAE Aero Design Advanced Class results (PDF)</a>.</p>
+</div></section><section id="validation" class="ar-ch"><div class="ar"><p class="ar-kick"><b>11</b><span>Validation</span></p><h2>Bench tests</h2>
+<p>In November 2026 I characterised it on the bench: a KORAD KA3005P supply, a RIGOL DHO804 scope, a Brymen BM235 meter and my own <a href="../dc-load/index.html">DC electronic load</a>, all driven from Python with every test scripted and logged.</p>
+<figure class="ar-fig wide" style="--r: 1.3333333333333333;"><a class="ar-full" href="bench-setup.jpg" title="Enlarge"><img src="bench-setup.jpg" alt="The bench: a bench supply, a scope, the DC load on its heat-pipe heatsink, and the power board with probe wires soldered on" width="1800" height="1350" loading="lazy" decoding="async" style="--ar: 1800/1350; --w: 1800px; --r: 1.3333333333333333;"></a><figcaption>The bench, November 2026. The power board is at the bottom, with probe wires soldered on.</figcaption></figure>
+<p>The load tops out at 1.9 A, so every output measurement covers 0 to 1.9 A of the board's 15 A rating. The short-circuit test goes far beyond that.</p>
+<h3>Measured against the design</h3>
+<div class="ar-scroll"><table class="ar-table">
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Design</th>
+<th>Measured</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Input undervoltage, on / off</td>
+<td><code class="ar-num">5.97 / 5.48 V</code></td>
+<td><code class="ar-num">5.97–5.995 / 5.53–5.55 V</code></td>
+</tr>
+<tr>
+<td>Input overvoltage, off / back on</td>
+<td><code class="ar-num">24.86 / 22.79 V</code></td>
+<td><code class="ar-num">24.92–24.95 / 23.03–23.05 V</code></td>
+</tr>
+<tr>
+<td>Reverse polarity, −22 V</td>
+<td>blocked</td>
+<td>under <code class="ar-num">10 µA</code></td>
+</tr>
+<tr>
+<td>Output, no load</td>
+<td><code class="ar-num">4.994 V</code></td>
+<td><code class="ar-num">5.055–5.063 V</code>; <code class="ar-num">5 mV</code> line regulation over 7.4–22 V</td>
+</tr>
+<tr>
+<td>Load regulation, 0 to 1.9 A</td>
+<td>–</td>
+<td><code class="ar-num">3–6 mV</code> at the buck, about <code class="ar-num">50 mV</code> at the servo headers</td>
+</tr>
+<tr>
+<td>Efficiency at 1.9 A</td>
+<td>–</td>
+<td><code class="ar-num">94.4 / 93.8 / 92.4 / 91.0 %</code> at 7.4 / 12 / 16.8 / 22 V in</td>
+</tr>
+<tr>
+<td>Switching frequency</td>
+<td><code class="ar-num">300 kHz</code></td>
+<td><code class="ar-num">308.8 kHz</code> at every load</td>
+</tr>
+<tr>
+<td>Soft start</td>
+<td><code class="ar-num">4 ms</code></td>
+<td><code class="ar-num">2.95 ms</code> (10–90 %), <code class="ar-num">9 mV</code> overshoot</td>
+</tr>
+<tr>
+<td>Output ripple at 1.9 A</td>
+<td><code class="ar-num">8 mV</code></td>
+<td><code class="ar-num">14–15 mV</code> peak-to-peak</td>
+</tr>
+<tr>
+<td>Load step, 1.55 A</td>
+<td>–</td>
+<td><code class="ar-num">67–172 mV</code> dip, <code class="ar-num">160–430 µs</code> to settle, well damped</td>
+</tr>
+<tr>
+<td>Switch-node peak, 22 V in</td>
+<td>under <code class="ar-num">27 V</code></td>
+<td><code class="ar-num">23.4 V</code> (a minimum: 70 MHz scope)</td>
+</tr>
+<tr>
+<td>Current-sense sensitivity</td>
+<td><code class="ar-num">0.10 V/A</code></td>
+<td><code class="ar-num">0.251 V/A</code></td>
+</tr>
+<tr>
+<td>Servo short circuit</td>
+<td>limit, 4 retries, latch</td>
+<td>trips in under <code class="ar-num">0.1 ms</code>, 5 retries, latches; a power cycle recovers it</td>
+</tr>
+<tr>
+<td>Hot-plug input peak at 7.4 / 12 / 16.8 V</td>
+<td>–</td>
+<td><code class="ar-num">11.6 / 19.7 / 30.5 V</code></td>
+</tr>
+</tbody></table></div>
+<p>Every protection threshold is within about 1 % of its design value. The sequencing is clean, the loop is stable, and the board survived a hard short on the servo rail at 22 V in.</p>
+<div class="ar-grid three nat"><figure style="--r: 1.7391304347826086;"><a class="ar-full" href="bench-efficiency.png" title="Enlarge"><img src="bench-efficiency.png" alt="Efficiency against load current at four input voltages" width="1040" height="598" loading="lazy" decoding="async" style="--ar: 1040/598; --w: 1040px; --r: 1.7391304347826086;"></a><figcaption>Efficiency, measured to the servo headers, so it includes the eFuse and shunt.</figcaption></figure><figure style="--r: 1.8181818181818181;"><a class="ar-full" href="bench-startup.png" title="Enlarge"><img src="bench-startup.png" alt="The 5 V rail and the power-good signals during start-up at 12 V" width="1040" height="572" loading="lazy" decoding="async" style="--ar: 1040/572; --w: 1040px; --r: 1.8181818181818181;"></a><figcaption>Start-up at 12 V, from the logged data.</figcaption></figure><figure style="--r: 1.2161520190023754;"><a class="ar-full" href="scope-startup.png" title="Enlarge"><img src="scope-startup.png" alt="Annotated scope capture of the same start-up: soft-start span, 5V_PROT and OPGD marked" width="1024" height="842" loading="lazy" decoding="async" style="--ar: 1024/842; --w: 1024px; --r: 1.2161520190023754;"></a><figcaption>The same start-up on the scope, labelled: 2.94 ms soft-start, then 5V_PROT, then OPGD.</figcaption></figure></div>
+<h3>What the bench found</h3>
+<div class="ar-scroll"><table class="ar-table">
+<thead>
+<tr>
+<th></th>
+<th>Finding</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Major</strong></td>
+<td><strong>Hot-plug overshoot.</strong> Touching a live supply onto the input rings it to 1.8 × the supply voltage. A full 4S pack (16.8 V) puts <code class="ar-num">30.5 V</code> on 30 V-rated parts; the TVS clamps too high to help.</td>
+</tr>
+<tr>
+<td><strong>Major</strong></td>
+<td><strong>Load dump on the buck output.</strong> Each time the servo eFuse trips, the inductor's energy lands on 5 × 4.7 µF: up to about <code class="ar-num">11.3 V</code> on capacitors rated for 10 V (4 of 5 retries go above 10 V).</td>
+</tr>
+<tr>
+<td><strong>Major</strong></td>
+<td><strong>Current sense gain.</strong> The INA240A2 is a 50 V/V part; the schematic note assumed 20 V/V. The output is <code class="ar-num">0.25 V/A</code>, so the flight controller's 3.3 V ADC clips at about <code class="ar-num">3.2 A</code>.</td>
+</tr>
+<tr>
+<td>Moderate</td>
+<td><strong>Servo-path resistance.</strong> The buck's feedback is taken before the eFuse, FET and shunt, which measure <code class="ar-num">23.5 mΩ</code>: 50 mV of droop at 1.9 A, about 0.35 V and 5 W at 15 A.</td>
+</tr>
+<tr>
+<td>Minor</td>
+<td>Ripple is <code class="ar-num">14–15 mV</code> against an 8 mV target: the 100 µF output capacitors lose about half their capacitance at 5 V.</td>
+</tr>
+<tr>
+<td>Minor</td>
+<td>Load-step recovery is slow but well damped; the dip is <code class="ar-num">172 mV</code> at 7.4 V in.</td>
+</tr>
+</tbody></table></div>
+<div class="ar-grid two natgrid wide"><figure style="--r: 1.8181818181818181;"><a class="ar-full" href="bench-hotplug.png" title="Enlarge"><img src="bench-hotplug.png" alt="Input voltage ringing above the supply voltage when a live supply is connected" width="1040" height="572" loading="lazy" decoding="async" style="--ar: 1040/572; --w: 1040px; --r: 1.8181818181818181;"></a><figcaption>Hot-plug overshoot at three input voltages, from the logged data.</figcaption></figure><figure style="--r: 1.2161520190023754;"><a class="ar-full" href="scope-hotplug.png" title="Enlarge"><img src="scope-hotplug.png" alt="Annotated scope capture of the 16.8 V hot-plug, peaking at 30.5 V against the 30 V rating line" width="1024" height="842" loading="lazy" decoding="async" style="--ar: 1024/842; --w: 1024px; --r: 1.2161520190023754;"></a><figcaption>The 16.8 V hot-plug on the scope, labelled: 30.5 V peak against a 30 V rating.</figcaption></figure><figure style="--r: 1.1609977324263039;"><a class="ar-full" href="scope-short-circuit.png" title="Enlarge"><img src="scope-short-circuit.png" alt="Annotated scope capture of the servo rail short circuit: each eFuse retry numbered, with the 7.93 V and 10 V lines" width="1024" height="882" loading="lazy" decoding="async" style="--ar: 1024/882; --w: 1024px; --r: 1.1609977324263039;"></a><figcaption>Servo rail shorted at 22 V in, labelled. The buck output (CH2, 5 V/div) jumps to about 9.3 V on the trip and 9.6–11.3 V on each of the 5 retries, then the eFuse latches.</figcaption></figure><figure style="--r: 1.7391304347826086;"><a class="ar-full" href="bench-current-sense.png" title="Enlarge"><img src="bench-current-sense.png" alt="The current-sense output against load current, a straight line at 0.251 V per amp" width="1040" height="598" loading="lazy" decoding="async" style="--ar: 1040/598; --w: 1040px; --r: 1.7391304347826086;"></a><figcaption>Servo current sense: 0.251 V/A, not the 0.10 V/A designed.</figcaption></figure><figure style="--r: 1.9047619047619047;"><a class="ar-full" href="bench-servo-drop.png" title="Enlarge"><img src="bench-servo-drop.png" alt="The voltage drop from the buck output to the servo headers against load current" width="1040" height="546" loading="lazy" decoding="async" style="--ar: 1040/546; --w: 1040px; --r: 1.9047619047619047;"></a><figcaption>Drop from the buck to the servo headers: 23.5 mΩ.</figcaption></figure><figure style="--r: 2.5;"><a class="ar-full" href="bench-loadstep.png" title="Enlarge"><img src="bench-loadstep.png" alt="The 5 V rail dipping and recovering when the load steps by 1.55 A" width="1300" height="520" loading="lazy" decoding="async" style="--ar: 1300/520; --w: 1300px; --r: 2.5;"></a><figcaption>Load step, 0.1 to 1.8 A, at three input voltages, from the logged data.</figcaption></figure><figure style="--r: 1.2518337408312958;"><a class="ar-full" href="scope-loadstep.png" title="Enlarge"><img src="scope-loadstep.png" alt="Annotated scope capture of the 7.4 V load step: the 172 mV dip marked" width="1024" height="818" loading="lazy" decoding="async" style="--ar: 1024/818; --w: 1024px; --r: 1.2518337408312958;"></a><figcaption>The 7.4 V step on the scope, labelled: 172 mV dip, AC-coupled, 16 averages.</figcaption></figure></div>
+<h3>Not tested</h3>
+<p>These need a load above 1.9 A:</p>
+<ul>
+<li>Regulation, efficiency, ripple and switch-node stress from 2 to 15 A</li>
+<li>The <code class="ar-num">17.81 A</code> current limit and its 2 ms blanking</li>
+<li>A 15 A thermal soak</li>
+<li>A real LiPo plug-in through the flight harness</li>
+</ul>
+<h3>Fixes</h3>
+<p>For the flown board:</p>
+<ol>
+<li><strong>Current sense:</strong> correct the gain in firmware to 0.25 V/A, and add a divider so the signal cannot exceed 3.3 V at the flight controller's ADC.</li>
+<li><strong>Buck output:</strong> add at least 47 µF of bulk capacitance next to the inductor, and swap the 10 V capacitors for 16 V parts.</li>
+<li><strong>Input:</strong> add at least 100 µF of low-ESR capacitance across the input, then re-measure the 4S hot-plug.</li>
+</ol>
+<p>The next revision takes the same three fixes into the design, moves the feedback point to the servo rail, and gets tested at full current on a bigger load.</p>
+<p>Schematic, test log, scripts, raw data and every scope capture: <a href="https://github.com/WeymenKoo/AeroDesign-Power-Board" target="_blank" rel="noopener">github.com/WeymenKoo/AeroDesign-Power-Board</a>.</p>
+<figure class="quote liner" id="offLine"><blockquote></blockquote><figcaption></figcaption></figure><div class="ar-end"><a href="../../../index.html#projects">← Back to projects</a></div></div></section>
+<!-- /prerendered --></main>
+<noscript><p style="font-family:monospace;padding:2rem">The write-up is also plain text: <a href="article.md">article.md</a>.</p></noscript>
 
-<script src="../../../assets/article-md.js?v=7cdcc819"></script>
+<script src="../../../assets/article-md.js?v=dfb362f0"></script>
 </body>
 </html>

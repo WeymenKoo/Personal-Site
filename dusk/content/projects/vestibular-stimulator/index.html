@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script src="../../../assets/theme.js?v=7cdcc819"></script>
+<script src="../../../assets/theme.js?v=dfb362f0"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Weymen Koo</title>
+<title>Four-Channel Vestibular Stimulator — Weymen Koo</title>
+<meta name="description" content="A digitally controlled, four-channel electrical vestibular stimulator.">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0d0820" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f4eefb" media="(prefers-color-scheme: light)">
@@ -12,21 +13,62 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300..800;1,300..800&family=Noto+Sans+SC:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/site.css?v=7cdcc819">
-<link rel="stylesheet" href="../../../assets/article.css?v=7cdcc819">
+<link rel="stylesheet" href="../../../assets/site.css?v=dfb362f0">
+<link rel="stylesheet" href="../../../assets/article.css?v=dfb362f0">
 </head>
 <body class="article">
 
 <!-- =====================================================================
-     NOTHING TO EDIT HERE. This page is the same in every project folder.
+     NOTHING TO EDIT HERE. This page is the same in every project folder,
+     apart from what  npm run stamp  writes into <title>, the description
+     and <main> (tools/prerender.js), so the page reads without JavaScript.
      It shows  article.md  from this folder (the write-up, in Markdown)
      under the title and status from  entry.json.
      How to write article.md: dusk/README.md, "Writing an article".
      ===================================================================== -->
 
-<main id="article"></main>
-<noscript><p style="font-family:monospace;padding:2rem">This page needs JavaScript. The write-up itself is plain text: <a href="article.md">article.md</a>.</p></noscript>
+<main id="article"><!-- prerendered by tools/prerender.js from article.md: do not edit -->
+<section id="top"><div class="ar-bar"><a href="../../../index.html#projects">← Projects</a><span class="brand">WK<span class="long"> · TOP FLOOR</span></span></div><div class="ar"><header class="ar-head"><span class="st wip">Ordered</span><h1>Four-Channel Vestibular Stimulator</h1><p class="ar-sub">A digitally controlled, four-channel electrical vestibular stimulator.</p><p class="ar-meta"><span>Role/ <b>Channel design: simulation, schematic, layout and part selection</b></span><span>Date/ <b>Rev 1 · Dec 2026</b></span></p></header><p class="ar-lead">Electrical vestibular stimulation (EVS) passes a few milliamps through electrodes on the head to create the sensation of head motion. Balancing the currents across four electrodes steers the perceived rotation in pitch, yaw and roll.</p>
+<figure class="ar-fig wide" style="--r: 1.7777777777777777;"><a class="ar-full" href="cover.jpg" title="Enlarge"><img src="cover.jpg" alt="Render of the Rev 1 board" width="2000" height="1125" loading="lazy" decoding="async" style="--ar: 2000/1125; --w: 2000px; --r: 1.7777777777777777;"></a><figcaption>Rev 1: FPGA header and isolators on the left, the current channels in the middle, the electrode jacks on the right.</figcaption></figure>
+<p><strong>Status:</strong> Rev 1 ordered, December 2026. Bench tests on electrical dummy loads from January 2027.</p>
+<div class="ar-scroll"><table class="ar-table nohead">
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Output</td>
+<td>up to <code class="ar-num">±5 mA</code> per channel, within <code class="ar-num">±1 %</code> of the command</td>
+</tr>
+<tr>
+<td>Update rate</td>
+<td><code class="ar-num">≥ 1 kHz</code>, jitter <code class="ar-num">&lt; 100 µs</code></td>
+</tr>
+<tr>
+<td>Channels</td>
+<td>4 current channels and one shared return electrode</td>
+</tr>
+<tr>
+<td>Rails</td>
+<td><code class="ar-num">±100 V</code>, from a battery through isolated supplies</td>
+</tr>
+<tr>
+<td>Control</td>
+<td>FPGA over SPI, through a <code class="ar-num">7.0 mm</code> isolation barrier</td>
+</tr>
+<tr>
+<td>Board</td>
+<td>165 × 138 mm, 6 layers</td>
+</tr>
+</tbody></table></div>
+</div></section><section id="the-system" class="ar-ch"><div class="ar"><p class="ar-kick"><b>01</b></p><h2>The system</h2>
+<figure class="ar-fig wide" style="--r: 1.7857142857142858;"><a class="ar-full" href="system.png" title="Enlarge"><img src="system.png" alt="System block diagram: lab PC, FPGA board, digital isolators, DAC, ADC, four current channels, electrodes and return; battery, isolated flyback and isolated DC-DC" width="2000" height="1120" loading="lazy" decoding="async" style="--ar: 2000/1120; --w: 2000px; --r: 1.7857142857142858;"></a><figcaption>Only digital data crosses the isolation barrier.</figcaption></figure>
+<figure class="quote liner" id="offLine"><blockquote></blockquote><figcaption></figcaption></figure><div class="ar-end"><a href="../../../index.html#projects">← Back to projects</a></div></div></section>
+<!-- /prerendered --></main>
+<noscript><p style="font-family:monospace;padding:2rem">The write-up is also plain text: <a href="article.md">article.md</a>.</p></noscript>
 
-<script src="../../../assets/article-md.js?v=7cdcc819"></script>
+<script src="../../../assets/article-md.js?v=dfb362f0"></script>
 </body>
 </html>

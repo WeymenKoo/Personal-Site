@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script src="../../../assets/theme.js?v=7cdcc819"></script>
+<script src="../../../assets/theme.js?v=dfb362f0"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Weymen Koo</title>
+<title>Protoboard flight computers — Weymen Koo</title>
+<meta name="description" content="Four hand-wired flight computers for a water rocket, 2019 to 2021.">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0d0820" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f4eefb" media="(prefers-color-scheme: light)">
@@ -12,21 +13,77 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300..800;1,300..800&family=Noto+Sans+SC:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/site.css?v=7cdcc819">
-<link rel="stylesheet" href="../../../assets/article.css?v=7cdcc819">
+<link rel="stylesheet" href="../../../assets/site.css?v=dfb362f0">
+<link rel="stylesheet" href="../../../assets/article.css?v=dfb362f0">
 </head>
 <body class="article">
 
 <!-- =====================================================================
-     NOTHING TO EDIT HERE. This page is the same in every project folder.
+     NOTHING TO EDIT HERE. This page is the same in every project folder,
+     apart from what  npm run stamp  writes into <title>, the description
+     and <main> (tools/prerender.js), so the page reads without JavaScript.
      It shows  article.md  from this folder (the write-up, in Markdown)
      under the title and status from  entry.json.
      How to write article.md: dusk/README.md, "Writing an article".
      ===================================================================== -->
 
-<main id="article"></main>
-<noscript><p style="font-family:monospace;padding:2rem">This page needs JavaScript. The write-up itself is plain text: <a href="article.md">article.md</a>.</p></noscript>
+<main id="article"><!-- prerendered by tools/prerender.js from article.md: do not edit -->
+<section id="top"><div class="ar-bar"><a href="../../../index.html#projects">← Projects</a><span class="brand">WK<span class="long"> · TOP FLOOR</span></span></div><div class="ar"><header class="ar-head"><span class="st idle">High school</span><h1>Protoboard flight computers</h1><p class="ar-sub">Four hand-wired flight computers for a water rocket, 2019 to 2021.</p><p class="ar-meta"><span><b>Individual work</b></span><span>Role/ <b>Soldering, wiring, firmware</b></span><span>Date/ <b>Apr 2019 – Jul 2021</b></span></p></header><p class="ar-lead">A water rocket flight computer that records altitude and acceleration and deploys the parachute. Four generations, all soldered on protoboard. Each one was built to fix what went wrong with the last.</p>
+<blockquote class="ar-slide">
+<p>I have been committed to design a water rocket flight computer capable of recording altitude and accelerometer data, and deploying parachutes.</p>
+<cite>— "My Projects," 2021</cite></blockquote>
+<div class="ar-scroll"><table class="ar-table nohead">
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Gen 1 · Apr 2019</td>
+<td>Servo timer</td>
+</tr>
+<tr>
+<td>Gen 2 · Mar 2020</td>
+<td>Arduino Nano, BME280, SD card</td>
+</tr>
+<tr>
+<td>Gen 3 · Sep 2020</td>
+<td>Adds an MPU6050, better board</td>
+</tr>
+<tr>
+<td>Gen 4 · Jul 2021</td>
+<td>Teensy 3.5, BME280, MPU6050, RGB light, break-wire circuit</td>
+</tr>
+</tbody></table></div>
+</div></section><section id="apr-2019" class="ar-ch"><div class="ar"><p class="ar-kick"><b>01</b><span>Apr 2019</span></p><h2>Gen 1: a servo timer</h2>
+<p>A basic servo timer to deploy the parachute, built after the one at the science competition failed. My first time soldering parts onto a protoboard.</p>
+<p>It deployed the parachute, on the ground at least. It also had loose wiring, an unreliable battery setup and parts it didn't need, and the rocket wasn't airtight. I wanted a more systematic way to deploy the parachute, so I made a second version.</p>
+<div class="ar-grid many" style="--cols:4"><figure style="--r: 0.75;"><a class="ar-full" href="gen1-breadboard.jpg" title="Enlarge"><img src="gen1-breadboard.jpg" alt="Gen 1 on a breadboard: an Arduino Nano, a seven-segment display, a button and a servo" width="1146" height="1528" loading="lazy" decoding="async" style="--ar: 1146/1528; --w: 1146px; --r: 0.75;"></a><figcaption>On the breadboard first.</figcaption></figure><figure style="--r: 0.75;"><a class="ar-full" href="gen1-breadboard-close.jpg" title="Enlarge"><img src="gen1-breadboard-close.jpg" alt="Close-up of Gen 1 on the breadboard: an Arduino Nano, a buzzer and a seven-segment display, with jumper wires" width="1200" height="1600" loading="lazy" decoding="async" style="--ar: 1200/1600; --w: 1200px; --r: 0.75;"></a><figcaption>March 2019.</figcaption></figure><figure style="--r: 0.918848167539267;"><a class="ar-full" href="gen1-protoboard.jpg" title="Enlarge"><img src="gen1-protoboard.jpg" alt="Gen 1 soldered on a small piece of protoboard with a seven-segment display, wired to a servo and a battery" width="1404" height="1528" loading="lazy" decoding="async" style="--ar: 1404/1528; --w: 1404px; --r: 0.918848167539267;"></a><figcaption>On protoboard.</figcaption></figure><figure style="--r: 0.75;"><a class="ar-full" href="gen1-in-rocket.jpg" title="Enlarge"><img src="gen1-in-rocket.jpg" alt="Gen 1's protoboard sitting on top of a printed ring inside the rocket body" width="1146" height="1528" loading="lazy" decoding="async" style="--ar: 1146/1528; --w: 1146px; --r: 0.75;"></a><figcaption>In the rocket.</figcaption></figure></div>
+<p><a href="https://www.youtube.com/watch?v=KsAgU6lybk8" target="_blank" rel="noopener">▸ Watch the Gen 1 test on YouTube</a></p>
+</div></section><section id="mar-2020" class="ar-ch"><div class="ar"><p class="ar-kick"><b>02</b><span>Mar 2020</span></p><h2>Gen 2: logging altitude</h2>
+<p>Built during quarantine, with an Arduino Nano, a BME280 and an SD card reader. The goal was to log altitude to the SD card and use the BME280 to find apogee and release the parachute.</p>
+<p>I simulated the altitude drop by blowing air onto the sensor, and it worked. But the orange perfboard was cheap: it kept delaminating, and the pads lifted off with the solder.</p>
+<div class="ar-grid many" style="--cols:4"><figure style="--r: 0.75;"><a class="ar-full" href="gen2-breadboard.jpg" title="Enlarge"><img src="gen2-breadboard.jpg" alt="Gen 2 on a breadboard with an Arduino Nano, an SD card reader and a BME280" width="1200" height="1600" loading="lazy" decoding="async" style="--ar: 1200/1600; --w: 1200px; --r: 0.75;"></a><figcaption>Breadboard.</figcaption></figure><figure style="--r: 0.75;"><a class="ar-full" href="gen2-board.jpg" title="Enlarge"><img src="gen2-board.jpg" alt="Gen 2 soldered on brown protoboard, held in a hand: Arduino Nano, SD card adapter and a purple BME280 board" width="1146" height="1528" loading="lazy" decoding="async" style="--ar: 1146/1528; --w: 1146px; --r: 0.75;"></a><figcaption>Soldered.</figcaption></figure><figure style="--r: 0.75;"><a class="ar-full" href="gen2-back.jpg" title="Enlarge"><img src="gen2-back.jpg" alt="The back of Gen 2's protoboard with hand-routed wires" width="1146" height="1528" loading="lazy" decoding="async" style="--ar: 1146/1528; --w: 1146px; --r: 0.75;"></a><figcaption>The back.</figcaption></figure><figure style="--r: 1.3333333333333333;"><a class="ar-full" href="gen2-nose-cone.jpg" title="Enlarge"><img src="gen2-nose-cone.jpg" alt="Gen 2 standing on its printed base between the two halves of the grey nose cone" width="1600" height="1200" loading="lazy" decoding="async" style="--ar: 1600/1200; --w: 1600px; --r: 1.3333333333333333;"></a><figcaption>With the nose cone.</figcaption></figure></div>
+<p><a href="https://www.youtube.com/watch?v=CZhQfjahri0" target="_blank" rel="noopener">▸ Watch the Gen 2 test on YouTube</a></p>
+</div></section><section id="sep-2020" class="ar-ch"><div class="ar"><p class="ar-kick"><b>03</b><span>Sep 2020</span></p><h2>Gen 3: the "final" version</h2>
+<p>The third generation took the earlier mistakes into account and was built as, hopefully, the final version. It added an MPU6050, and moved to blue protoboard that held its pads.</p>
+<p>The SD card reader would not talk to the Arduino no matter what. I went through the code, replaced the board, replaced the Arduino and added capacitors. Nothing worked. The code had also grown too big for the Arduino Nano, with little room left to experiment.</p>
+<div class="ar-grid many" style="--cols:4"><figure style="--r: 0.74625;"><a class="ar-full" href="gen3-shoot-front.jpg" title="Enlarge"><img src="gen3-shoot-front.jpg" alt="Gen 3 on blue protoboard in its white printed mount, against a white backdrop: Arduino Nano, microSD adapter, a purple sensor board and a buzzer" width="1194" height="1600" loading="lazy" decoding="async" style="--ar: 1194/1600; --w: 1194px; --r: 0.74625;"></a><figcaption>Front, November 2020.</figcaption></figure><figure style="--r: 0.74625;"><a class="ar-full" href="gen3-shoot-angle.jpg" title="Enlarge"><img src="gen3-shoot-angle.jpg" alt="Gen 3 in its printed mount from an angle, against a white backdrop" width="1194" height="1600" loading="lazy" decoding="async" style="--ar: 1194/1600; --w: 1194px; --r: 0.74625;"></a><figcaption>From the side.</figcaption></figure><figure style="--r: 0.75;"><a class="ar-full" href="gen3-back.jpg" title="Enlarge"><img src="gen3-back.jpg" alt="The back of Gen 3: point-to-point wiring across the blue protoboard" width="1146" height="1528" loading="lazy" decoding="async" style="--ar: 1146/1528; --w: 1146px; --r: 0.75;"></a><figcaption>Back.</figcaption></figure><figure style="--r: 0.7502930832356389;"><a class="ar-full" href="gen3-in-rocket.jpg" title="Enlarge"><img src="gen3-in-rocket.jpg" alt="Gen 3 sliding into the white printed rocket body on the desk, a screwdriver next to it" width="640" height="853" loading="lazy" decoding="async" style="--ar: 640/853; --w: 640px; --r: 0.7502930832356389;"></a><figcaption>Going into the rocket.</figcaption></figure></div>
+</div></section><section id="jul-2021" class="ar-ch"><div class="ar"><p class="ar-kick"><b>04</b><span>Jul 2021</span></p><h2>Gen 4: Teensy 3.5</h2>
+<p>The fourth version, powered by a Teensy 3.5 (double the price where I lived), with a BME280, an MPU6050, an RGB light and a break-wire circuit. Untested. The plan was to drop it from a drone once I'd settled in at university.</p>
+<div class="ar-grid two nat"><figure style="--r: 0.75;"><a class="ar-full" href="gen4.jpg" title="Enlarge"><img src="gen4.jpg" alt="Gen 4 on green protoboard with a Teensy 3.5, mounted in a white printed housing with a servo on the side" width="1146" height="1528" loading="lazy" decoding="async" style="--ar: 1146/1528; --w: 1146px; --r: 0.75;"></a><figcaption>Gen 4, in its housing.</figcaption></figure><figure style="--r: 0.75;"><a class="ar-full" href="gen4-banana.jpg" title="Enlarge"><img src="gen4-banana.jpg" alt="Gen 4 in its housing on a desk, next to a banana" width="1200" height="1600" loading="lazy" decoding="async" style="--ar: 1200/1600; --w: 1200px; --r: 0.75;"></a><figcaption>Banana for scale.</figcaption></figure></div>
+<p>It was long and frustrating, but looking back at what I managed to make by myself, it was worth it.</p>
+<blockquote class="ar-slide">
+<p>In the future, I would like to further refine the code and also learn how to design printed circuit board. The final goal is to build a reliable water rocket parachute deployment system.</p>
+<cite>— Gen 4, July 2021</cite></blockquote>
+<p>Two years later I designed the first PCB.</p>
+<figure class="ar-fig" style="--r: 1.386046511627907;"><a class="ar-full" href="first-pcb.jpg" title="Enlarge"><img src="first-pcb.jpg" alt="A green PCB with a Teensy, a microSD slot and connectors on a cutting mat, a small chip held over it in red tweezers" width="596" height="430" loading="lazy" decoding="async" style="--ar: 596/430; --w: 596px; --r: 1.386046511627907;"></a><figcaption>The first PCB, 2023.</figcaption></figure>
+<p>The boards I've designed since then are on the <a href="../../../index.html#projects">projects page</a>.</p>
+<figure class="quote liner" id="offLine"><blockquote></blockquote><figcaption></figcaption></figure><div class="ar-end"><a href="../../../index.html#projects">← Back to projects</a></div></div></section>
+<!-- /prerendered --></main>
+<noscript><p style="font-family:monospace;padding:2rem">The write-up is also plain text: <a href="article.md">article.md</a>.</p></noscript>
 
-<script src="../../../assets/article-md.js?v=7cdcc819"></script>
+<script src="../../../assets/article-md.js?v=dfb362f0"></script>
 </body>
 </html>

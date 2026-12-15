@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script src="../../../assets/theme.js?v=7cdcc819"></script>
+<script src="../../../assets/theme.js?v=dfb362f0"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Weymen Koo</title>
+<title>SoloPix — Weymen Koo</title>
+<meta name="description" content="A wristband that hears the music and lights up on the beat.">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0d0820" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f4eefb" media="(prefers-color-scheme: light)">
@@ -12,21 +13,70 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300..800;1,300..800&family=Noto+Sans+SC:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/site.css?v=7cdcc819">
-<link rel="stylesheet" href="../../../assets/article.css?v=7cdcc819">
+<link rel="stylesheet" href="../../../assets/site.css?v=dfb362f0">
+<link rel="stylesheet" href="../../../assets/article.css?v=dfb362f0">
 </head>
 <body class="article">
 
 <!-- =====================================================================
-     NOTHING TO EDIT HERE. This page is the same in every project folder.
+     NOTHING TO EDIT HERE. This page is the same in every project folder,
+     apart from what  npm run stamp  writes into <title>, the description
+     and <main> (tools/prerender.js), so the page reads without JavaScript.
      It shows  article.md  from this folder (the write-up, in Markdown)
      under the title and status from  entry.json.
      How to write article.md: dusk/README.md, "Writing an article".
      ===================================================================== -->
 
-<main id="article"></main>
-<noscript><p style="font-family:monospace;padding:2rem">This page needs JavaScript. The write-up itself is plain text: <a href="article.md">article.md</a>.</p></noscript>
+<main id="article"><!-- prerendered by tools/prerender.js from article.md: do not edit -->
+<section id="top"><div class="ar-bar"><a href="../../../index.html#projects">← Projects</a><span class="brand">WK<span class="long"> · TOP FLOOR</span></span></div><div class="ar"><header class="ar-head"><span class="st wip">Ordered</span><h1>SoloPix</h1><p class="ar-sub">A wristband that hears the music and lights up on the beat.</p><p class="ar-meta"><span><b>Individual work</b></span><span>Role/ <b>Hardware, firmware, case concept</b></span><span>Date/ <b>RevA · Dec 2026</b></span></p></header><p class="ar-lead">One microphone, an ESP32-C3 and 16 LEDs. No app, no phone, no venue equipment.</p>
+<figure class="ar-fig wide" style="--r: 1.7777777777777777;"><a class="ar-full" href="two-boards.jpg" title="Enlarge"><img src="two-boards.jpg" alt="Render of the two sides of the RevA board: 16 LEDs on one, the ESP32-C3 module, buttons, cell connector and USB-C on the other" width="1600" height="900" loading="lazy" decoding="async" style="--ar: 1600/900; --w: 1600px; --r: 1.7777777777777777;"></a></figure>
+<figure class="ar-fig"><video src="hero.mp4" poster="hero-poster.jpg" data-ambient="" muted="" loop="" playsinline="" preload="metadata" width="720" height="900" style="display:block;width:100%;max-width:28rem;height:auto;aspect-ratio:4/5;margin:0 auto"></video><figcaption>Case concept.</figcaption></figure><div class="ar-scroll"><table class="ar-table nohead">
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Board</td>
+<td>35 × 44 mm, 4 layers</td>
+</tr>
+<tr>
+<td>MCU</td>
+<td>ESP32-C3</td>
+</tr>
+<tr>
+<td>Mic</td>
+<td>I²S MEMS</td>
+</tr>
+<tr>
+<td>LEDs</td>
+<td>16 RGB: a ring of 12, 4 in the centre</td>
+</tr>
+<tr>
+<td>Power</td>
+<td>1S LiPo, USB-C charging</td>
+</tr>
+<tr>
+<td>Status</td>
+<td>RevA ordered, testing on arrival</td>
+</tr>
+<tr>
+<td>Files</td>
+<td><a href="https://github.com/WeymenKoo/SoloPix" target="_blank" rel="noopener">Repository</a></td>
+</tr>
+</tbody></table></div>
+</div></section><section id="board" class="ar-ch"><div class="ar"><p class="ar-kick"><b>01</b><span>Board</span></p><h2>RevA</h2>
+<div class="ar-grid two nat"><figure style="--r: 0.8;"><a class="ar-full" href="board.jpg" title="Enlarge"><img src="board.jpg" alt="Render of the RevA board, LED side up, USB-C and cell connector underneath" width="960" height="1200" loading="lazy" decoding="async" style="--ar: 960/1200; --w: 960px; --r: 0.8;"></a><figcaption>As ordered.</figcaption></figure><figure style="--r: 0.8;"><a class="ar-full" href="exploded.jpg" title="Enlarge"><img src="exploded.jpg" alt="Exploded render: lid, board, cell and case on the strap" width="960" height="1200" loading="lazy" decoding="async" style="--ar: 960/1200; --w: 960px; --r: 0.8;"></a><figcaption>Lid, board, cell, case.</figcaption></figure></div>
+</div></section><section id="light" class="ar-ch"><div class="ar"><p class="ar-kick"><b>02</b><span>Light</span></p><h2>On the beat</h2>
+<figure class="ar-fig wide"><video src="sim-looks.mp4" poster="sim-looks-poster.jpg" controls="" muted="" playsinline="" preload="metadata" style="width:100%;height:auto"></video><figcaption>The firmware's beat tracker, simulated at the 16 LED positions.</figcaption></figure></div></section><section id="case" class="ar-ch"><div class="ar"><p class="ar-kick"><b>03</b><span>Case</span></p><h2>Concept</h2>
+<div class="ar-grid two nat"><figure style="--r: 1.7777777777777777;"><a class="ar-full" href="case-lit.jpg" title="Enlarge"><img src="case-lit.jpg" alt="Render of the case lit on its strap" width="1600" height="900" loading="lazy" decoding="async" style="--ar: 1600/900; --w: 1600px; --r: 1.7777777777777777;"></a><figcaption>Lit.</figcaption></figure><figure style="--r: 1;"><a class="ar-full" href="case-open.jpg" title="Enlarge"><img src="case-open.jpg" alt="Render of the case with the lid lifted, the board inside" width="1600" height="1600" loading="lazy" decoding="async" style="--ar: 1600/1600; --w: 1600px; --r: 1;"></a><figcaption>Open.</figcaption></figure></div>
+</div></section><section id="prototype" class="ar-ch"><div class="ar"><p class="ar-kick"><b>04</b><span>Prototype</span></p><h2>Where it started</h2>
+<figure class="ar-fig" style="--r: 1.3333333333333333;"><a class="ar-full" href="breadboard.jpg" title="Enlarge"><img src="breadboard.jpg" alt="Breadboard prototype: ESP32-C3 dev kit, microphone board, 5 × 5 LED grid and a button" width="1280" height="960" loading="lazy" decoding="async" style="--ar: 1280/960; --w: 1280px; --r: 1.3333333333333333;"></a><figcaption>Breadboard.</figcaption></figure>
+<figure class="quote liner" id="offLine"><blockquote></blockquote><figcaption></figcaption></figure><div class="ar-end"><a href="../../../index.html#projects">← Back to projects</a></div></div></section>
+<!-- /prerendered --></main>
+<noscript><p style="font-family:monospace;padding:2rem">The write-up is also plain text: <a href="article.md">article.md</a>.</p></noscript>
 
-<script src="../../../assets/article-md.js?v=7cdcc819"></script>
+<script src="../../../assets/article-md.js?v=dfb362f0"></script>
 </body>
 </html>

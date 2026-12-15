@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script src="../../../assets/theme.js?v=7cdcc819"></script>
+<script src="../../../assets/theme.js?v=dfb362f0"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Weymen Koo</title>
+<title>FOC Motor Controller — Weymen Koo</title>
+<meta name="description" content="A motor controller for one joint of a cat-sized walking robot.">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0d0820" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f4eefb" media="(prefers-color-scheme: light)">
@@ -12,21 +13,92 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300..800;1,300..800&family=Noto+Sans+SC:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/site.css?v=7cdcc819">
-<link rel="stylesheet" href="../../../assets/article.css?v=7cdcc819">
+<link rel="stylesheet" href="../../../assets/site.css?v=dfb362f0">
+<link rel="stylesheet" href="../../../assets/article.css?v=dfb362f0">
 </head>
 <body class="article">
 
 <!-- =====================================================================
-     NOTHING TO EDIT HERE. This page is the same in every project folder.
+     NOTHING TO EDIT HERE. This page is the same in every project folder,
+     apart from what  npm run stamp  writes into <title>, the description
+     and <main> (tools/prerender.js), so the page reads without JavaScript.
      It shows  article.md  from this folder (the write-up, in Markdown)
      under the title and status from  entry.json.
      How to write article.md: dusk/README.md, "Writing an article".
      ===================================================================== -->
 
-<main id="article"></main>
-<noscript><p style="font-family:monospace;padding:2rem">This page needs JavaScript. The write-up itself is plain text: <a href="article.md">article.md</a>.</p></noscript>
+<main id="article"><!-- prerendered by tools/prerender.js from article.md: do not edit -->
+<section id="top"><div class="ar-bar"><a href="../../../index.html#projects">← Projects</a><span class="brand">WK<span class="long"> · TOP FLOOR</span></span></div><div class="ar"><header class="ar-head"><span class="st wip">Characterised</span><h1>FOC Motor Controller</h1><p class="ar-sub">A motor controller for one joint of a cat-sized walking robot.</p><p class="ar-meta"><span>Date/ <b>Rev 1 · 2026</b></span></p></header><p class="ar-lead">70 × 70 mm, six layers, designed for a 12S battery. One board drives one joint. Six of them are meant to share the battery and talk to each other over CAN-FD.</p>
+<p><strong>Measured / not tested:</strong> measured at 30 V and 10 A DC in one phase, sensorless, 3000 rpm unloaded (22 Nov 2026). Not tested: the 12S bus, 10 A RMS, shaft load, the encoder, CAN-FD.</p>
+<figure class="ar-fig wide" style="--r: 1.7777777777777777;"><a class="ar-full" href="render-pair.jpg" title="Enlarge"><img src="render-pair.jpg" alt="Render of two boards on brass standoffs, one top side up and one flipped" width="2000" height="1125" loading="lazy" decoding="async" style="--ar: 2000/1125; --w: 2000px; --r: 1.7777777777777777;"></a><figcaption>Top and bottom, rendered in Blender from the KiCad board.</figcaption></figure>
+<p><strong>Does it work?</strong> On the bench, yes: at 30 V and up to 10 A DC in one phase it spins a motor, measures its own current and shuts itself off when it should. It hasn't run on the 12S battery, at full current or under load yet, and the bench found five things Rev 2 has to fix.</p>
+<p><strong>Who did what.</strong> The electrical design, the bench work and the Rev 2 decisions are mine. The firmware and the bench GUI were written by Claude (Anthropic's AI model), which also ran the scripted bench tests; I reviewed its work and set the limits saved to the board.</p>
+</div></section><section id="rev-1" class="ar-ch"><div class="ar"><p class="ar-kick"><b>01</b><span>Rev 1</span></p><h2>What it is</h2>
+<figure class="ar-fig" style="--r: 0.75;"><a class="ar-full" href="photo-rev1.jpg" title="Enlarge"><img src="photo-rev1.jpg" alt="The assembled Rev 1 board, top side, on a light background" width="1125" height="1500" loading="lazy" decoding="async" style="--ar: 1125/1500; --w: 1125px; --r: 0.75;"></a><figcaption>Rev 1, assembled by JLCPCB.</figcaption></figure>
+<div class="ar-grid two nat"><figure style="--r: 1.7777777777777777;"><a class="ar-full" href="cover.jpg" title="Enlarge"><img src="cover.jpg" alt="Top side render: three half-bridges, bulk capacitors, DRV8323S and STM32G431" width="1600" height="900" loading="lazy" decoding="async" style="--ar: 1600/900; --w: 1600px; --r: 1.7777777777777777;"></a><figcaption>Top: the bridge on one edge, the logic on the other.</figcaption></figure><figure style="--r: 1.7777777777777777;"><a class="ar-full" href="render-bottom.jpg" title="Enlarge"><img src="render-bottom.jpg" alt="Bottom side render: power bus, phase pads and the AS5047P encoder" width="1600" height="900" loading="lazy" decoding="async" style="--ar: 1600/900; --w: 1600px; --r: 1.7777777777777777;"></a><figcaption>Bottom: the encoder sits right under the motor shaft.</figcaption></figure></div>
+<div class="ar-scroll"><table class="ar-table nohead">
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Battery</td>
+<td>12S lithium, <code class="ar-num">50.4 V</code> full; <code class="ar-num">51 V</code> continuous limit (design)</td>
+</tr>
+<tr>
+<td>Current</td>
+<td><code class="ar-num">10 A</code> RMS per phase (design target)</td>
+</tr>
+<tr>
+<td>Brain</td>
+<td>STM32G431 and a DRV8323S gate driver</td>
+</tr>
+<tr>
+<td>Power stage</td>
+<td>6 Infineon 100 V MOSFETs</td>
+</tr>
+<tr>
+<td>Position</td>
+<td>AS5047P magnetic encoder, on the board</td>
+</tr>
+<tr>
+<td>Board</td>
+<td>70 × 70 mm, 6 layers, KiCad</td>
+</tr>
+</tbody></table></div>
+<figure class="ar-fig wide" style="--r: 1.7777777777777777;"><a class="ar-full" href="bench-board-side.jpg" title="Enlarge"><img src="bench-board-side.jpg" alt="The board on its 3D-printed test upright with the ODrive M8325s motor behind it" width="2000" height="1125" loading="lazy" decoding="async" style="--ar: 2000/1125; --w: 2000px; --r: 1.7777777777777777;"></a><figcaption>On the test upright with the motor it's meant for.</figcaption></figure>
+</div></section><section id="nov-2026" class="ar-ch"><div class="ar"><p class="ar-kick"><b>02</b><span>Nov 2026</span></p><h2>Does it work?</h2>
+<p>One day on the bench with a 30 V supply, a scope and a small drone motor standing in for the real one.</p>
+<figure class="ar-fig wide" style="--r: 1.3333333333333333;"><a class="ar-full" href="bench-setup-nov.jpg" title="Enlarge"><img src="bench-setup-nov.jpg" alt="Bench setup: the Rev 1 board and the motor on a cutting board, a scope, a bench supply and a meter" width="1600" height="1200" loading="lazy" decoding="async" style="--ar: 1600/1200; --w: 1600px; --r: 1.3333333333333333;"></a><figcaption>The bench, 22 November 2026.</figcaption></figure>
+<div class="ar-stats">
+<div><b>3000 rpm</b><span>spun with no encoder, unloaded</span></div>
+<div><b>50 / 50</b><span>clean starts without the encoder</span></div>
+<div><b>10 A</b><span>DC, held in one phase at 30 V</span></div>
+<div><b>1–2 %</b><span>current reading, against a meter</span></div>
+</div><figure class="ar-fig wide ar-gif" style="--r: 1.6;"><a class="ar-full" href="gui-boot.gif" title="Enlarge"><img src="gui-boot.gif" alt="FOCLINK, the bench console, booting up and then showing the dashboard" width="960" height="600" loading="lazy" decoding="async" style="--ar: 960/600; --w: 960px; --r: 1.6;"></a><figcaption>FOCLINK, the bench console, booting. It only asks; the firmware decides what's allowed.</figcaption></figure>
+</div></section><section id="findings" class="ar-ch"><div class="ar"><p class="ar-kick"><b>03</b><span>Findings</span></p><h2>What failed, and why</h2>
+<table class="ar-fix">
+<thead><tr><th>What broke</th><th></th><th>Why, and the fix</th></tr></thead>
+<tbody>
+<tr><td>Switching rang a pin to −10 V. It's rated for −7 V.</td><td>→</td><td>The gate driver powers up at its fastest setting. Slowed down, the same edge rings to −0.8 V.</td></tr>
+<tr><td>Short-circuit protection was set to 280 A.</td><td>→</td><td>Another power-on default. Now about 48 A.</td></tr>
+<tr><td>Braking pumped a 12 V supply to 23 V.</td><td>→</td><td>A braking motor is a generator, and the energy has nowhere to go. Firmware backs off now; Rev 2 gets a braking resistor.</td></tr>
+<tr><td>One phase goes blind near full throttle.</td><td>→</td><td>It's measured a moment too late. Firmware rebuilds it from the other two; Rev 2 fixes the routing.</td></tr>
+<tr><td>No emergency stop.</td><td>→</td><td>The bench supply's switch was the E-stop. Rev 2 gets a real one.</td></tr>
+</tbody>
+</table><figure class="ar-fig wide ar-gif" style="--r: 1.3933236574746009;"><a class="ar-full" href="fix-gate-drive.gif" title="Enlarge"><img src="fix-gate-drive.gif" alt="Scope capture flipping between the default gate drive, ringing to −10 V, and the slowed one at −0.8 V" width="960" height="689" loading="lazy" decoding="async" style="--ar: 960/689; --w: 960px; --r: 1.3933236574746009;"></a><figcaption>The first fix, before and after.</figcaption></figure>
+</div></section><section id="design" class="ar-ch"><div class="ar"><p class="ar-kick"><b>04</b><span>Design</span></p><h2>Layout</h2>
+<figure class="ar-fig wide" style="--r: 1.1018181818181818;"><a class="ar-full" href="layout-annotated.png" title="Enlarge"><img src="layout-annotated.png" alt="The FOC controller layout plotted from the fabrication Gerbers, top and bottom, with nine numbered call-outs and a key" width="1515" height="1375" loading="lazy" decoding="async" style="--ar: 1515/1375; --w: 1515px; --r: 1.1018181818181818;"></a><figcaption>Power stage on one edge, logic on the other.</figcaption></figure>
+<figure class="ar-fig wide" style="--r: 1.7777777777777777;"><a class="ar-full" href="layer-stack.jpg" title="Enlarge"><img src="layer-stack.jpg" alt="Exploded view of the six copper layers" width="2000" height="1125" loading="lazy" decoding="async" style="--ar: 2000/1125; --w: 2000px; --r: 1.7777777777777777;"></a><figcaption>The six copper layers.</figcaption></figure>
+</div></section><section id="rev-2" class="ar-ch"><div class="ar"><p class="ar-kick"><b>05</b><span>Rev 2</span></p><h2>Next</h2>
+<p>Rev 2 takes those five fixes. Before that, Rev 1 still has to see the 12S battery, full current, the encoder and a real load on the shaft, and then six boards talking on one bus.</p>
+<p>Every measurement, scope capture and the full Rev 2 list are in the <a href="https://github.com/WeymenKoo/FOC-Motor-Controller#bench-session-22-november-2026" target="_blank" rel="noopener">repository</a>.</p>
+<figure class="quote liner" id="offLine"><blockquote></blockquote><figcaption></figcaption></figure><div class="ar-end"><a href="../../../index.html#projects">← Back to projects</a></div></div></section>
+<!-- /prerendered --></main>
+<noscript><p style="font-family:monospace;padding:2rem">The write-up is also plain text: <a href="article.md">article.md</a>.</p></noscript>
 
-<script src="../../../assets/article-md.js?v=7cdcc819"></script>
+<script src="../../../assets/article-md.js?v=dfb362f0"></script>
 </body>
 </html>
