@@ -3,18 +3,19 @@ title: Shadow — Power Distribution System
 subtitle: A deep dive into the design of the power distribution system for UBC AeroDesign's 2024 competition aircraft, Shadow.
 team: UBC AeroDesign
 role: Power & Propulsion Lead
+credits: the buck module's original schematic was by a UBC UAS team member (cross-team collaboration); an AeroDesign teammate added the castellated edges. I did the analysis, characterisation, wiring hub, tail module, layout and system integration.
 date: 2023–24 season
 ---
 
-As the team's power and propulsion lead that season, I was mainly responsible for developing the power modules and the wiring hub: the backbone of the aircraft. *Shadow* flew in the Advanced Class of SAE Aero Design West 2024, at the Apollo XI RC Field in Van Nuys, California.
+As the team's power and propulsion lead that season, I was responsible for the wiring hub, tail module and system integration, and the power modules' analysis and characterisation: the backbone of the aircraft. *Shadow* flew in the Advanced Class of SAE Aero Design West 2024, at the Apollo XI RC Field in Van Nuys, California.
 
 ![Render of the wiring hub with the Cube Orange flight controller, sensor board and GPS-RTK2 on top, next to the tail power module](render-table.jpg#wide "The wiring hub (left), carrying the Cube Orange, the sensor board and a SparkFun GPS-RTK2, and the tail power module (right). Rendered in Blender from the Altium STEP models and Gerbers.")
 
-The goal was simple to state: custom power modules and a carrier board that power *Shadow*. It took three versions.
+The goal was simple to state: custom power modules and a carrier board that power *Shadow*. It took two revisions.
 
-![Carrier board V1](module-v1.jpg "V1")
-![Carrier board V2, with XT60 battery connectors](module-v2.jpg "V2")
-![The final version installed in Shadow, with the Cube Orange and GPS-RTK2](module-final.jpg "Final, installed in Shadow")
+![Wiring hub, Rev 1](module-v1.jpg "Rev 1")
+![Wiring hub, Rev 2, with XT60 battery connectors](module-v2.jpg "Rev 2 (redesign after the test flight)")
+![Wiring hub Rev 2 installed in Shadow, with the Cube Orange and GPS-RTK2](module-final.jpg "Rev 2, installed in Shadow")
 
 | | |
 |---|---|

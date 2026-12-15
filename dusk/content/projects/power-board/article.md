@@ -10,7 +10,7 @@ The power board sits between the flight battery and everything else in the aircr
 
 ![Render of Flight Controller v2 seated on the power board](render-stack.jpg#wide "The power board with Flight Controller v2 plugged in, rendered in Blender from the Altium STEP models and Gerbers.")
 
-I was the lead designer of this board, a clean-sheet redesign after the previous revision did not work. B. Liu is credited on the silkscreen for groundwork from that earlier revision.
+I was the lead designer of this board, a clean-sheet redesign after the previous revision did not work. An AeroDesign teammate is credited on the silkscreen for groundwork from that earlier revision.
 
 **Status:** built and flown in UBC AeroDesign's aircraft in the Advanced Class of SAE Aero Design 2025. Bench-characterised in November 2026 up to 1.9 A: the protection and regulation match the design, and three faults turned up; see [Validation](#validation) at the end.
 
@@ -25,7 +25,7 @@ I was the lead designer of this board, a clean-sheet redesign after the previous
 | Flight controller | Plugs in through two 1 × 14, 2.54 mm headers (J12, J13) |
 | Board | 110 × 60 mm, 6 layers |
 | Tools | Altium Designer |
-| Designers | W. Koo (lead) · B. Liu (earlier revision) |
+| Designers | W. Koo (lead) · an AeroDesign teammate (earlier revision) |
 
 ## Planning | From the chalkboard
 

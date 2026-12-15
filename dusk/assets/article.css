@@ -27,6 +27,7 @@
   font-family:var(--mono);font-size:.72rem;color:var(--dim)}
 .ar-meta span::before{content:"_";opacity:.6}
 .ar-meta b{color:var(--fg);font-weight:500}
+.ar-credits{font-family:var(--mono);font-size:.72rem;line-height:1.6;color:var(--dim);margin:.6rem 0 0;max-width:62ch}
 
 /* ---------- chapters ---------- */
 .ar-ch{padding:clamp(4rem,11vh,7rem) 0 1rem}
