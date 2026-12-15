@@ -4,21 +4,20 @@
   "statusLabel": "Ordered",
   "year": "2026",
   "spec": "4 channels · ±5 mA · ±100 V rails · 1 kHz · isolated",
-  "summary": "A four-channel, digitally controlled electrical vestibular stimulator for the UBC Sensorimotor Physiology Lab (ELEC 491 capstone). The client's single-channel board failed its bring-up: it was not the circuit that was simulated. Rev 1 is a 165 × 138 mm, 6-layer board, ordered in December 2026, with bench tests on dummy loads from January 2027.",
+  "summary": "A four-channel, digitally controlled electrical vestibular stimulator. Rev 1 is a 165 × 138 mm, 6-layer board, ordered in December 2026, with bench tests on dummy loads from January 2027.",
   "cover": {
     "src": "card.jpg",
-    "alt": "Render of the STIM Rev 1 board at an angle on a dark background: the Red Pitaya header on the left, four red and one black safety jack on the right",
+    "alt": "Render of the Rev 1 board at an angle on a dark background: the FPGA header on the left, four red and one black safety jack on the right",
     "fit": "cover"
   },
   "tldr": {
     "src": "tldr.jpg",
     "webp": "tldr.webp",
-    "alt": "Render of the STIM Rev 1 board at an angle on a dark background: the Red Pitaya header on the left, four red and one black safety jack on the right"
+    "alt": "Render of the Rev 1 board at an angle on a dark background: the FPGA header on the left, four red and one black safety jack on the right"
   },
   "strip": [
-    { "src": "thumb-system.jpg", "alt": "System block diagram, participant side", "caption": "System" },
-    { "src": "thumb-bench.jpg", "alt": "The client board on the bench with a supply, DMM and scope", "caption": "Client board" },
-    { "src": "thumb-render.jpg", "alt": "Render of the Rev 1 board", "caption": "Rev 1" }
+    { "src": "thumb-render.jpg", "alt": "Render of the Rev 1 board", "caption": "Rev 1" },
+    { "src": "thumb-system.jpg", "alt": "System block diagram", "caption": "System" }
   ],
   "link": "content/projects/vestibular-stimulator/index.html"
 }
