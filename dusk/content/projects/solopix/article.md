@@ -11,7 +11,7 @@ One microphone, an ESP32-C3 and 16 LEDs. No app, no phone, no venue equipment.
 
 ![Render of two white SoloPix RevA boards: the LED side and the ESP32-C3 side](cover.jpg#wide)
 
-<figure class="ar-fig wide"><video src="case-pulse.mp4" poster="case-pulse-poster.jpg" data-ambient muted loop playsinline preload="metadata" width="1280" height="720" style="width:100%;height:auto;aspect-ratio:16/9"></video><figcaption>Case concept. Animated render.</figcaption></figure>
+<figure class="ar-fig"><video src="case-pulse.mp4" poster="case-pulse-poster.jpg" data-ambient muted loop playsinline preload="metadata" width="540" height="674" style="display:block;width:100%;max-width:26rem;height:auto;aspect-ratio:540/674;margin:0 auto"></video><figcaption>Case concept.</figcaption></figure>
 
 | | |
 |---|---|
