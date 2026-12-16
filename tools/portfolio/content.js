@@ -144,8 +144,8 @@ ${key([
   const SOM = 'Flight controller SoM';
   P.push(hero(sec('02', SOM, 'Overview'), SOM, 'STM32H757 · 55 × 40 mm · 8 layers · 2 IMUs · 2 barometers · for ArduPilot · Rev A ordered, not tested', 'fc-hero', {}, `
 ${stats([['55 × 40', 'mm, 8 layers'], ['151', 'parts: 60 top, 91 bottom'], ['2 + 2', 'IMUs and barometers on separate buses'], ['140', 'pins to the carrier, two DF17 connectors']])}
-<div>${kicker('What it is for')}<p>A flight computer for UBC AeroDesign, built as a module: processor, sensors, storage and power path on one board that plugs into a carrier board and a payload board.</p></div>
-<div>${kicker('My role')}<p>Lead hardware designer: architecture, schematic, layout and manufacturing release, and bring-up support for the team's firmware developers. I trained a newer member on the power path. Rev A was ordered in December 2026 and is not tested yet, so these are renders from the Altium STEP and Gerbers.</p></div>`, [
+<div>${kicker('What it is for')}<p>A flight computer for UBC AeroDesign, built as a module: processor, sensors, storage and power on one board that plugs into a carrier and a payload board.</p></div>
+<div>${kicker('My role')}<p>Lead hardware designer: architecture, schematic, layout, manufacturing release, and bring-up support for the team's firmware developers. I trained a newer member on the power path. Rev A ordered Dec 2026, not tested; renders shown.</p></div>`, [
     text(`${kicker('Specifications')}${table([
       ['Processor', 'STM32H757XIH6, Cortex-M7, 400 MHz'],
       ['Firmware', 'ArduPilot, by the team\'s firmware developers (not started)'],
@@ -294,11 +294,12 @@ ${key([
     fig('g-shadow-render', 'Hub and power module', 'The hub with the Cube Orange fitted, beside one of the two power modules I designed: 5 V, 15 A (ISL8117A), hot-swappable dual batteries, voltage and current sensing. Render from the Altium models.'),
     fig('g-hub-installed', 'Installed', 'The hub in Shadow\'s fuselage with the Cube Orange and GNSS on top. I was power and propulsion lead that season.'),
     fig('g-shadow', 'Shadow, the aircraft it flew in', 'Shadow on a test day, 16 March 2024. It flew with this hub and both power modules at SAE Aero Design West 2024, Van Nuys, California.'),
-    text(`${kicker('Tools I use')}${table([
-      ['Design', 'Altium Designer, KiCad, LTspice'],
-      ['Firmware', 'C on STM32, ArduPilot / ChibiOS'],
-      ['Test', 'Python + PyVISA, scopes, e-loads'],
-      ['Mechanical', 'SolidWorks (CSWA), XFLR5'],
+    text(`${kicker('Skills')}${table([
+      ['Bench', 'Bring-up, waveform and thermal tests, failure write-ups'],
+      ['Design', 'Power protection, sensorless FOC drives, 6–8-layer mixed-signal layout'],
+      ['Tools', 'KiCad, Altium, LTspice, Rigol scope, STM32CubeIDE'],
+      ['Interfaces', 'CAN, UART, SPI, I2C'],
+      ['Software', 'Basic C (embedded), Python (test scripts)'],
     ])}${kicker('<span style="display:block;margin-top:.1in">Industry</span>')}<p>Tesla, Test System Engineer co-op (2025): high-voltage PCBAs and end-of-line test.</p><p>Dometic Marine, Product Design co-op (2024–25): hot-swap protection, ESD testing, 2 kW PCBA bring-up.</p>`),
     text(`${kicker('Full write-ups and source')}<p>Every project here has a write-up with schematics, raw test data, scripts and every scope capture.</p>${table([
       ['Site', 'weymenkoo.github.io/Personal-Site'],
