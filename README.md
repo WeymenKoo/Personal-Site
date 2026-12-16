@@ -29,3 +29,10 @@ to change the article. `portfolio.pdf` is separate: edit `tools/portfolio/conten
 
 Adding projects, writing an article, running it
 locally, and deploying: see **[dusk/README.md](dusk/README.md)**.
+
+## Claims and licence
+
+Every number on the site and in the PDF is listed in [claims.md](claims.md) with its label (design, measured,
+not tested). `npm run check-claims` checks the pages against it, as a client without JavaScript sees them.
+
+Code: [MIT](LICENSE). Text, photos, renders and pixel art: all rights reserved.

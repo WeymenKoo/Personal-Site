@@ -203,7 +203,8 @@
 
     document.title = title + " — Weymen Koo";
     var desc = fm.meta.subtitle || entry.summary;
-    if (desc) document.head.appendChild(el("meta", { name: "description", content: desc }));
+    var dm = document.querySelector('meta[name="description"]');   /* the prerendered page already has one */
+    if (desc) { if (dm) dm.setAttribute("content", desc); else document.head.appendChild(el("meta", { name: "description", content: desc })); }
 
     /* back link, title block, anything written above the first ## */
     var lead = parts.intro.filter(function (n) { return n.nodeName === "P"; })[0];
@@ -279,7 +280,7 @@
   }
 
   window.articleReady = Promise.all([
-    script(ASSETS + "vendor/marked.umd.js?v=7cdcc819"),
+    script(ASSETS + "vendor/marked.umd.js?v=dfb362f0"),
     get("entry.json", "json").catch(function (e) { console.error("[article]", e.message); return {}; }),
     get("article.md", "text"),
     get("sizes.json", "json").catch(function () { return {}; })
@@ -290,9 +291,9 @@
   }).catch(sorry).then(function () {
     /* fx.js (quote, pets, lightbox) and article.js (text-message reveal)
        read the page when they start, so they load after it's built */
-    return script(ASSETS + "fx.js?v=7cdcc819");
+    return script(ASSETS + "fx.js?v=dfb362f0");
   }).then(function () {
-    return script(ASSETS + "article.js?v=7cdcc819");
+    return script(ASSETS + "article.js?v=dfb362f0");
   }).then(function () {
     if (location.hash.length > 1) {
       var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));

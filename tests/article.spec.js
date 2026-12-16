@@ -150,9 +150,13 @@ test.describe('writing an article by following the README', () => {
   });
 
   test('the page in every project folder is the same file: nothing in it to edit', async () => {
-    const shell = fs.readFileSync(`${SITE}/content/projects/example/index.html`, 'utf8');
+    // apart from what tools/prerender.js writes: <title>, the description and the saved article
+    const strip = s => s.replace(/<title>[^<]*<\/title>/, '<title>')
+      .replace(/<meta name="description" content="[^"]*">/, '<meta name="description">')
+      .replace(/(<!-- prerendered by[^>]*-->)[\s\S]*?(<!-- \/prerendered -->)/, '$1$2');
+    const shell = strip(fs.readFileSync(`${SITE}/content/projects/example/index.html`, 'utf8'));
     for (const slug of fs.readdirSync(`${SITE}/content/projects`)) {
-      expect(fs.readFileSync(`${SITE}/content/projects/${slug}/index.html`, 'utf8'), slug).toBe(shell);
+      expect(strip(fs.readFileSync(`${SITE}/content/projects/${slug}/index.html`, 'utf8')), slug).toBe(shell);
     }
   });
 

@@ -3,8 +3,8 @@
   "status": "wip",
   "statusLabel": "Characterised",
   "year": "2026",
-  "spec": "12S bus · 10 A RMS · STM32G431 + DRV8323S · CAN-FD",
-  "summary": "A single-axis, sensored field-oriented-control motor controller for one joint of a cat-scale bipedal robot: 70 × 70 mm, 6 layers. Rev 1 was bench-characterised in November 2026 at up to 30 V and 10 A per phase: the bench found −10 V on a −7 V pin and a 280 A short-circuit trip at the gate driver's defaults, both now fixed, and set the Rev 2 list.",
+  "spec": "Design: 12S, 10 A RMS · tested: 30 V, 10 A DC · STM32G431 + DRV8323S",
+  "summary": "A single-axis field-oriented-control motor controller for one joint of a cat-scale bipedal robot: 70 × 70 mm, 6 layers, designed for a 12S bus and 10 A RMS. Rev 1 was bench-characterised in November 2026 at up to 30 V and 10 A DC in one phase, running sensorless: the bench found −10 V on a −7 V pin and a 280 A short-circuit trip at the gate driver's defaults, both now fixed, and set the Rev 2 list.",
   "cover": {
     "src": "card.jpg",
     "alt": "Render of the FOC motor controller, top side: three-phase bridge, bulk capacitors, DRV8323S and STM32G431, on brass standoffs",

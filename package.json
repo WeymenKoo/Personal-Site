@@ -6,7 +6,8 @@
     "test": "playwright test",
     "profile": "node tools/scroll-profile.js",
     "portfolio": "node tools/portfolio/build.js",
-    "stamp": "node tools/sizes.js && node tools/stamp.js"
+    "stamp": "node tools/sizes.js && node tools/prerender.js && node tools/stamp.js",
+    "check-claims": "node tools/check-claims.js"
   },
   "devDependencies": {
     "@playwright/test": "1.56.1"

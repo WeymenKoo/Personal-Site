@@ -1,6 +1,6 @@
 ---
 title: Flight Controller SoM
-subtitle: A flight-controller system-on-module for UBC AeroDesign, built around the STM32H757 and running ArduPilot.
+subtitle: A flight-controller system-on-module for UBC AeroDesign, built around the STM32H757, for ArduPilot.
 team: UBC AeroDesign
 role: Lead designer: architecture, schematic, layout, manufacturing release
 date: Rev A · Nov 2026
@@ -10,9 +10,11 @@ The 55 × 40 mm, 8-layer module carries the MCU, two IMUs, two barometers, a mag
 
 ![Render of the flight controller SoM, top side](cover.jpg#wide "Top side: STM32H757, USB-C, SWD header, boot and reset buttons.")
 
-**My role:** I led the design: the architecture, the schematic, the layout and the manufacturing release. I brought a newer member onto the board to train him. He selected the eFuse, the buck and the LDO under my review and did early routing, which I took over and finished.
+**My role:** I led the hardware design: the architecture, the schematic, the layout and the manufacturing release. Firmware belongs to the UBC AeroDesign firmware team; I support their bring-up. I brought a newer member onto the board to train him. He selected the eFuse, the buck and the LDO under my review and did early routing, which I took over and finished.
 
 **Status:** Rev A ordered, December 2026. Altium DRC clean (0 violations, 30 Nov 2026). Manufacturing files exported 30 Nov 2026. Not tested yet: bring-up starts when the boards arrive.
+
+**Measured / not tested:** nothing measured yet. Not tested: the whole board, including power-up and sensors. No firmware written yet.
 
 | | |
 |---|---|
@@ -24,7 +26,7 @@ The 55 × 40 mm, 8-layer module carries the MCU, two IMUs, two barometers, a mag
 | Storage | 32 KB FRAM (parameters), microSD (logs), 8 KB EEPROM (board ID) |
 | Power | 5 V from the carrier or USB-C, eFuse with a 1.1 A limit |
 | I/O | 16 PWM, 8 UARTs + USB, 4 I2C, 2 CAN, 5 ADC |
-| Assembly | 150 parts (59 top, 91 bottom), 22 test pads |
+| Assembly | 151 parts (60 top, 91 bottom), 22 test pads |
 | Designers | Weymen Koo (lead) · a teammate (trained on this board) |
 | Files | [Repository](https://github.com/WeymenKoo/AeroDesign-Flight-Controller-SoM) · [Schematic (PDF)](https://github.com/WeymenKoo/AeroDesign-Flight-Controller-SoM/blob/main/FC_SoM_RevA_Schematic.pdf) · [STEP model](https://github.com/WeymenKoo/AeroDesign-Flight-Controller-SoM/blob/main/mechanical/FC_SoM_RevA.step) |
 
@@ -118,7 +120,7 @@ About 200 vias sit in pads. They are epoxy filled and capped. No impedance contr
 
 ## Firmware
 
-ArduPilot board definition files (`hwdef.dat`, `hwdef-bl.dat`) are drafted and pass `chibios_hwdef.py`. They have not been compiled or run on hardware.
+No firmware is written yet; the UBC AeroDesign firmware team will port ArduPilot. Hardware notes for that port:
 
 - `define SMPS_PWR` is required. A build without it misconfigures the core supply.
 - Board ID `AP_HW_UBC_FCSOM` is a placeholder until allocated in ArduPilot's `board_types.txt`.
@@ -128,7 +130,7 @@ ArduPilot board definition files (`hwdef.dat`, `hwdef-bl.dat`) are drafted and p
 
 ## Manufacturing
 
-Built for JLCPCB. The Gerbers, BOM and pick-and-place file were exported on 15 Nov 2026 and checked against the PCB file: every pad, track and via is in the Gerbers, and the BOM and CPL list the same 150 parts.
+Built for JLCPCB. The Gerbers, BOM and pick-and-place file were exported on 30 Nov 2026 and checked against the PCB file: every pad, track and via is in the Gerbers, and the BOM and CPL list the same 151 parts.
 
 | Order setting | Value |
 |---|---|
