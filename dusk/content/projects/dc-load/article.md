@@ -8,7 +8,7 @@ date: 2024 – present
 
 An electronic load pulls a set current from whatever you plug into it, so you can see how a power supply holds up. I built Rev A in late 2024 and finally measured it properly in November 2026.
 
-**Does it work?** Yes, up to 1.93 A and about 36 W. The silkscreen says 10 A. The bench found why it stops short.
+**Does it work?** Yes, up to 1.93 A, and about 36 W continuous by the thermal model. The silkscreen says 10 A. The bench found why it stops short.
 
 **Measured / not tested:** measured to 1.93 A, and 10, 20 and 30 W in a 23-minute thermal run with no fan (21 Nov 2026); the ≈ 36 W continuous figure comes from the thermal model fitted to that run. Voltage readback does not work. Not tested: a stiff source such as a battery.
 

@@ -3,7 +3,7 @@
   "status": "wip",
   "statusLabel": "Ordered",
   "year": "2026",
-  "spec": "STM32H757 · 55 × 40 mm · 8 layers · ArduPilot",
+  "spec": "STM32H757 · 55 × 40 mm · 8 layers · for ArduPilot, no firmware yet",
   "summary": "A flight-controller system-on-module for UBC AeroDesign. The STM32H757, two IMUs, two barometers, a magnetometer, FRAM and microSD sit on one module that plugs into a carrier board through two Hirose DF17 connectors. I led the design and trained a newer member on the power path. Rev A is ordered, with bring-up when the boards arrive.",
   "cover": {
     "src": "card.jpg",

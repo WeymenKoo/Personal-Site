@@ -3,7 +3,7 @@
   "status": "wip",
   "statusLabel": "Ordered",
   "year": "2026",
-  "spec": "4 channels · ±5 mA · ±100 V rails · 1 kHz · isolated",
+  "spec": "Design: 4 channels · ±5 mA · ±100 V rails · 1 kHz · isolated",
   "summary": "A four-channel, digitally controlled electrical vestibular stimulator. Rev 1 is a 165 × 138 mm, 6-layer board, ordered in December 2026, with bench tests on dummy loads from January 2027.",
   "cover": {
     "src": "card.jpg",

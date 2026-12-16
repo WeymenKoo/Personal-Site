@@ -40,7 +40,7 @@ condition) · `derived` (calculated from measurements) · `flown` · `not tested
 | Flux linkage | KV ≈ 282 rpm/V, within 0.5 % of firmware value | measured | BENCH | ✅ |
 | Braking | 12 → 23 V bus at 3 A from 1000 rpm | measured | BENCH | ✅ |
 | Switching edge | 25.5 ns rise, +0.11 V overshoot (PDF scope call-out) | measured, run B4/20261122_172801 | prep/scope.py | ✅ in raw data, not in BENCH |
-| 12S bus, 10 A RMS, shaft load, encoder, CAN-FD | — | not tested | README Status | ❌ card spec lists "CAN-FD" and PDF spec lists encoder/CAN-FD with no "not tested" |
+| 12S bus, 10 A RMS, shaft load, encoder, CAN-FD | — | not tested | README Status | ✅ "not tested" on article, résumé, PDF (17 Dec) |
 | Revision names | Rev 1 built; next is "Rev 2" | — | README, BENCH | ❌ PDF says "Rev B" |
 
 ## AeroDesign power board (Rev3, flown board)
@@ -66,7 +66,7 @@ condition) · `derived` (calculated from measurements) · `flown` · `not tested
 | Claim | Value | Label | Source | Status |
 |---|---|---|---|---|
 | Max current | 1.93 A (2.04 A hot); firmware cap 1.90 A | measured 21 Nov 2026 | README, BENCH | ✅ |
-| Continuous power | ≈ 36 W (band 29–48 W) for Tj ≤ 125 °C, no fan | derived: thermal model fitted to the 10/20/30 W run (~23 min); 36 W itself was not run | BENCH test 7 | ❌ article/PDF/résumé say "36 W continuous" as if measured |
+| Continuous power | ≈ 36 W (band 29–48 W) for Tj ≤ 125 °C, no fan | derived: thermal model fitted to the 10/20/30 W run (~23 min); 36 W itself was not run | BENCH test 7 | ✅ labelled "modelled" / "thermal model" on card, article, résumé, PDF (17 Dec) |
 | Firmware/GUI limits | 35 W peak, ≈ 23 W continuous | design (enforced) | firmware/README | ✅ |
 | Load steps | 11–16 µs (10–90 %), ≤ 1.5 % overshoot, 0.1–1.8 A | measured | README, BENCH | ❌ PDF says "≤ 0.6 %" (true for the 1.7 A step only) |
 | Readback | ±10 mA to 1.9 A | measured | README | ✅ |
@@ -89,6 +89,13 @@ condition) · `derived` (calculated from measurements) · `flown` · `not tested
 | eFuse limit | 1.1 A | design | README | ✅ |
 | DRC | 0 violations, 30 Nov 2026 | measured (tool) | README | ✅ |
 
+## Vestibular stimulator (Rev 1)
+
+| Claim | Value | Label | Source | Status |
+|---|---|---|---|---|
+| State | Rev 1 ordered Dec 2026; dummy-load tests from Jan 2027 | — | article | ✅ |
+| Output, rate, rails, isolation | ±5 mA ±1 %, ≥ 1 kHz, ±100 V rails, 7.0 mm barrier | design | article spec | ✅ labelled "Design" on card and article (17 Dec) |
+
 ## Shadow power modules (2023–24, other work)
 
 | Claim | Value | Label | Source | Status |
@@ -109,6 +116,8 @@ condition) · `derived` (calculated from measurements) · `flown` · `not tested
 A page fails if the pattern appears and none of the required words are within 80 characters.
 
 ```rules
+14-bit encoder => not tested
+±5 mA => design
 12S => design, target, built for, planned, not tested, untested, hasn't, has not, full
 10 A RMS => design, target, not tested
 10 A rms => design, target, not tested
