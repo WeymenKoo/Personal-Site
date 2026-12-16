@@ -21,7 +21,7 @@ The 55 × 40 mm, 8-layer module carries the MCU, two IMUs, two barometers, a mag
 | Revision | Rev A |
 | Board | 55 × 40 mm, 8 layers, ENIG, black mask, white silkscreen |
 | Processor | STM32H757XIH6, Cortex-M7 at 400 MHz, 2 MB flash |
-| Firmware | ArduPilot (ChibiOS) |
+| Firmware | ArduPilot (ChibiOS), to be ported by the team; none written yet |
 | Sensors | 2 IMUs, 2 barometers, magnetometer |
 | Storage | 32 KB FRAM (parameters), microSD (logs), 8 KB EEPROM (board ID) |
 | Power | 5 V from the carrier or USB-C, eFuse with a 1.1 A limit |

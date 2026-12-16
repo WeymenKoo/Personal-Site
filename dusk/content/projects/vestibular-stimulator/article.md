@@ -9,9 +9,9 @@ Electrical vestibular stimulation (EVS) passes a few milliamps through electrode
 
 ![Render of the Rev 1 board](cover.jpg#wide "Rev 1: FPGA header and isolators on the left, the current channels in the middle, the electrode jacks on the right.")
 
-**Status:** Rev 1 ordered, December 2026. Bench tests on electrical dummy loads from January 2027.
+**Status:** Rev 1 ordered, December 2026. Bench tests on electrical dummy loads from January 2027. The figures below are design targets; none is measured yet.
 
-| | |
+| Design target | |
 |---|---|
 | Output | up to `±5 mA` per channel, within `±1 %` of the command |
 | Update rate | `≥ 1 kHz`, jitter `< 100 µs` |
