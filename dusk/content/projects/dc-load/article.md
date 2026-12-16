@@ -8,9 +8,9 @@ date: 2024 – present
 
 An electronic load pulls a set current from whatever you plug into it, so you can see how a power supply holds up. I built Rev A in late 2024 and finally measured it properly in November 2026.
 
-**Does it work?** Yes, up to 1.93 A and about 36 W. The silkscreen says 10 A. The bench found why it stops short, and Rev B is designed around that.
+**Does it work?** Yes, up to 1.93 A and about 36 W. The silkscreen says 10 A. The bench found why it stops short.
 
-**Measured / not tested:** measured to 1.93 A, and 10, 20 and 30 W in a 23-minute thermal run with no fan (21 Nov 2026); the ≈ 36 W continuous figure comes from the thermal model fitted to that run. Voltage readback does not work. Not tested: a stiff source such as a battery. Rev B was never built.
+**Measured / not tested:** measured to 1.93 A, and 10, 20 and 30 W in a 23-minute thermal run with no fan (21 Nov 2026); the ≈ 36 W continuous figure comes from the thermal model fitted to that run. Voltage readback does not work. Not tested: a stiff source such as a battery.
 
 ## Rev A | The board
 
@@ -52,7 +52,7 @@ It's been a working tool since: it was the load for the [AeroDesign power board'
 <table class="ar-fix">
 <thead><tr><th>What broke</th><th></th><th>Why, and the fix</th></tr></thead>
 <tbody>
-<tr><td>It stops at 1.93 A, not 10 A.</td><td>→</td><td>The op-amps run from a 4.096 V reference, so they can't drive the MOSFET gates any higher. Rev B gives them a 12 V rail.</td></tr>
+<tr><td>It stops at 1.93 A, not 10 A.</td><td>→</td><td>The op-amps run from a 4.096 V reference, so they can't drive the MOSFET gates any higher. They need a higher rail.</td></tr>
 <tr><td>Voltage readback is stuck at 3.98 V, whatever's connected.</td><td>→</td><td>Two resistors swapped in the schematic turned the amplifier into a latch. Swap them back.</td></tr>
 <tr><td>Every setpoint reads 8 % low.</td><td>→</td><td>6.6 mΩ of copper in the return path counts as sense resistance. Found with a meter, one trace segment at a time.</td></tr>
 <tr><td>At power-up, it asked for 5.6 A before the microcontroller even started.</td><td>→</td><td>The DAC remembers its last value. Zeroed, and the firmware checks it at every boot.</td></tr>
@@ -77,8 +77,8 @@ What I took from it:
 ![The DAC and the 4.096 V reference](sch-dac-reference.png "The DAC and its reference.")
 ![The voltage-sense difference amplifier and the current-sense amplifier](sch-sense.png "Voltage and current sense. The voltage amplifier is the one with the swapped resistors.")
 
-## Rev B | On hold
+## Next | On hiatus
 
-Every one of those is fixed in the design: full gate drive, four bigger MOSFETs with a blower, a voltage sense that works, and protection in hardware instead of firmware. The target is 10 A and 150 W. The schematic is done and every part is placed; nothing is routed or built. The project is on hiatus, so it stops there for now.
+Rev A doesn't meet its spec, but the bench found every reason why, and that is enough to inform the next revision. The project is on hiatus until then.
 
 The hardware, firmware, GUI, test scripts and the full bench report are in the [repository](https://github.com/WeymenKoo/DC-Electronic-Load).

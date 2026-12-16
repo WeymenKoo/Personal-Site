@@ -2,7 +2,7 @@
 // and purpose, then design and layout, then testing, then use. Numbers come from the projects' reports:
 //   power board  github.com/WeymenKoo/AeroDesign-Power-Board (README, bench_test/results/*/notes.txt)
 //   FOC          github.com/WeymenKoo/FOC-Motor-Controller (README.md, bench session)
-//   DC load      github.com/WeymenKoo/DC-Electronic-Load (bench_test/README.md, RevB/README.md)
+//   DC load      github.com/WeymenKoo/DC-Electronic-Load (bench_test/README.md, BENCH.md)
 //   SoM          github.com/WeymenKoo/AeroDesign-Flight-Controller-SoM (README.md)
 module.exports = ({ fig, scope, text, table, stats, key, kicker, grid, hero, page, layoutMarks, LEGEND, frame, cap }) => {
   const P = [];
@@ -15,7 +15,7 @@ module.exports = ({ fig, scope, text, table, stats, key, kicker, grid, hero, pag
   <div class="cjk">许梣焕</div>
   <p class="lede">Electrical engineering, UBC (B.A.Sc. 2027). I design, lay out, build and test circuit boards: power electronics, motor control and flight avionics.</p>
   <div class="toc">${table([
-    ['01', '<b>AeroDesign power board</b><br>5 V, rated 15 A, tested to 1.9 A. Flown 2025.'],
+    ['01', '<b>AeroDesign power board</b><br>5 V, 15 A design rating. Flown 2025.'],
     ['02', '<b>Flight controller SoM</b><br>STM32H757, 8 layers. Rev A ordered, not tested.'],
     ['03', '<b>FOC motor controller</b><br>Designed for 12S, 10 A rms. Tested at 30 V, 10 A DC.'],
     ['04', '<b>DC electronic load</b><br>Programmable load, 1.93 A. On hiatus.'],
@@ -37,7 +37,7 @@ ${stats([['5 V 15 A', 'one protected rail, design rating'], ['91–94 %', 'effic
 <div>${kicker('My role')}<p>Lead designer: requirements, schematic, layout, bring-up and bench characterisation. A clean-sheet redesign after the previous revision did not work.</p></div>`, [
     text(`${kicker('Specifications')}${table([
       ['Input', '2S–4S LiPo, 7–22 V'],
-      ['Output', '5 V, 15 A rated (design); tested to 1.9 A'],
+      ['Output', '5 V, 15 A (design rating, from the power budget)'],
       ['Buck', 'TI LM5146, 2 × AON7534, 3.3 µH, 300 kHz'],
       ['Input protection', 'TPS25983 eFuse: UVLO 5.97 V, OVP 24.86 V, 17.8 A; reverse-polarity P-FET; TVS'],
       ['Output protection', 'second TPS25983: 17.8 A, retries then latches'],
@@ -46,7 +46,7 @@ ${stats([['5 V 15 A', 'one protected rail, design rating'], ['91–94 %', 'effic
       ['Board', '110 × 60 mm, 6 layers'],
       ['Tool', 'Altium Designer'],
     ])}`),
-    text(`${kicker('Status')}<p>Built in March 2025 and flown at SAE Aero Design 2025 in aircraft 221.</p><p>Characterised on the bench in November 2026 from 0 to 1.9 A (not tested from 2 to 15 A): regulation, start-up, transient response and every protection threshold match the design. The same tests exposed three weaknesses, which are designed out in Rev B (page 6).</p>${kicker('In this section')}${table([['p. 3', 'Design: from plan to architecture'], ['p. 4', 'Layout'], ['p. 5', 'Test results'], ['p. 6', 'In the aircraft']])}`),
+    text(`${kicker('Status')}<p>Built in March 2025 and flown in aircraft 221: one test flight, then SAE Aero Design 2025.</p><p>Characterised on the bench in November 2026 from 0 to 1.9 A (not tested from 2 to 15 A): regulation, start-up, transient response and every protection threshold match the design. The same tests exposed three weaknesses, which are designed out in Rev B (page 6).</p>${kicker('In this section')}${table([['p. 3', 'Design: from plan to architecture'], ['p. 4', 'Layout'], ['p. 5', 'Test results'], ['p. 6', 'In the aircraft']])}`),
   ]));
 
   P.push(grid(sec('01', PB, 'Design'), 'From a chalkboard to one protected power path', 'Requirements → architecture → settings', [
@@ -119,13 +119,13 @@ ${key([
       ['UVLO on / off', '5.97 / 5.48 V', '≈ 5.98 / 5.54 V'],
       ['OVP off / on', '24.86 / 22.79 V', '≈ 24.9 / 23.0 V'],
       ['Reverse, −22 V', 'blocked', '< 10 µA'],
-    ], ['', 'Design', 'Measured'])}<p class="muted">Tested from 0 to 1.9 A, the limit of my load. 2–15 A is the next campaign.</p>`),
+    ], ['', 'Design', 'Measured'])}<p class="muted">Tested from 0 to 1.9 A, the limit of the load available. Testing continues from 2 to 15 A.</p>`),
   ]));
 
   P.push(grid(sec('01', PB, 'In use'), 'In use: a full competition season', 'SAE Aero Design 2025, Advanced Class · aircraft 221', [
     fig('pb-stack', 'As a stack', 'How it is used: Flight Controller v2 (a teammate\'s design) plugs into J12 / J13 and takes its 5 V and every servo, radio and camera signal through them. Render from the STEP models.'),
     fig('pb-installed', 'Installed', 'In the fuselage, May 2025: the power board at the bottom of the stack, the flight controller and GNSS board above it, the telemetry radio beside it.'),
-    fig('pb-flight', 'Flown', 'Aircraft 221 in the air at SAE Aero Design 2025. The board powered every servo, the receiver, telemetry, camera and flight controller at SAE Aero Design 2025.'),
+    fig('pb-flight', 'Flown', 'Aircraft 221 in the air at SAE Aero Design 2025. The board powered every servo, the receiver, telemetry, camera and flight controller.'),
     text(`${kicker('What testing changed for Rev B')}${table([
       ['Input', 'Bulk damping at the input: a live 4S plug-in rings the supply leads to 1.8 × VIN.'],
       ['Buck output', '≥ 47 µF more, and 16 V capacitors: an eFuse trip dumps the inductor\'s energy into too little capacitance.'],
@@ -145,10 +145,10 @@ ${key([
   P.push(hero(sec('02', SOM, 'Overview'), SOM, 'STM32H757 · 55 × 40 mm · 8 layers · 2 IMUs · 2 barometers · for ArduPilot · Rev A ordered, not tested', 'fc-hero', {}, `
 ${stats([['55 × 40', 'mm, 8 layers'], ['151', 'parts: 60 top, 91 bottom'], ['2 + 2', 'IMUs and barometers on separate buses'], ['140', 'pins to the carrier, two DF17 connectors']])}
 <div>${kicker('What it is for')}<p>A flight computer for UBC AeroDesign, built as a module: processor, sensors, storage and power path on one board that plugs into a carrier board and a payload board.</p></div>
-<div>${kicker('My role')}<p>Lead designer: architecture, schematic, layout and manufacturing release. I trained a newer member on the power path. Rev A was ordered in December 2026 and is not tested yet, so these are renders from the Altium STEP and Gerbers.</p></div>`, [
+<div>${kicker('My role')}<p>Lead hardware designer: architecture, schematic, layout and manufacturing release, and bring-up support for the team's firmware developers. I trained a newer member on the power path. Rev A was ordered in December 2026 and is not tested yet, so these are renders from the Altium STEP and Gerbers.</p></div>`, [
     text(`${kicker('Specifications')}${table([
       ['Processor', 'STM32H757XIH6, Cortex-M7, 400 MHz'],
-      ['Firmware', 'ArduPilot (board files drafted, not yet compiled)'],
+      ['Firmware', 'ArduPilot, by the team\'s firmware developers (not started)'],
       ['IMUs', 'LSM6DSV32X (SPI1), ICM-42688-P (SPI5)'],
       ['Barometers', 'DPS368 (SPI1), MS5611 (SPI5)'],
       ['Magnetometer', 'LIS2MDL'],
@@ -231,7 +231,7 @@ ${key([
   P.push(hero(sec('04', EL, 'Overview'), EL, 'Rev A · 2 × IRF530 linear stage · STM32F103 · 12-bit DAC, 4.096 V reference · USB-C · two 4-layer boards', 'el-photo', {}, `
 ${stats([['1.93 A', 'maximum current, Rev A'], ['≈ 36 W', 'continuous, no fan (thermal model)'], ['12 µs', 'load-step rise time, ≤ 1.5 % overshoot'], ['±10 mA', 'current readback to 1.9 A']])}
 <div>${kicker('What it is for')}<p>A programmable load for testing power supplies and batteries: set a current over USB and it sinks it, steady or as a square wave. It was the load in the power board's bench tests in section 01.</p></div>
-<div>${kicker('My role')}<p>A personal project: schematic, layout and the characterisation. Rev A is built; voltage readback does not work. Rev B (10 A, 150 W target) has a schematic and a placed PCB, not routed. The project is on hiatus.</p></div>`, [
+<div>${kicker('My role')}<p>A personal project: schematic, layout and the characterisation. Rev A is built and tested to its limits; voltage readback does not work. The results are enough to inform a next revision. The project is on hiatus.</p></div>`, [
     text(`${kicker('Specifications, Rev A')}${table([
       ['Power board', '2 × IRF530, one op-amp current loop per FET, 0.2 Ω source resistors'],
       ['Control board', 'STM32F103, MCP4725 12-bit DAC, REF5040 4.096 V reference'],
@@ -265,8 +265,7 @@ ${key([
     text(`${kicker('Design notes')}<ul>
       <li>The high-current path is one wide pour around the cut-out, with the solder mask opened over it.</li>
       <li>Linear, not switched: the FETs burn the power, so the thermal path sets the rating. Measured: 0.99 K/W heatsink to ambient.</li>
-      <li>Rev A limit: the loops run from the 4.096 V reference, so gate drive stops at 4.1 V and current at 1.93 A.</li>
-      <li>Rev B (not built): op-amps on a 12 V rail, four TO-247 FETs, 4-wire voltage sense. Target 10 A and 150 W.</li></ul>`),
+      <li>Rev A limit: the loops run from the 4.096 V reference, so gate drive stops at 4.1 V and current at 1.93 A.</li></ul>`),
   ]));
 
   P.push(grid(sec('04', EL, 'Test and use'), 'Test results, and the load at work', 'KORAD KA3005P as the source · RIGOL DHO804 · every test a Python script with a safety monitor', [

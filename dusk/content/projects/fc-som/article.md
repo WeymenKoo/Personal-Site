@@ -10,11 +10,11 @@ The 55 × 40 mm, 8-layer module carries the MCU, two IMUs, two barometers, a mag
 
 ![Render of the flight controller SoM, top side](cover.jpg#wide "Top side: STM32H757, USB-C, SWD header, boot and reset buttons.")
 
-**My role:** I led the design: the architecture, the schematic, the layout and the manufacturing release. I brought a newer member onto the board to train him. He selected the eFuse, the buck and the LDO under my review and did early routing, which I took over and finished.
+**My role:** I led the hardware design: the architecture, the schematic, the layout and the manufacturing release. Firmware belongs to the UBC AeroDesign firmware team; I support their bring-up. I brought a newer member onto the board to train him. He selected the eFuse, the buck and the LDO under my review and did early routing, which I took over and finished.
 
 **Status:** Rev A ordered, December 2026. Altium DRC clean (0 violations, 30 Nov 2026). Manufacturing files exported 30 Nov 2026. Not tested yet: bring-up starts when the boards arrive.
 
-**Measured / not tested:** nothing measured yet. Not tested: the whole board, including power-up, sensors and ArduPilot (board files drafted, never compiled).
+**Measured / not tested:** nothing measured yet. Not tested: the whole board, including power-up and sensors. No firmware written yet.
 
 | | |
 |---|---|
@@ -120,7 +120,7 @@ About 200 vias sit in pads. They are epoxy filled and capped. No impedance contr
 
 ## Firmware
 
-ArduPilot board definition files (`hwdef.dat`, `hwdef-bl.dat`) are drafted and pass `chibios_hwdef.py`. They have not been compiled or run on hardware.
+No firmware is written yet; the UBC AeroDesign firmware team will port ArduPilot. Hardware notes for that port:
 
 - `define SMPS_PWR` is required. A build without it misconfigures the core supply.
 - Board ID `AP_HW_UBC_FCSOM` is a placeholder until allocated in ArduPilot's `board_types.txt`.

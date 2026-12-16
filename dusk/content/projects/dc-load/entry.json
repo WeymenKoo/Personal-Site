@@ -4,7 +4,7 @@
   "statusLabel": "On hiatus",
   "year": "2024–26",
   "spec": "Rev A: 1.93 A · 36 W · 2 × IRF530 · USB-C",
-  "summary": "A programmable DC load for testing power supplies and batteries. Rev A was built in late 2024 and bench-tested in November 2026: it reaches 1.93 A and about 36 W, and the tests confirmed the gate-drive and voltage-sense faults a schematic review had predicted. Rev B, with four MOSFETs and full gate drive, has a finished schematic and a placed board. The project is on hiatus.",
+  "summary": "A programmable DC load for testing power supplies and batteries. Rev A was built in late 2024 and bench-tested in November 2026: it reaches 1.93 A and about 36 W, and the tests confirmed the gate-drive and voltage-sense faults a schematic review had predicted. The results are enough to inform a next revision. The project is on hiatus.",
   "cover": {
     "src": "card.jpg",
     "alt": "Rev A on the bench: the control board stacked on the power board, scope probes clipped on, a scope glowing behind",

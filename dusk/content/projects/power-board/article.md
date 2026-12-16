@@ -12,9 +12,9 @@ The power board sits between the flight battery and everything else in the aircr
 
 I was the lead designer of this board, a clean-sheet redesign after the previous revision did not work. An AeroDesign teammate is credited on the silkscreen for groundwork from that earlier revision.
 
-**Status:** built and flown in UBC AeroDesign's aircraft in the Advanced Class of SAE Aero Design 2025. Bench-characterised in November 2026 up to 1.9 A: the protection and regulation match the design, and three faults turned up; see [Validation](#validation) at the end.
+**Status:** built and flown in UBC AeroDesign's aircraft: one test flight, then the Advanced Class of SAE Aero Design 2025. Bench-characterised in November 2026 up to 1.9 A: the protection and regulation match the design, and three faults turned up; see [Validation](#validation) at the end.
 
-**Measured / not tested:** measured from 0 to 1.9 A (Nov 2026, limited by the load). Not tested: 2 to 15 A, the 17.81 A current limit, a 15 A thermal soak, a real LiPo plug-in.
+**Measured / not tested:** measured from 0 to 1.9 A (Nov 2026, limited by the load available). Not tested yet: 2 to 15 A, the 17.81 A current limit, a 15 A thermal soak, a real LiPo plug-in. Testing continues when a bigger load arrives.
 
 | | |
 |---|---|
@@ -180,7 +180,7 @@ The fix was rework, done on 22 March 2025: a strip of 2.54 mm perfboard with a h
 
 ## SAE Aero Design 2025
 
-The power board and Flight Controller v2 flew in UBC AeroDesign's aircraft, number 221, in the Advanced Class of SAE Aero Design 2025.
+The power board and Flight Controller v2 flew in UBC AeroDesign's aircraft, number 221: one test flight, then several flights in the Advanced Class of SAE Aero Design 2025.
 
 ![Team members holding aircraft 221 up before a flight](comp-2025-launch.jpg#wide "Aircraft 221 at SAE Aero Design 2025.")
 
@@ -190,7 +190,7 @@ Results: [SAE Aero Design Advanced Class results (PDF)](https://www.saeaerodesig
 
 ## Validation | Bench tests
 
-In November 2026 I characterised it on the bench: a KORAD KA3005P supply, a RIGOL DHO804 scope, a Brymen BM235 meter and my own [DC electronic load](../dc-load/index.html), all driven from Python with every test scripted and logged.
+In 2025 the board arrived the day before a test flight, so it got a smoke test and multimeter checks, nothing more. In November 2026 I characterised it on the bench: a KORAD KA3005P supply, a RIGOL DHO804 scope, a Brymen BM235 meter and my own [DC electronic load](../dc-load/index.html), all driven from Python with every test scripted and logged.
 
 ![The bench: a bench supply, a scope, the DC load on its heat-pipe heatsink, and the power board with probe wires soldered on](bench-setup.jpg#wide "The bench, November 2026. The power board is at the bottom, with probe wires soldered on.")
 

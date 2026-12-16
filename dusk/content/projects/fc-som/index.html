@@ -30,9 +30,9 @@
 <main id="article"><!-- prerendered by tools/prerender.js from article.md: do not edit -->
 <section id="top"><div class="ar-bar"><a href="../../../index.html#projects">← Projects</a><span class="brand">WK<span class="long"> · TOP FLOOR</span></span></div><div class="ar"><header class="ar-head"><span class="st wip">Ordered</span><h1>Flight Controller SoM</h1><p class="ar-sub">A flight-controller system-on-module for UBC AeroDesign, built around the STM32H757, for ArduPilot.</p><p class="ar-meta"><span><b>UBC AeroDesign</b></span><span>Role/ <b>Lead designer: architecture, schematic, layout, manufacturing release</b></span><span>Date/ <b>Rev A · Nov 2026</b></span></p></header><p class="ar-lead">The 55 × 40 mm, 8-layer module carries the MCU, two IMUs, two barometers, a magnetometer, FRAM, microSD and the power path. It plugs into a carrier board and a payload board through two Hirose DF17 board-to-board connectors.</p>
 <figure class="ar-fig wide" style="--r: 1.7777777777777777;"><a class="ar-full" href="cover.jpg" title="Enlarge"><img src="cover.jpg" alt="Render of the flight controller SoM, top side" width="2000" height="1125" loading="lazy" decoding="async" style="--ar: 2000/1125; --w: 2000px; --r: 1.7777777777777777;"></a><figcaption>Top side: STM32H757, USB-C, SWD header, boot and reset buttons.</figcaption></figure>
-<p><strong>My role:</strong> I led the design: the architecture, the schematic, the layout and the manufacturing release. I brought a newer member onto the board to train him. He selected the eFuse, the buck and the LDO under my review and did early routing, which I took over and finished.</p>
+<p><strong>My role:</strong> I led the hardware design: the architecture, the schematic, the layout and the manufacturing release. Firmware belongs to the UBC AeroDesign firmware team; I support their bring-up. I brought a newer member onto the board to train him. He selected the eFuse, the buck and the LDO under my review and did early routing, which I took over and finished.</p>
 <p><strong>Status:</strong> Rev A ordered, December 2026. Altium DRC clean (0 violations, 30 Nov 2026). Manufacturing files exported 30 Nov 2026. Not tested yet: bring-up starts when the boards arrive.</p>
-<p><strong>Measured / not tested:</strong> nothing measured yet. Not tested: the whole board, including power-up, sensors and ArduPilot (board files drafted, never compiled).</p>
+<p><strong>Measured / not tested:</strong> nothing measured yet. Not tested: the whole board, including power-up and sensors. No firmware written yet.</p>
 <div class="ar-scroll"><table class="ar-table nohead">
 <thead>
 <tr>
@@ -253,7 +253,7 @@
 <figure class="ar-fig wide" style="--r: 1.7777777777777777;"><a class="ar-full" href="all-signal-layers.jpg" title="Enlarge"><img src="all-signal-layers.jpg" alt="The four signal layers overlaid, seen from above" width="2000" height="1125" loading="lazy" decoding="async" style="--ar: 2000/1125; --w: 2000px; --r: 1.7777777777777777;"></a><figcaption>All four signal layers (L1, L3, L6, L8), seen from above.</figcaption></figure>
 <p>About 200 vias sit in pads. They are epoxy filled and capped. No impedance control is needed (USB full speed only).</p>
 </div></section><section id="firmware" class="ar-ch"><div class="ar"><p class="ar-kick"><b>04</b></p><h2>Firmware</h2>
-<p>ArduPilot board definition files (<code class="ar-num">hwdef.dat</code>, <code class="ar-num">hwdef-bl.dat</code>) are drafted and pass <code class="ar-num">chibios_hwdef.py</code>. They have not been compiled or run on hardware.</p>
+<p>No firmware is written yet; the UBC AeroDesign firmware team will port ArduPilot. Hardware notes for that port:</p>
 <ul>
 <li><code class="ar-num">define SMPS_PWR</code> is required. A build without it misconfigures the core supply.</li>
 <li>Board ID <code class="ar-num">AP_HW_UBC_FCSOM</code> is a placeholder until allocated in ArduPilot's <code class="ar-num">board_types.txt</code>.</li>

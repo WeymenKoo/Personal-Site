@@ -27,7 +27,7 @@ condition) · `derived` (calculated from measurements) · `flown` · `not tested
 | Highest bus tested | 30 V | measured 22 Nov 2026 | README, BENCH | ✅ |
 | Phase current, design | 10 A RMS continuous, 14 A peak | design, not tested | README | ❌ card spec "10 A RMS", PDF TOC "10 A rms", repo description "10 A RMS" unlabelled |
 | Phase current, tested | 10 A DC in one phase (parked rotor) at 30 V | measured 22 Nov 2026 | README, BENCH | ❌ article stat "10 A held per phase at 30 V", card summary, résumé and PDF drop "DC" |
-| Control mode | Sensorless only (open-loop start → flux observer) | measured | BENCH | ❌ card summary "sensored", repo description "Sensored FOC" |
+| Control mode | Sensorless only (open-loop start → flux observer). Designed for the encoder, not proven: don't say sensored | measured | BENCH | ❌ card summary "sensored", repo description "Sensored FOC" |
 | Speed | 3000 rpm, unloaded, sensorless | measured 22 Nov 2026 | BENCH | ✅ |
 | Starts | 50 / 50 reached closed loop, 2.45 s ± 40 ms | measured | BENCH | ✅ |
 | Current sense | within 1–2 % (3 A and 5 A holds) | measured | README, BENCH | ✅ |
@@ -57,9 +57,9 @@ condition) · `derived` (calculated from measurements) · `flown` · `not tested
 | Hot-plug peak | 30.5 V at 16.8 V in | measured | BENCH | ✅ |
 | eFuse limit 17.81 A, 2 ms blanking | — | design, not tested | BENCH "Not tested" | ✅ |
 | 2–15 A regulation, efficiency, ripple; 15 A thermal soak; real LiPo plug-in | — | not tested | BENCH | ✅ |
-| Flown | SAE Aero Design 2025, Advanced Class, aircraft 221 | flown (competition photos, results link) | article, README | ❓ card thumbnail alt says "Aircraft 22"; PDF says "flown for the whole 2025 season" |
-| 2025 test record | "The board flew the 2025 season without bench data" (article) | — | — | ❓ you said a page claiming "no recorded test data" is wrong: this is the remaining sentence like it |
-| Team placing | 6th overall, Advanced Class 2025 (résumé) | — | résumé only | ❓ could not open the SAE results PDF from here (host blocked) |
+| Flown | one test flight, then several flights at SAE Aero Design 2025, Advanced Class, aircraft 221 | flown | Weymen, 16 Dec 2026 | ❌ card alt said "Aircraft 22"; PDF said "whole 2025 season" (fixed) |
+| 2025 test record | smoke test and multimeter checks only; the board arrived the day before a test flight | — | Weymen, 16 Dec 2026 | ✅ |
+| Team placing | 6th overall, Advanced Class 2025 | — | Weymen, 16 Dec 2026 | ✅ |
 
 ## DC electronic load
 
@@ -72,19 +72,18 @@ condition) · `derived` (calculated from measurements) · `flown` · `not tested
 | Readback | ±10 mA to 1.9 A | measured | README | ✅ |
 | Setpoint | ±7 mA calibrated (0–1.83 A), −8 % uncalibrated | measured | README | ✅ |
 | Voltage readback | does not work (P2) | measured | README | ❌ PDF and card omit it |
-| Rev B | 10 A, 150 W | design target | RevB/README | ✅ |
-| Rev B state | schematic and placement only; project on hiatus | — | README, RevB/README | ❌ repo description "Rev B 150 W in layout"; PDF "designed and simulated"; article "done and simulated" (no simulation in the repo) |
-| Rev B parts | "4 × IRFP250N" (résumé) | — | RevB/README says "four TO-247 MOSFETs" | ❓ part number not in the repo |
+| Next revision | none designed; the findings are enough to inform one. Do not cite Rev B targets (10 A, 150 W were never confirmed) | — | Weymen, 16 Dec 2026 | ❌ repo description, PDF, article, résumé (all fixed on the branch) |
+| Rev B parts | "4 × IRFP250N" (résumé) | — | never decided (Weymen, 16 Dec) | ❌ removed |
 | Rev A status | on hiatus; used as a bench tool | — | README | ❌ PDF TOC/role "Built, in use" without the hiatus |
 | CAD tool | Altium | — | README | ❌ repo description says "KiCad" |
-| Boards | "two 4-layer boards" (PDF) | — | not in README | ❓ |
+| Boards | two 4-layer boards | design | Weymen, 16 Dec 2026 | ✅ |
 
 ## Flight controller SoM (Rev A)
 
 | Claim | Value | Label | Source | Status |
 |---|---|---|---|---|
 | State | Rev A ordered Dec 2026, not tested | — | README | ❌ PDF "design complete, not yet built/fabricated" |
-| Firmware | ArduPilot hwdef drafted, passes `chibios_hwdef.py`, never compiled or run | not tested | README | ❌ article subtitle "running ArduPilot", PDF cover "runs ArduPilot" |
+| Firmware | none written; the UBC AeroDesign firmware team will port ArduPilot; Weymen designs the hardware and supports bring-up | — | Weymen, 16 Dec 2026 | ❌ README, article and PDF said hwdef files were drafted (fixed on the branch) |
 | Parts | 151 (60 top, 91 bottom), export 30 Nov 2026 | design | README | ❌ article and PDF say 150 (59 top); article says export "15 Nov" |
 | BGA | TFBGA-265 | design | README | ❌ résumé says "240-ball BGA" |
 | eFuse limit | 1.1 A | design | README | ✅ |
@@ -101,7 +100,7 @@ condition) · `derived` (calculated from measurements) · `flown` · `not tested
 | Claim | Where | Status |
 |---|---|---|
 | "Boards I laid out, assembled, and debugged myself" | home lede | ❌ FOC and SoM were assembled by JLCPCB; SoM not yet debugged |
-| Graduation | résumé "09/2021 – 06/2027"; your step-3 bio says "May 2027" | ❓ |
+| Graduation | spring 2027 (ceremony week spans late May to early June); résumé "09/2021 – 06/2027" | ✅ |
 | Firmware authorship | PDF "My role" lists "firmware" (DC load) and "firmware bring-up" (FOC); repos say firmware written by Claude | ❌ |
 
 ## Checker rules
@@ -118,6 +117,11 @@ A page fails if the pattern appears and none of the required words are within 80
 56 V => FORBIDDEN
 sensored => FORBIDDEN
 in layout => FORBIDDEN
+150 W => FORBIDDEN
+IRFP250N => FORBIDDEN
+hwdef.dat => FORBIDDEN
+are drafted => FORBIDDEN
+tested to 1.9 A => FORBIDDEN
 runs ArduPilot => FORBIDDEN
 running ArduPilot => FORBIDDEN
 240-ball => FORBIDDEN
