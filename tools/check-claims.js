@@ -135,7 +135,7 @@ async function main() {
       if (rel === 'index.html') {
         const cards = (body.match(/<a class="proj"/g) || []).length;
         if (cards !== slugs.length) fail(rel, `no-JS project list has ${cards} cards, manifest has ${slugs.length}`);
-        if (!/class="bio"[^>]*>[^<]*UBC[^<]*graduating/.test(body)) fail(rel, 'no-JS bio missing');
+        if (!/class="hello"[^>]*>[^<]*circuit boards[^<]*<\/p>/.test(body)) fail(rel, 'no-JS bio missing');
         if (!/class="bio"[\s\S]{0,400}href="resume.html"/.test(body)) fail(rel, 'bio does not link to the résumé');
       }
       if (rel.startsWith('content/')) {
