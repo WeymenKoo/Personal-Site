@@ -8,7 +8,7 @@ date: Rev 1 · 2026
 
 **Measured / not tested:** measured at 30 V and 10 A DC in one phase, sensorless, 3000 rpm unloaded (22 Nov 2026). Not tested: the 12S bus, 10 A RMS, shaft load, the encoder, CAN-FD.
 
-![Render of two boards on brass standoffs, one top side up and one flipped](render-pair.jpg#wide "Top and bottom, rendered in Blender from the KiCad board.")
+![The assembled Rev 1 board at an angle on a dark wooden desk: the three-phase bridge and bulk capacitors on one side, the STM32G431 and JST-GH connectors on the other](hero-rev1.jpg#wide "Rev 1.")
 
 **Does it work?** On the bench, yes: at 30 V and up to 10 A DC in one phase it spins a motor, measures its own current and shuts itself off when it should. It hasn't run on the 12S battery, at full current or under load yet, and the bench found five things Rev 2 has to fix.
 
@@ -16,10 +16,8 @@ date: Rev 1 · 2026
 
 ## Rev 1 | What it is
 
-![The assembled Rev 1 board, top side, on a light background](photo-rev1.jpg "Rev 1, assembled by JLCPCB.")
-
-![Top side render: three half-bridges, bulk capacitors, DRV8323S and STM32G431](cover.jpg "Top: the bridge on one edge, the logic on the other.")
-![Bottom side render: power bus, phase pads and the AS5047P encoder](render-bottom.jpg "Bottom: the encoder sits right under the motor shaft.")
+![Top side render, labelled: phase outputs A, B and C, six 100 V MOSFETs, the DRV8323S gate driver, three 100 µF 100 V bulk capacitors, the LMR36520 buck, the STM32G431 and the TCAN1044 CAN-FD transceiver](render-top-annotated.jpg "Top: the bridge on one edge, the logic on the other.")
+![Bottom side render, labelled: battery pads, the SMCJ51CA TVS, the AS5047P encoder, two CAN ESD diodes and the phase pads](render-bottom-annotated.jpg "Bottom: the encoder sits right under the motor shaft.")
 
 | | |
 |---|---|
