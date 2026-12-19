@@ -12,7 +12,7 @@ date: Rev 1 · 2026
 
 **Does it work?** On the bench, yes: at 30 V and up to 10 A DC in one phase it spins a motor, measures its own current and shuts itself off when it should. It hasn't run on the 12S battery, at full current or under load yet, and the bench found five things Rev 2 has to fix.
 
-**Who did what.** The electrical design, the bench work and the Rev 2 decisions are mine. The firmware and the bench GUI were written by Claude (Anthropic's AI model), which also ran the scripted bench tests; I reviewed its work and set the limits saved to the board.
+**Who did what.** The electrical design, the bench work and the Rev 2 decisions are mine. The firmware and the bench GUI were written by Claude (Anthropic's AI model), which also ran the scripted bench tests and proposed the firmware limits inside caps I set; I reviewed its work and approved each limit.
 
 ## Rev 1 | What it is
 

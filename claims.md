@@ -135,3 +135,33 @@ runs ArduPilot => FORBIDDEN
 running ArduPilot => FORBIDDEN
 240-ball => FORBIDDEN
 ```
+
+## Times and counts
+
+Every duration and run count on the site, in the PDF and in the repos' READMEs, BENCH.md and AI-workflow pages. `check-claims` fails on any time or count that is not listed in the block below.
+
+```numbers
+# phrase                 # label · source
+3 h 37 min               # measured · power board bench, run-folder timestamps, 21–22 Nov 2026
+50 runs                  # measured · power board bench, run folders (10 aborted)
+3 days                   # measured · power board plan to labelled report, workbook and commit dates
+1–2 weeks                # est. · power board, same bench work by hand (Weymen's estimate)
+3 h 55 min               # measured · DC load bench, 21 Nov 2026, 17:22–21:17
+27 logged runs           # measured · DC load bench run folders
+27 runs                  # measured · same
+5 h 14 min               # measured · FOC bench day, 22 Nov 2026, first to last run folder
+56 saved runs            # measured · FOC bench day
+one day                  # measured · FOC bench day (site wording)
+6 calendar days          # measured · FOC firmware, first commit to 0.6.1 (22–28 Sept)
+five days                # measured · FOC, stale temperature reading (mistakes table)
+3 runs                   # measured · FOC flux-linkage fit, PDF
+three weeks              # plan · SoM layout phase as planned
+four days                # est. · SoM layout phase as done, not logged (Weymen, 19 Dec)
+two weeks                # SoM, hand re-routing after the scripted stage
+15 h 43 min              # measured · SoloPix RevA restart to layout done, chat timestamps
+44 h 28 min              # measured · SoloPix RevA restart to order
+70 h 11 min              # measured · SoloPix first KiCad file to order
+10 h 29 min              # measured · SoloPix routing, wall-clock
+1–2 days                 # est. · SoloPix hands-on time (not logged)
+2 runs                   # not a count of tests: SoloPix "layer-2 runs" (copper)
+```
