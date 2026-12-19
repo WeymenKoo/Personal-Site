@@ -156,7 +156,7 @@ one day                  # measured · FOC bench day (site wording)
 five days                # measured · FOC, stale temperature reading (mistakes table)
 3 runs                   # measured · FOC flux-linkage fit, PDF
 three weeks              # plan · SoM layout phase as planned
-four days                # ❓ SoM layout phase as done: measured or estimate? (ask Weymen)
+four days                # est. · SoM layout phase as done, not logged (Weymen, 19 Dec)
 two weeks                # SoM, hand re-routing after the scripted stage
 15 h 43 min              # measured · SoloPix RevA restart to layout done, chat timestamps
 44 h 28 min              # measured · SoloPix RevA restart to order
