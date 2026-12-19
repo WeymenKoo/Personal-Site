@@ -34,7 +34,7 @@ ${fig('el-photo', '04 · DC electronic load', 'A bench instrument I built, then 
   P.push(hero(sec('01', PB, 'Overview'), PB, '2S–4S in · 5 V, 15 A rated · LM5146 buck · 2 × TPS25983 eFuse · 110 × 60 mm, 6 layers', 'pb-photo', {}, `
 ${stats([['5 V 15 A', 'one protected rail, design rating'], ['91–94 %', 'efficiency at 1.9 A, 7.4–22 V in'], ['≈ 1 %', 'protection thresholds vs. design'], ['2025', 'flown, SAE Aero Design Advanced Class']])}
 <div>${kicker('What it is for')}<p>The power board of UBC AeroDesign's 2025 aircraft. It takes the 2S–4S flight battery and feeds nine servos, the receiver, telemetry, camera and the flight controller, which plugs in on top.</p></div>
-<div>${kicker('My role')}<p>Lead designer: requirements, schematic, layout, bring-up and bench characterisation. A clean-sheet redesign after the previous revision did not work.</p></div>`, [
+<div>${kicker('My role')}<p>Lead designer: requirements, schematic, layout and bring-up, a clean-sheet redesign. 2026 bench tests: limits and probing by me; test plan, scripts and plots by Claude (AI).</p></div>`, [
     text(`${kicker('Specifications')}${table([
       ['Input', '2S–4S LiPo, 7–22 V'],
       ['Output', '5 V, 15 A (design rating, from the power budget)'],
@@ -46,7 +46,7 @@ ${stats([['5 V 15 A', 'one protected rail, design rating'], ['91–94 %', 'effic
       ['Board', '110 × 60 mm, 6 layers'],
       ['Tool', 'Altium Designer'],
     ])}`),
-    text(`${kicker('Status')}<p>Built in March 2025 and flown in aircraft 221: one test flight, then SAE Aero Design 2025.</p><p>Characterised on the bench in November 2026 from 0 to 1.9 A (not tested from 2 to 15 A): regulation, start-up, transient response and every protection threshold match the design. The same tests exposed three weaknesses, which are designed out in Rev B (page 6).</p>${kicker('In this section')}${table([['p. 3', 'Design: from plan to architecture'], ['p. 4', 'Layout'], ['p. 5', 'Test results'], ['p. 6', 'In the aircraft']])}`),
+    text(`${kicker('Status')}<p>Built in March 2025 and flown in aircraft 221: one test flight, then SAE Aero Design 2025.</p><p>Characterised on the bench in November 2026 from 0 to 1.9 A (not tested from 2 to 15 A): regulation, start-up, transient response and every protection threshold match the design. The same tests exposed three weaknesses, with fixes planned for Rev B (page 6).</p>${kicker('In this section')}${table([['p. 3', 'Design: from plan to architecture'], ['p. 4', 'Layout'], ['p. 5', 'Test results'], ['p. 6', 'In the aircraft']])}`),
   ]));
 
   P.push(grid(sec('01', PB, 'Design'), 'From a chalkboard to one protected power path', 'Requirements → architecture → settings', [
@@ -62,7 +62,7 @@ ${stats([['5 V 15 A', 'one protected rail, design rating'], ['91–94 %', 'effic
     text(`${kicker('Design decisions')}${table([
       ['Buck', 'LM5146 controller, 2 × AON7534 FETs, 300 kHz, type III loop for a 50 kHz crossover.'],
       ['Inductor', '3.3 µH, saturates at 37 A: above the 17.8 A eFuse limit, so the eFuse always acts first.'],
-      ['Two eFuses', 'One at the battery, one at the 5 V output: a short there is cut off, retried 4 times, then latched.'],
+      ['Two eFuses', 'One at the battery, one at the 5 V output: a short there is cut off, retried, then latched.'],
       ['Sense', '5 mΩ shunt, Kelvin-connected to an INA240.'],
     ])}`),
     text(`${kicker('Protection settings')}${table([
@@ -230,8 +230,8 @@ ${key([
   const EL = 'DC electronic load';
   P.push(hero(sec('04', EL, 'Overview'), EL, 'Rev A · 2 × IRF530 linear stage · STM32F103 · 12-bit DAC, 4.096 V reference · USB-C · two 4-layer boards', 'el-photo', {}, `
 ${stats([['1.93 A', 'maximum current, Rev A'], ['≈ 36 W', 'continuous, no fan (thermal model)'], ['12 µs', 'load-step rise time, ≤ 1.5 % overshoot'], ['±10 mA', 'current readback to 1.9 A']])}
-<div>${kicker('What it is for')}<p>A programmable load for testing power supplies and batteries: set a current over USB and it sinks it, steady or as a square wave. It was the load in the power board's bench tests in section 01.</p></div>
-<div>${kicker('My role')}<p>A personal project: schematic, layout and the characterisation. Rev A is built and tested to its limits; voltage readback does not work. The results are enough to inform a next revision. The project is on hiatus.</p></div>`, [
+<div>${kicker('What it is for')}<p>A programmable load for power supplies and batteries: set a current over USB and it sinks it, steady or as a square wave. It was the load in section 01's bench tests.</p></div>
+<div>${kicker('My role')}<p>Personal project: schematic, layout, test plan, limits, probing. Scripts, analysis and thermal model by Claude (AI). Rev A tested to its limits; voltage readback fails. Findings inform a next revision; on hiatus.</p></div>`, [
     text(`${kicker('Specifications, Rev A')}${table([
       ['Power board', '2 × IRF530, one op-amp current loop per FET, 0.2 Ω source resistors'],
       ['Control board', 'STM32F103, MCP4725 12-bit DAC, REF5040 4.096 V reference'],

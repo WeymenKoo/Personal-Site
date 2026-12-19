@@ -2,7 +2,7 @@
 title: SoloPix
 subtitle: A wristband that hears the music and lights up on the beat.
 team: Individual work
-role: Hardware, firmware, case concept
+role: Hardware decisions, power layout and most of the routing; schematic drafts and firmware by Claude (AI)
 date: RevA · Dec 2026
 layout: gallery
 ---
