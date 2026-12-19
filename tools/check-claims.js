@@ -39,6 +39,21 @@ function rules() {
   });
 }
 
+/* ---------- claims.md numbers: every time and count must be listed there ---------- */
+const TIME = /\b\d+ h \d+ min\b|\b\d+ (?:saved |logged )?runs\b|\b(?:one|two|three|four|five|six|seven|\d+(?:[–-]\d+)?) (?:calendar )?(?:weeks?|days?)\b/gi;
+function numbers() {
+  const md = fs.readFileSync(path.join(ROOT, 'claims.md'), 'utf8');
+  const block = /```numbers\n([\s\S]*?)```/.exec(md);
+  if (!block) throw new Error('claims.md has no ```numbers block');
+  return new Set(block[1].trim().split('\n').map(l => l.split('#')[0].trim().toLowerCase()).filter(Boolean));
+}
+function checkNumbers(where, body, N) {
+  for (const m of body.matchAll(TIME)) {
+    const k = m[0].toLowerCase().replace('-', '–');
+    if (!N.has(k)) fail(where, `time or count "${m[0]}" is not in claims.md's numbers list`);
+  }
+}
+
 function text(html) {
   return html
     .replace(/<script[\s\S]*?<\/script>/gi, ' ')
@@ -69,7 +84,7 @@ const NOT_PEOPLE = new Set(('Claude Anthropic JLCPCB UBC AeroDesign Altium KiCad
   'Flight Controller The A An One Two Three Four Five Six Rev Rev2 Revision Phase Board Boards Power Shadow Spirit Micromouse ' +
   'Hand Python3 PyVISA PySide6 Tkinter Windows Mac Linux USB CAN SPI UART I2C STM32 Cube Orange Holybro Morse December November ' +
   'January February March April May June July August September October Monday Saturday Sunday Arduino Teensy JST ODrive T-Motor ' +
-  'MATLAB Excel XFLR5 FOCLINK Raspberry Pi This That It My Me I We You Our Your Its His Her Their Ubuntu Chrome Playwright').split(' '));
+  'Finish Connector Critical Bundles Placement Routing MATLAB Excel XFLR5 FOCLINK Raspberry Pi This That It My Me I We You Our Your Its His Her Their Ubuntu Chrome Playwright').split(' '));
 
 function checkPeople(where, body) {
   const pats = [
@@ -123,6 +138,7 @@ function get(url) {
 
 async function main() {
   const R = rules();
+  const N = numbers();
   const slugs = JSON.parse(fs.readFileSync(path.join(SITE, 'content', 'manifest.json'), 'utf8')).projects;
   const srv = await startServer(SITE);
   const pages = ['index.html', 'resume.html', 'contact.html', ...slugs.map(s => `content/projects/${s}/index.html`)];
@@ -144,6 +160,7 @@ async function main() {
       }
       const t = text(body);
       checkClaims(rel, t, R);
+      checkNumbers(rel, t, N);
       checkPeople(rel, t);
       checkPrivacy(rel, body);
     }
@@ -154,7 +171,7 @@ async function main() {
   if (fs.existsSync(pdf)) {
     try {
       const t = execFileSync('pdftotext', [pdf, '-'], { encoding: 'utf8' }).replace(/[ \t]+/g, ' ');
-      checkClaims('portfolio.pdf', t, R); checkPeople('portfolio.pdf', t); checkPrivacy('portfolio.pdf', t);
+      checkClaims('portfolio.pdf', t, R); checkNumbers('portfolio.pdf', t, N); checkPeople('portfolio.pdf', t); checkPrivacy('portfolio.pdf', t);
       const info = execFileSync('pdfinfo', [pdf], { encoding: 'utf8' });
       if (/^Author:\s*\S/m.test(info)) fail('portfolio.pdf', 'has an Author field');
       counts.files++;
@@ -166,12 +183,12 @@ async function main() {
   if (i > 0) {
     const dir = path.resolve(process.argv[i + 1]);
     for (const repo of fs.readdirSync(dir)) {
-      for (const f of ['README.md', 'BENCH.md']) {
+      for (const f of ['README.md', 'BENCH.md', 'docs/ai-workflow/README.md']) {
         const p = path.join(dir, repo, f);
         if (!fs.existsSync(p) || repo === path.basename(ROOT)) continue;
         const t = fs.readFileSync(p, 'utf8');
         counts.files++;
-        checkClaims(`${repo}/${f}`, t, R); checkPeople(`${repo}/${f}`, t); checkPrivacy(`${repo}/${f}`, t);
+        checkClaims(`${repo}/${f}`, t, R); checkNumbers(`${repo}/${f}`, t, N); checkPeople(`${repo}/${f}`, t); checkPrivacy(`${repo}/${f}`, t);
       }
     }
   }
