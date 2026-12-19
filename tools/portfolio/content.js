@@ -177,7 +177,7 @@ ${stats([['55 × 40', 'mm, 8 layers'], ['151', 'parts: 60 top, 91 bottom'], ['2 
   P.push(hero(sec('03', FOC, 'Overview'), FOC, 'Designed for 12S, 10 A rms · tested at 30 V, 10 A DC · STM32G431 + DRV8323S · 70 × 70 mm, 6 layers', 'foc-photo', {}, `
 ${stats([['3000 rpm', 'sensorless closed loop, 30 V bench supply'], ['50 / 50', 'sensorless starts reached closed loop'], ['1–2 %', 'phase-current accuracy vs. a floating DMM'], ['+10 °C', 'FET case, 10 min at 5 A, still air']])}
 <div>${kicker('What it is for')}<p>A field-oriented-control drive for one joint of a cat-sized walking robot. Six boards are planned, one per joint, sharing a 12S bus and talking over CAN-FD.</p></div>
-<div>${kicker('My role')}<p>The hardware: schematic, layout, LTspice models, bring-up and the test campaign. Rev 1 is built and tested to 30 V and 10 A DC in one phase. Not tested: the 12S bus, 10 A rms, shaft load, the encoder and CAN-FD.</p></div>`, [
+<div>${kicker('My role')}<p>Schematic, layout, bring-up and testing. Firmware, sims and scripts by Claude (AI), reviewed by me. Built; tested to 30 V and 10 A DC in one phase. Not tested: the 12S bus, 10 A rms, shaft load, the encoder and CAN-FD.</p></div>`, [
     text(`${kicker('Specifications')}${table([
       ['Bus', '12S LiPo (design): 44.4 V nominal, 50.4 V full, 51 V continuous limit'],
       ['Phase current', '10 A rms (design target)'],

@@ -108,7 +108,7 @@ condition) · `derived` (calculated from measurements) · `flown` · `not tested
 |---|---|---|
 | "Boards I laid out, assembled, and debugged myself" | home lede | ❌ FOC and SoM were assembled by JLCPCB; SoM not yet debugged |
 | Graduation | spring 2027 (ceremony week spans late May to early June); résumé "09/2021 – 06/2027" | ✅ |
-| Firmware authorship | PDF "My role" lists "firmware" (DC load) and "firmware bring-up" (FOC); repos say firmware written by Claude | ❌ |
+| Firmware authorship | FOC: firmware, bench GUI, SPICE models and test scripts written by Claude, reviewed by Weymen (article, PDF "My role", repo docs/ai-workflow). DC load PDF role no longer lists firmware | ✅ (19 Dec) |
 
 ## Checker rules
 
