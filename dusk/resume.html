@@ -56,7 +56,7 @@
     <h2>Skills</h2>
     <dl class="skills">
       <div><dt>Bench</dt><dd>Board bring-up · waveform and thermal characterisation · failure-analysis write-ups</dd></div>
-      <div><dt>Design</dt><dd>Power and protection: MOSFET load switches, eFuses, hot-plug · three-phase motor drives with sensorless FOC · 6–8-layer PCB layout · mixed-signal layout</dd></div>
+      <div><dt>Design</dt><dd>Power and protection: MOSFET load switches, eFuses, hot-plug · three-phase inverter hardware for motor drives · 6–8-layer PCB layout · mixed-signal layout</dd></div>
       <div><dt>Tools</dt><dd>KiCad, Altium, LTspice · Rigol oscilloscope · STM32CubeIDE with ST-Link</dd></div>
       <div><dt>Interfaces</dt><dd>CAN, UART, SPI, I2C</dd></div>
       <div><dt>Software</dt><dd>Basic C (embedded) and Python (test scripts)</dd></div>
@@ -140,7 +140,8 @@
       <div class="job-top"><p class="org"><a class="proj-link" href="content/projects/foc-controller/index.html">FOC Motor Controller</a><span class="where"><a class="repo-link" href="https://github.com/WeymenKoo/FOC-Motor-Controller" target="_blank" rel="noopener">GitHub ↗</a></span></p><h3>Designer</h3><span class="when">2026</span></div>
       <ul>
         <li>6-layer KiCad board for a robot leg joint: 12S bus, 10 A RMS design target, STM32G431 + DRV8323S, 14-bit encoder and CAN-FD (not tested yet).</li>
-        <li>Rev 1 bench-characterized at up to 30 V and 10 A DC in one phase with scripted scope and PSU runs: found <b>−10 V on a −7 V gate-driver pin</b> and a <b>280 A short-circuit trip</b> at the driver's power-on defaults, fixed both, and set the Rev 2 list. <b>LTspice predictions checked against scope captures</b>.</li>
+        <li>Rev 1 bench-characterized at up to 30 V and 10 A DC in one phase with scripted scope and PSU runs: found the <b>switch node at −10 V against a −7 V pin rating</b> and a <b>280 A short-circuit trip</b> at the gate driver's power-on defaults, changed both settings, and set the Rev 2 list.</li>
+        <li><b>LTspice compared with scope captures</b>: edge time and current-sense pulse agreed; undershoot did not (−2.5 V simulated, −10 V measured). Firmware, SPICE models and test scripts written with Claude (AI), reviewed by me.</li>
       </ul>
     </article>
 

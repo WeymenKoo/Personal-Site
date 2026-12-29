@@ -12,7 +12,7 @@ date: Rev 1 · 2026
 
 **Does it work?** On the bench, yes: at 30 V and up to 10 A DC in one phase it spins a motor, measures its own current and shuts itself off when it should. It hasn't run on the 12S battery, at full current or under load yet, and the bench found five things Rev 2 has to fix.
 
-**Who did what.** The electrical design, the bench work and the Rev 2 decisions are mine. The firmware and the bench GUI were written by Claude (Anthropic's AI model), which also ran the scripted bench tests and proposed the firmware limits inside caps I set; I reviewed its work and approved each limit.
+**Who did what.** The electrical design, the bench work and the Rev 2 decisions are mine. The firmware and the bench GUI were written by Claude (Anthropic's AI model), which also reviewed the schematic, checked part sizing, ran the scripted bench tests and proposed the firmware limits inside caps I set; I reviewed its work and approved each limit.
 
 ## Rev 1 | What it is
 
@@ -40,7 +40,7 @@ One day on the bench with a 30 V supply, a scope and a small drone motor standin
 <div><b>3000 rpm</b><span>spun with no encoder, unloaded</span></div>
 <div><b>50 / 50</b><span>clean starts without the encoder</span></div>
 <div><b>10 A</b><span>DC, held in one phase at 30 V</span></div>
-<div><b>1–2 %</b><span>current reading, against a meter</span></div>
+<div><b>1–2 %</b><span>current reading, one phase, against a meter</span></div>
 </div>
 
 ![FOCLINK, the bench console, booting up and then showing the dashboard](gui-boot.gif#wide "FOCLINK, the bench console, booting. It only asks; the firmware decides what's allowed.")
@@ -50,9 +50,9 @@ One day on the bench with a 30 V supply, a scope and a small drone motor standin
 <table class="ar-fix">
 <thead><tr><th>What broke</th><th></th><th>Why, and the fix</th></tr></thead>
 <tbody>
-<tr><td>Switching rang a pin to −10 V. It's rated for −7 V.</td><td>→</td><td>The gate driver powers up at its fastest setting. Slowed down, the same edge rings to −0.8 V.</td></tr>
-<tr><td>Short-circuit protection was set to 280 A.</td><td>→</td><td>Another power-on default. Now about 48 A.</td></tr>
-<tr><td>Braking pumped a 12 V supply to 23 V.</td><td>→</td><td>A braking motor is a generator, and the energy has nowhere to go. Firmware backs off now; Rev 2 gets a braking resistor.</td></tr>
+<tr><td>Switching rang a phase to −10 V. The driver pin it feeds is rated for −7 V.</td><td>→</td><td>The gate driver powers up at its fastest setting. Slowed down, the same edge rings to −0.8 V. Phase C is worse: up to −3.5 V.</td></tr>
+<tr><td>Short-circuit protection was set to 280 A.</td><td>→</td><td>Another power-on default. Now about 48 A, scaled from a measured 22 A trip.</td></tr>
+<tr><td>Braking pumped a 12 V supply to 23 V.</td><td>→</td><td>A braking motor is a generator, and the energy has nowhere to go. Firmware backs off now, tested from a 12 V supply only; Rev 2 gets a braking resistor.</td></tr>
 <tr><td>One phase goes blind near full throttle.</td><td>→</td><td>It's measured a moment too late. Firmware rebuilds it from the other two; Rev 2 fixes the routing.</td></tr>
 <tr><td>No emergency stop.</td><td>→</td><td>The bench supply's switch was the E-stop. Rev 2 gets a real one.</td></tr>
 </tbody>
@@ -70,4 +70,4 @@ One day on the bench with a 30 V supply, a scope and a small drone motor standin
 
 Rev 2 takes those five fixes. Before that, Rev 1 still has to see the 12S battery, full current, the encoder and a real load on the shaft, and then six boards talking on one bus.
 
-Every measurement, scope capture and the full Rev 2 list are in the [repository](https://github.com/WeymenKoo/FOC-Motor-Controller#bench-session-22-november-2026).
+Every measurement, scope capture and the full Rev 2 list are in the [repository](https://github.com/WeymenKoo/FOC-Motor-Controller/blob/main/BENCH.md).

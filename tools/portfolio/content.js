@@ -175,9 +175,9 @@ ${stats([['55 × 40', 'mm, 8 layers'], ['151', 'parts: 60 top, 91 bottom'], ['2 
   /* ================= 03 FOC motor controller ================= */
   const FOC = 'FOC motor controller';
   P.push(hero(sec('03', FOC, 'Overview'), FOC, 'Designed for 12S, 10 A rms · tested at 30 V, 10 A DC · STM32G431 + DRV8323S · 70 × 70 mm, 6 layers', 'foc-photo', {}, `
-${stats([['3000 rpm', 'sensorless closed loop, 30 V bench supply'], ['50 / 50', 'sensorless starts reached closed loop'], ['1–2 %', 'phase-current accuracy vs. a floating DMM'], ['+10 °C', 'FET case, 10 min at 5 A, still air']])}
+${stats([['3000 rpm', 'sensorless closed loop, 30 V bench supply'], ['50 / 50', 'sensorless starts reached closed loop'], ['1–2 %', 'phase A current vs. a floating DMM'], ['+10 °C', 'FET case, 10 min at 5 A, still air']])}
 <div>${kicker('What it is for')}<p>A field-oriented-control drive for one joint of a cat-sized walking robot. Six boards are planned, one per joint, sharing a 12S bus and talking over CAN-FD.</p></div>
-<div>${kicker('My role')}<p>Schematic, layout, bring-up and testing. Firmware, sims and scripts by Claude (AI), reviewed by me. Built; tested to 30 V and 10 A DC in one phase. Not tested: the 12S bus, 10 A rms, shaft load, the encoder and CAN-FD.</p></div>`, [
+<div>${kicker('My role')}<p>Schematic, layout, bring-up, testing. Claude (AI) reviewed the schematic and wrote firmware, sims and scripts, which I reviewed. Tested to 30 V, 10 A DC in one phase. Not tested: 12S bus, 10 A rms, shaft load, encoder, CAN-FD.</p></div>`, [
     text(`${kicker('Specifications')}${table([
       ['Bus', '12S LiPo (design): 44.4 V nominal, 50.4 V full, 51 V continuous limit'],
       ['Phase current', '10 A rms (design target)'],
@@ -212,14 +212,14 @@ ${key([
 ])}`, [
     fig('foc-stack', 'Six-layer stack', 'L1, L3, L4 and L6 carry signal and power; L2 and L5 are identical ground planes. Phase and bus current run in outer-layer pours.'),
     text(`${kicker('What the layout taught me')}<ul>
-      <li>At the gate driver's default drive strength the low-side turn-on rang the switch node past the driver's rating. Slowing the edge from 7 ns to 18 ns fixed it; firmware now enforces that setting.</li>
-      <li>Phase C has the largest commutation loop and rings most. Rev 2 gets a lower-inductance shunt return.</li>
+      <li>At the gate driver's default drive strength the low-side turn-on rang the switch node past the driver's rating. Slowing the edge from 7 ns to 18 ns brought phase A from −10 V to −0.8 V; phase C still reaches −3.5 V. Firmware now starts at that setting.</li>
+      <li>Phase C rings most; a larger commutation loop is the likely cause, not yet confirmed. Rev 2 gets a lower-inductance shunt return.</li>
       <li>Phase C's current is sampled second on its ADC, which costs 5 % of usable duty. Rev 2 routes the three so none waits behind another.</li></ul>`),
   ]));
 
   P.push(grid(sec('03', FOC, 'Test and use'), 'Test results, and the board driving a motor', 'KORAD KA3005P 30 V · RIGOL DHO804 · T-Motor MN601-S as the load', [
     scope('foc-edge', 'High-side turn-on at the gate-drive setting the firmware ships with: a 25.5 ns edge with 0.11 V of overshoot on a 30 V bus.'),
-    scope('foc-pwm', 'One 25 kHz period. The sense amplifier settles well inside the low-side window, where the ADC samples; measured current is within 1–2 % of a DMM.'),
+    scope('foc-pwm', 'One 25 kHz period. The sense amplifier settles well inside the low-side window, where the ADC samples; measured current is within 1–2 % of a DMM (phase A).'),
     scope('foc-ripple', 'The motor running closed-loop at 2000 rpm: 67 mV p-p of bus ripple between edges, 58–79 mV from 1000 to 3000 rpm.'),
     scope('foc-bemf', 'Motor identification: the flux constant from the coasting back-EMF agrees within 0.5 % with the value stored in the firmware (KV 282).'),
     fig('foc-bench', 'In use: on the bench', 'Rev 1 driving a T-Motor MN601-S: sensorless speed control to 3000 rpm, 50 of 50 starts, and a current-vector position hold.'),

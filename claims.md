@@ -19,19 +19,19 @@ condition) · `derived` (calculated from measurements) · `flown` · `not tested
 
 | Claim | Value | Label | Source | Status |
 |---|---|---|---|---|
-| Bus | 12S: 44.4 V nominal, 50.4 V full | design | README | ❌ card spec "12S bus", PDF TOC "12S, 10 A rms", repo description "12S" carry no label |
-| Bus, continuous limit | 51 V (SMCJ51CA stand-off) | design | README | ❌ PDF says "56 V max" twice and "the 56 V design point" |
+| Bus | 12S: 44.4 V nominal, 50.4 V full | design | README | ✅ site and PDF, 29 Dec; repo description not re-checked |
+| Bus, continuous limit | 51 V (SMCJ51CA stand-off) | design | README | ✅ 29 Dec |
 | TVS breakdown | ≥ 56.7 V | design (datasheet) | BENCH protection table | source of the PDF's "56 V"; it is not a rating |
-| TVS clamp | up to 82.4 V, above the 65 V abs max of DRV8323 and LMR36520 | design (datasheet) | BENCH | ✅ README/BENCH only |
-| Board absolute max | 65 V (DRV8323, LMR36520) | design (datasheet) | BENCH | ✅ |
+| TVS clamp | up to 82.4 V, above the abs max of the DRV8323 (65 V) and LMR36520 (70 V) | design (datasheet) | BENCH | ✅ README/BENCH only |
+| Board absolute max | 65 V (DRV8323); LMR36520 is 70 V, 65 V recommended | design (datasheet) | BENCH | ✅ |
 | Highest bus tested | 30 V | measured 22 Nov 2026 | README, BENCH | ✅ |
-| Phase current, design | 10 A RMS continuous, 14 A peak | design, not tested | README | ❌ card spec "10 A RMS", PDF TOC "10 A rms", repo description "10 A RMS" unlabelled |
-| Phase current, tested | 10 A DC in one phase (parked rotor) at 30 V | measured 22 Nov 2026 | README, BENCH | ❌ article stat "10 A held per phase at 30 V", card summary, résumé and PDF drop "DC" |
-| Control mode | Sensorless only (open-loop start → flux observer). Designed for the encoder, not proven: don't say sensored | measured | BENCH | ❌ card summary "sensored", repo description "Sensored FOC" |
+| Phase current, design | 10 A RMS continuous, 14 A peak | design, not tested | README | ✅ site and PDF, 29 Dec; repo description not re-checked |
+| Phase current, tested | 10 A DC in one phase (parked rotor) at 30 V | measured 22 Nov 2026 | README, BENCH | ✅ 29 Dec |
+| Control mode | Sensorless only (open-loop start → flux observer). Designed for the encoder, not proven: don't say sensored | measured | BENCH | ✅ site and PDF, 29 Dec; repo description not re-checked |
 | Speed | 3000 rpm, unloaded, sensorless | measured 22 Nov 2026 | BENCH | ✅ |
 | Starts | 50 / 50 reached closed loop, 2.45 s ± 40 ms | measured | BENCH | ✅ |
-| Current sense | within 1–2 % (3 A and 5 A holds) | measured | README, BENCH | ✅ |
-| Low-side ringing | −10 V at default IDRIVE → −0.8 V at 190/380 mA | measured | README, BENCH | ✅ |
+| Current sense | within 1–2 % (phase A, 3 A and 5 A holds) | measured | README, BENCH | ✅ |
+| Low-side ringing | phase A, at the phase pad: −10 V at default IDRIVE → −0.8 V at 190/380 mA; phase C up to −3.5 V at that setting. Not measured at the driver pin at the default | measured | README, BENCH | ✅ |
 | Gate-driver short-circuit trip | ≈ 280 A at default → 0.13 V ≈ 48 A cold, 30 A hot | derived from 22 A measured trip | README, BENCH | ✅ |
 | Firmware OC trip | 9.5 µs after sample, ≤ 50 µs worst case | measured | README, BENCH | ✅ |
 | Heartbeat watchdog | 501 ms (500 ms set) | measured | README, BENCH | ✅ |
@@ -41,23 +41,23 @@ condition) · `derived` (calculated from measurements) · `flown` · `not tested
 | Braking | 12 → 23 V bus at 3 A from 1000 rpm | measured | BENCH | ✅ |
 | Switching edge | 25.5 ns rise, +0.11 V overshoot (PDF scope call-out) | measured, run B4/20261122_172801 | prep/scope.py | ✅ in raw data, not in BENCH |
 | 12S bus, 10 A RMS, shaft load, encoder, CAN-FD | — | not tested | README Status | ✅ "not tested" on article, résumé, PDF (17 Dec) |
-| Revision names | Rev 1 built; next is "Rev 2" | — | README, BENCH | ❌ PDF says "Rev B" |
+| Revision names | Rev 1 built; next is "Rev 2" | — | README, BENCH | ✅ 29 Dec |
 
 ## AeroDesign power board (Rev3, flown board)
 
 | Claim | Value | Label | Source | Status |
 |---|---|---|---|---|
-| Output rating | 5 V, 15 A | design | README, BENCH | ❌ unlabelled: README intro "5 V / 15 A servo rail", article subtitle, card spec, PDF cover/hero, résumé (×2), repo description |
+| Output rating | 5 V, 15 A | design | README, BENCH | ✅ site and PDF, 29 Dec; repo description not re-checked |
 | Highest load tested | 1.9 A (limited by the DC load) | measured Nov 2026 | README, BENCH | ✅ |
 | Input range | 2S–4S, 7–22 V | design | README | ✅ (article's "7–30 V" is the buck sheet's own design input, labelled as such) |
 | UVLO on / off | 5.97–5.995 / 5.53–5.55 V (design 5.97 / 5.48) | measured | README, BENCH | ✅ |
 | OVP off / on | 24.92–24.95 / 23.03–23.05 V (design 24.86 / 22.79) | measured | README, BENCH | ✅ |
 | Efficiency | 94.4 / 93.8 / 92.4 / 91.0 % at 7.4 / 12 / 16.8 / 22 V, 1.9 A | measured | README, BENCH | ✅ |
-| Load step | 1.55 A, 67–172 mV dip | measured | README, BENCH | ❌ PDF says "1.54 A" |
+| Load step | 1.55 A, 67–172 mV dip | measured | README, BENCH | ❌ PDF scope call-out says "1.54 A", its caption 1.55 A |
 | Hot-plug peak | 30.5 V at 16.8 V in | measured | BENCH | ✅ |
 | eFuse limit 17.81 A, 2 ms blanking | — | design, not tested | BENCH "Not tested" | ✅ |
 | 2–15 A regulation, efficiency, ripple; 15 A thermal soak; real LiPo plug-in | — | not tested | BENCH | ✅ |
-| Flown | one test flight, then several flights at SAE Aero Design 2025, Advanced Class, aircraft 221 | flown | Weymen, 16 Dec 2026 | ❌ card alt said "Aircraft 22"; PDF said "whole 2025 season" (fixed) |
+| Flown | one test flight, then several flights at SAE Aero Design 2025, Advanced Class, aircraft 221 | flown | Weymen, 16 Dec 2026 | ✅ 29 Dec |
 | 2025 test record | smoke test and multimeter checks only; the board arrived the day before a test flight | — | Weymen, 16 Dec 2026 | ✅ |
 | Team placing | 6th overall, Advanced Class 2025 | — | Weymen, 16 Dec 2026 | ✅ |
 
@@ -68,24 +68,24 @@ condition) · `derived` (calculated from measurements) · `flown` · `not tested
 | Max current | 1.93 A (2.04 A hot); firmware cap 1.90 A | measured 21 Nov 2026 | README, BENCH | ✅ |
 | Continuous power | ≈ 36 W (band 29–48 W) for Tj ≤ 125 °C, no fan | derived: thermal model fitted to the 10/20/30 W run (~23 min); 36 W itself was not run | BENCH test 7 | ✅ labelled "modelled" / "thermal model" on card, article, résumé, PDF (17 Dec) |
 | Firmware/GUI limits | 35 W peak, ≈ 23 W continuous | design (enforced) | firmware/README | ✅ |
-| Load steps | 11–16 µs (10–90 %), ≤ 1.5 % overshoot, 0.1–1.8 A | measured | README, BENCH | ❌ PDF says "≤ 0.6 %" (true for the 1.7 A step only) |
+| Load steps | 11–16 µs (10–90 %), ≤ 1.5 % overshoot, 0.1–1.8 A | measured | README, BENCH | ✅ PDF table; its call-out "≤ 0.6 %" is for the 1.7 A step only |
 | Readback | ±10 mA to 1.9 A | measured | README | ✅ |
 | Setpoint | ±7 mA calibrated (0–1.83 A), −8 % uncalibrated | measured | README | ✅ |
-| Voltage readback | does not work (P2) | measured | README | ❌ PDF and card omit it |
-| Next revision | none designed; the findings are enough to inform one. Do not cite Rev B targets (10 A, 150 W were never confirmed) | — | Weymen, 16 Dec 2026 | ❌ repo description, PDF, article, résumé (all fixed on the branch) |
-| Rev B parts | "4 × IRFP250N" (résumé) | — | never decided (Weymen, 16 Dec) | ❌ removed |
-| Rev A status | on hiatus; used as a bench tool | — | README | ❌ PDF TOC/role "Built, in use" without the hiatus |
-| CAD tool | Altium | — | README | ❌ repo description says "KiCad" |
+| Voltage readback | does not work (P2) | measured | README | ✅ 29 Dec |
+| Next revision | none designed; the findings are enough to inform one. Do not cite Rev B targets (10 A, 150 W were never confirmed) | — | Weymen, 16 Dec 2026 | ✅ site and PDF, 29 Dec; repo description not re-checked |
+| Rev B parts | "4 × IRFP250N" (résumé) | — | never decided (Weymen, 16 Dec) | ✅ removed |
+| Rev A status | on hiatus; used as a bench tool | — | README | ✅ 29 Dec |
+| CAD tool | Altium | — | README | ❓ repo description not re-checked |
 | Boards | two 4-layer boards | design | Weymen, 16 Dec 2026 | ✅ |
 
 ## Flight controller SoM (Rev A)
 
 | Claim | Value | Label | Source | Status |
 |---|---|---|---|---|
-| State | Rev A ordered Dec 2026, not tested | — | README | ❌ PDF "design complete, not yet built/fabricated" |
-| Firmware | none written; the UBC AeroDesign firmware team will port ArduPilot; Weymen designs the hardware and supports bring-up | — | Weymen, 16 Dec 2026 | ❌ README, article and PDF said hwdef files were drafted (fixed on the branch) |
-| Parts | 151 (60 top, 91 bottom), export 30 Nov 2026 | design | README | ❌ article and PDF say 150 (59 top); article says export "15 Nov" |
-| BGA | TFBGA-265 | design | README | ❌ résumé says "240-ball BGA" |
+| State | Rev A ordered Dec 2026, not tested | — | README | ✅ 29 Dec |
+| Firmware | none written; the UBC AeroDesign firmware team will port ArduPilot; Weymen designs the hardware and supports bring-up | — | Weymen, 16 Dec 2026 | ✅ 29 Dec |
+| Parts | 151 (60 top, 91 bottom), export 30 Nov 2026 | design | README | ✅ 29 Dec |
+| BGA | TFBGA-265 | design | README | ✅ 29 Dec |
 | eFuse limit | 1.1 A | design | README | ✅ |
 | DRC | 0 violations, 30 Nov 2026 | measured (tool) | README | ✅ |
 
@@ -100,15 +100,15 @@ condition) · `derived` (calculated from measurements) · `flown` · `not tested
 
 | Claim | Value | Label | Source | Status |
 |---|---|---|---|---|
-| Output | 5 V, 15 A | design (from the power budget) | avionics-2024 article | ❌ card spec/summary and the schematic caption leave the label off |
+| Output | 5 V, 15 A | design (from the power budget) | avionics-2024 article | ✅ 29 Dec |
 
 ## Site-wide
 
 | Claim | Where | Status |
 |---|---|---|
-| "Boards I laid out, assembled, and debugged myself" | home lede | ❌ FOC and SoM were assembled by JLCPCB; SoM not yet debugged |
+| "Boards I laid out, assembled, and debugged myself" | home lede | ✅ wording removed |
 | Graduation | spring 2027 (ceremony week spans late May to early June); résumé "09/2021 – 06/2027" | ✅ |
-| Firmware authorship | FOC: firmware, bench GUI, SPICE models and test scripts written by Claude, reviewed by Weymen (article, PDF "My role", repo docs/ai-workflow). DC load PDF role no longer lists firmware | ✅ (19 Dec) |
+| Firmware authorship | FOC: firmware, bench GUI, SPICE models and test scripts written by Claude, reviewed by Weymen; Claude also reviewed the schematic and checked part sizing (article, PDF "My role", résumé, repo docs/ai-workflow). DC load PDF role no longer lists firmware | ✅ (19 Dec) |
 
 ## Checker rules
 
