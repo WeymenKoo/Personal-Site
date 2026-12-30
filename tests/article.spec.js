@@ -333,7 +333,8 @@ test.describe('blocks that move', () => {
       title: 'Blocks', status: 'idle', statusLabel: 'Idle', year: '2026', spec: 's', summary: 's',
       cover: { src: 'cover.jpg', alt: 'Cover' }, link: BLOCKS,
     }, ['cover.jpg']);
-    fs.copyFileSync(`${SITE}/content/projects/micromouse/v2-wall-test.mp4`, `${site}/content/projects/blocks/x.mp4`);   // any real clip
+    // one second of black in VP8: Playwright's Chromium (CI) has no H.264, so the site's own clips can't play there
+    fs.writeFileSync(`${site}/content/projects/blocks/x.webm`, Buffer.from('GkXfo59ChoEBQveBAULygQRC84EIQoKEd2VibUKHgQJChYECGFOAZwEAAAAAAAIKEU2bdLpNu4tTq4QVSalmU6yBoU27i1OrhBZUrmtTrIHGTbuMU6uEElTDZ1OsggEMTbuMU6uEHFO7a1OsggH07AEAAAAAAABZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVSalmoCrXsYMPQkBNgIRMYXZmV0GETGF2ZkSJiECPQAAAAAAAFlSua8GuAQAAAAAAADjXgQFzxYgAAAAAAAAAAZyBACK1nIN1bmSIgQCGhVZfVlA4g4EBI+ODhAvrwgDgibCBQLqBJJqBAhJUw2fQc3PNY8CLY8WIAAAAAAAAAAFnyJhFo4dFTkNPREVSRIeLTGF2YyBsaWJ2cHhnyKFFo4hEVVJBVElPTkSHkzAwOjAwOjAxLjAwMDAwMDAwMAAfQ7Z1QI3ngQCjqIEAAICwAgCdASpAACQAAEcIhYWIhYSIAgIABo5PzMeb8VgA/v+rUICjloEAyADRAQABEBAAGAAYWC/0AAiMAACjloEBkADRAQABEBAAGAAYWC/0AAiMAACjloECWADRAQABEBAAGAAYWC/0AAiMAACjloEDIADRAQABEBAAGAAYWC/0AAiMAAAcU7trkbuPs4EAt4r3gQHxggFh8IED', 'base64'));
     fs.writeFileSync(`${site}/content/projects/blocks/article.md`, `---
 title: Blocks
 ---
@@ -342,7 +343,7 @@ Intro.
 
 ## Loop
 
-<figure class="ar-fig wide"><video src="x.mp4" poster="cover.jpg" data-ambient muted loop playsinline preload="metadata" width="1280" height="720" style="width:100%;height:auto"></video><figcaption>A loop.</figcaption></figure>
+<figure class="ar-fig wide"><video src="x.webm" poster="cover.jpg" data-ambient muted loop playsinline preload="metadata" width="1280" height="720" style="width:100%;height:auto"></video><figcaption>A loop.</figcaption></figure>
 
 ## Numbers
 
@@ -371,7 +372,11 @@ Intro.
         await v.scrollIntoViewIfNeeded();
         await page.waitForTimeout(500);
         expect(await v.evaluate(v => v.paused && v.controls)).toBe(true);
-      } else expect(s.controls).toBe(false);
+      } else {
+        await v.scrollIntoViewIfNeeded();
+        await expect.poll(() => v.evaluate(v => !v.paused)).toBe(true);
+        expect(await v.evaluate(v => v.controls)).toBe(false);
+      }
       await ctx.close();
     }
   });
