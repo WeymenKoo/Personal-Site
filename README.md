@@ -22,7 +22,8 @@ the site. See [tools/portfolio/README.md](tools/portfolio/README.md).
 
 ## Editing
 
-Each project is a folder under `dusk/content/projects/` with its images
+Projects with a public GitHub repo are written up in that repo's README; their cards link there.
+The rest have a folder each under `dusk/content/projects/` with images
 and one Markdown file, `article.md`, which is the write-up. Edit that file
 to change the article. `portfolio.pdf` is separate: edit `tools/portfolio/content.js`, then run
 `npm run portfolio`.

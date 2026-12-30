@@ -21,7 +21,7 @@ content/
     entry.json            the card on the homepage
     article.md            the write-up, in Markdown  <- the file you edit
     *.jpg / *.png / *.gif its images
-    index.html            the page that shows article.md (same in every folder, never edited)
+    index.html            the page that shows article.md, or forwards to the repo (never edited)
 design/                 logo sheet + toucan.svg (the favicon)
 ```
 
@@ -30,6 +30,10 @@ There are twelve projects: `fc-som`, `foc-controller`, `vestibular-stimulator`, 
 pre-PCB ones, `protoboard-avionics`, `water-rocket` and `rover` (written with
 `layout: gallery`). The template to
 copy is `content/projects/example`.
+
+Five of them have a public GitHub repo and are kept up to date there: `fc-som`, `foc-controller`,
+`solopix`, `power-board` and `dc-load`. Their cards open the repo, and the repo's README is the write-up.
+Their `article.md` files are the old write-ups, no longer shown. The other seven open their write-up here.
 
 ## Running it locally
 
@@ -101,7 +105,7 @@ them by name in step 3.
 | `strip` | optional row of thumbnails under the spec; `[]` hides it |
 | `tldr` | optional: `{ "src", "alt" }`, a 4:3 photo of the real board for the card; without it the card uses `cover` |
 | `portfolio` | optional: `false` marks a project as site-only (the high-school ones). `portfolio.pdf` itself is written by hand in `tools/portfolio/content.js` |
-| `link` | where "Read →" goes: `"content/projects/<slug>/index.html"` for the write-up in this folder (see "Writing an article"), or any URL; `""` hides the link |
+| `link` | where the card goes: `"https://github.com/WeymenKoo/<repo>"` for a project with a public repo, or `"content/projects/<slug>/index.html"` for the write-up in this folder (see "Writing an article"); `""` hides the link |
 
 The card shows the `tldr` picture
 when there is one, otherwise the `cover`, at 4:3, about 600 px wide. Give it
@@ -119,6 +123,11 @@ images for the article: big images in the cards make scrolling stutter.
 
 Leave `example` out of the list; its folder stays as the template to copy
 from.
+
+**A project with a public repo needs no article.** Set `link` to the repo and run `npm run stamp`: the
+button says "GitHub", and the folder's `index.html` becomes a page that forwards to the repo, so old links
+keep working. To go back to a write-up here, copy `index.html` from `content/projects/example/` and point
+`link` at it again.
 
 ### Writing an article (the "Read →" page)
 

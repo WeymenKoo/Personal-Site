@@ -5,9 +5,7 @@ const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
 const { startServer } = require('./serve');
-const { SITE } = require('./content');
-
-const SLUGS = JSON.parse(fs.readFileSync(path.join(SITE, 'content', 'manifest.json'), 'utf8')).projects;
+const { SITE, PROJECTS, ARTICLES } = require('./content');
 
 test.describe('without JavaScript', () => {
   let server;
@@ -27,17 +25,17 @@ test.describe('without JavaScript', () => {
     await expect(page.locator('.hero-text .hello')).toContainText('If we pass, I\'ll probably wave.');
     await expect(page.locator('.hero-text')).not.toContainText('graduating');
     await expect(page.locator('.hero-text .bio a[href="resume.html"]')).toBeVisible();
-    await expect(page.locator('#projectGrid a.proj')).toHaveCount(SLUGS.length);
-    await expect(page.locator('#projectCount')).toHaveText(String(SLUGS.length).padStart(2, '0'));
-    for (const slug of SLUGS) {
-      await expect(page.locator(`#projectGrid a.proj[href="content/projects/${slug}/index.html"] h3`)).not.toBeEmpty();
+    await expect(page.locator('#projectGrid a.proj')).toHaveCount(PROJECTS.length);
+    await expect(page.locator('#projectCount')).toHaveText(String(PROJECTS.length).padStart(2, '0'));
+    for (const { link } of PROJECTS) {
+      await expect(page.locator(`#projectGrid a.proj[href="${link}"] h3`)).not.toBeEmpty();
     }
     await ctx.close();
   });
 
-  test('every project page shows its title, status and chapters', async ({ browser }) => {
+  test('every write-up shows its title, status and chapters', async ({ browser }) => {
     const { ctx, page } = await noJs(browser);
-    for (const slug of SLUGS) {
+    for (const slug of ARTICLES) {
       await page.goto(server.url + `content/projects/${slug}/index.html`);
       await expect(page.locator('#article .ar-head h1'), slug).not.toBeEmpty();
       await expect(page.locator('#article .ar-head .st'), slug).not.toBeEmpty();
@@ -49,7 +47,7 @@ test.describe('without JavaScript', () => {
 
   test('with JavaScript the page is the same as the saved copy', async ({ page }) => {
     await page.route(/fonts\.(googleapis|gstatic)\.com|cloud\.umami\.is/, r => r.abort());
-    for (const slug of SLUGS) {
+    for (const slug of ARTICLES) {
       const raw = fs.readFileSync(path.join(SITE, 'content', 'projects', slug, 'index.html'), 'utf8');
       const saved = /<main id="article">([\s\S]*)<\/main>/.exec(raw)[1];
       await page.goto(server.url + `content/projects/${slug}/index.html`);

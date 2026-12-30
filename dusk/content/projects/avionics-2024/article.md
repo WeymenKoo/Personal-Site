@@ -420,4 +420,4 @@ But from a student's perspective, we did a pretty good job. We were probably the
 <div class="ugly"><b>The ugly</b><ul><li>Risk mitigation</li><li>FMEA</li><li>Comprehensive system test plan</li><li>Hardware design</li><li>Mechanical integration</li><li>Validate and verify</li></ul></div>
 </div>
 
-The next season's power system started from these lessons: [the 2025 power board](../power-board/index.html).
+The next season's power system started from these lessons: [the 2025 power board](https://github.com/WeymenKoo/AeroDesign-Power-Board).
