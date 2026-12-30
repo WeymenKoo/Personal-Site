@@ -33,10 +33,12 @@
     });
   }
 
-  /* one card. The whole card is the link to the article; the picture is
+  /* one card. The whole card is the link: to the GitHub repo when entry.json
+     gives an https:// link, else to the write-up on this site. The picture is
      the README / PDF one (tldr) when there is one, else the cover. */
   function project(p, dir, i) {
     var pic = p.tldr || p.cover || {};
+    var away = /^https:/.test(p.link || "");
     var kids = [
       el("div", { class: "pic" }, [pic.webp                                   /* WebP where there is one: about half the bytes */
         ? el("picture", {}, [el("source", { type: "image/webp", srcset: dir + pic.webp }), el("img", { src: dir + pic.src, alt: pic.alt || "", loading: i < 2 ? "eager" : "lazy", decoding: "async" })])
@@ -49,10 +51,10 @@
         el("h3", { text: p.title }),
         el("p", { class: "spec", text: p.spec || "" }),
         el("p", { class: "sum", text: p.summary || "" }),
-        p.link ? el("span", { class: "more", text: "Read ▸" }) : null
+        p.link ? el("span", { class: "more", text: /^https:\/\/github\.com\//.test(p.link) ? "GitHub ▸" : "Read ▸" }) : null
       ])
     ];
-    return p.link ? el("a", { class: "proj", href: p.link }, kids) : el("article", { class: "proj" }, kids);
+    return p.link ? el("a", away ? { class: "proj", href: p.link, target: "_blank", rel: "noopener" } : { class: "proj", href: p.link }, kids) : el("article", { class: "proj" }, kids);
   }
 
   /* a broken entry is skipped and logged; the rest still render */

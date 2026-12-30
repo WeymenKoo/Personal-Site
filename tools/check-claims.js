@@ -154,7 +154,11 @@ async function main() {
         if (!/class="hello"[^>]*>[^<]*circuit boards[^<]*<\/p>/.test(body)) fail(rel, 'no-JS bio missing');
         if (!/class="bio"[\s\S]{0,400}href="resume.html"/.test(body)) fail(rel, 'bio does not link to the résumé');
       }
-      if (rel.startsWith('content/')) {
+      const slug = (/^content\/projects\/([^/]+)\//.exec(rel) || [])[1];
+      const link = slug && JSON.parse(fs.readFileSync(path.join(SITE, 'content', 'projects', slug, 'entry.json'), 'utf8')).link;
+      if (/^https:/.test(link || '')) {
+        if (!body.includes(`content="0; url=${link}"`)) fail(rel, `does not forward to ${link}`);
+      } else if (slug) {
         if (!/<h1>[^<]+<\/h1>/.test(body)) fail(rel, 'no-JS page has no title');
         if ((body.match(/<section /g) || []).length < 2) fail(rel, 'no-JS page has no chapters');
       }

@@ -71,4 +71,12 @@ function removeExample(site) {
   writeJSON(manifest, m);
 }
 
-module.exports = { copySite, addEntry, removeExample, SITE };
+/* the published projects, in order. repo: the card opens GitHub and the folder's page forwards there;
+   otherwise the card opens the write-up on this site */
+const PROJECTS = readJSON(path.join(SITE, 'content', 'manifest.json')).projects.map(slug => {
+  const { link } = readJSON(path.join(SITE, 'content', 'projects', slug, 'entry.json'));
+  return { slug, link, repo: /^https:/.test(link) };
+});
+const ARTICLES = PROJECTS.filter(p => !p.repo).map(p => p.slug);
+
+module.exports = { PROJECTS, ARTICLES, copySite, addEntry, removeExample, SITE };

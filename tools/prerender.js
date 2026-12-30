@@ -17,6 +17,23 @@ const START = '<!-- prerendered by tools/prerender.js from article.md: do not ed
 const END = '<!-- /prerendered -->';
 const GSTART = '<!-- prerendered by tools/prerender.js from content/: do not edit -->';
 
+/* entry.json's link leaves the site (a GitHub repo): the project has no write-up here, and its
+   old address forwards to the repo, so links already out there keep working */
+const forward = (title, to) => `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- written by tools/prerender.js from entry.json's "link": do not edit -->
+<title>${esc(title)} — Weymen Koo</title>
+<meta http-equiv="refresh" content="0; url=${esc(to)}">
+<link rel="canonical" href="${esc(to)}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+</head>
+<body><p>Moved to <a href="${esc(to)}">GitHub</a>.</p></body>
+</html>
+`;
+
 /* the scripts that only decorate (sky, sea, quotes, lightbox) stay out of the snapshot */
 const DECOR = /\/assets\/(fx|depths|article)\.js/;
 
@@ -46,6 +63,8 @@ async function render() {
     const slugs = JSON.parse(fs.readFileSync(path.join(SITE, 'content', 'manifest.json'), 'utf8')).projects;
     for (const slug of slugs) {
       const rel = `content/projects/${slug}/index.html`;
+      const entry = JSON.parse(fs.readFileSync(path.join(SITE, 'content', 'projects', slug, 'entry.json'), 'utf8'));
+      if (/^https:/.test(entry.link)) { out[rel] = forward(entry.title, entry.link); continue; }
       await snapshot(page, url + rel, 'articleReady');
       if (await page.locator('#article .ar-head h1', { hasText: 'Nothing to read yet' }).count()) throw new Error(rel + ': article did not build');
       const r = await page.evaluate(() => ({

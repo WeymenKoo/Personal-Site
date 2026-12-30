@@ -20,5 +20,5 @@
     { "src": "thumb-board.jpg", "alt": "Render of the RevA boards", "caption": "RevA" },
     { "src": "thumb-concept.jpg", "alt": "Concept render of the case, lit", "caption": "Case concept" }
   ],
-  "link": "content/projects/solopix/index.html"
+  "link": "https://github.com/WeymenKoo/SoloPix"
 }

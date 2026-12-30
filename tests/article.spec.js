@@ -2,7 +2,7 @@
 const { test, expect } = require('@playwright/test');
 const fs = require('fs');
 const { startServer } = require('./serve');
-const { copySite, addEntry, SITE } = require('./content');
+const { copySite, addEntry, SITE, PROJECTS, ARTICLES } = require('./content');
 
 async function offline(page) {
   await page.route(/fonts\.(googleapis|gstatic)\.com|cloud\.umami\.is/, r => r.abort());
@@ -149,13 +149,13 @@ test.describe('writing an article by following the README', () => {
     expect(fs.existsSync(`${site}/content/projects/untouched/article.md`)).toBe(true);
   });
 
-  test('the page in every project folder is the same file: nothing in it to edit', async () => {
+  test('the page in every write-up folder is the same file: nothing in it to edit', async () => {
     // apart from what tools/prerender.js writes: <title>, the description and the saved article
     const strip = s => s.replace(/<title>[^<]*<\/title>/, '<title>')
       .replace(/<meta name="description" content="[^"]*">/, '<meta name="description">')
       .replace(/(<!-- prerendered by[^>]*-->)[\s\S]*?(<!-- \/prerendered -->)/, '$1$2');
     const shell = strip(fs.readFileSync(`${SITE}/content/projects/example/index.html`, 'utf8'));
-    for (const slug of fs.readdirSync(`${SITE}/content/projects`)) {
+    for (const slug of ['example', ...ARTICLES]) {
       expect(strip(fs.readFileSync(`${SITE}/content/projects/${slug}/index.html`, 'utf8')), slug).toBe(shell);
     }
   });
@@ -323,20 +323,47 @@ test.describe('writing an article by following the README', () => {
   });
 });
 
-/* ================================================================= */
-test.describe('the seven articles, as shipped', () => {
-  let server;
-  const SLUGS = ['fc-som', 'foc-controller', 'vestibular-stimulator', 'solopix', 'power-board', 'avionics-2024', 'kyogre-spirit', 'dc-load', 'micromouse', 'protoboard-avionics', 'water-rocket', 'rover'];
-  const url = slug => `content/projects/${slug}/index.html`;
-  test.beforeAll(async () => { server = await startServer(SITE); });
-  test.afterAll(async () => { await server.close(); });
+/* the README's "Fancier blocks" that move: the ambient loop and the big numbers */
+test.describe('blocks that move', () => {
+  let server, site;
+  const BLOCKS = 'content/projects/blocks/index.html';
+  test.beforeAll(async () => {
+    site = copySite();
+    addEntry(site, 'blocks', {
+      title: 'Blocks', status: 'idle', statusLabel: 'Idle', year: '2026', spec: 's', summary: 's',
+      cover: { src: 'cover.jpg', alt: 'Cover' }, link: BLOCKS,
+    }, ['cover.jpg']);
+    // one second of black in VP8: Playwright's Chromium (CI) has no H.264, so the site's own clips can't play there
+    fs.writeFileSync(`${site}/content/projects/blocks/x.webm`, Buffer.from('GkXfo59ChoEBQveBAULygQRC84EIQoKEd2VibUKHgQJChYECGFOAZwEAAAAAAAIKEU2bdLpNu4tTq4QVSalmU6yBoU27i1OrhBZUrmtTrIHGTbuMU6uEElTDZ1OsggEMTbuMU6uEHFO7a1OsggH07AEAAAAAAABZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVSalmoCrXsYMPQkBNgIRMYXZmV0GETGF2ZkSJiECPQAAAAAAAFlSua8GuAQAAAAAAADjXgQFzxYgAAAAAAAAAAZyBACK1nIN1bmSIgQCGhVZfVlA4g4EBI+ODhAvrwgDgibCBQLqBJJqBAhJUw2fQc3PNY8CLY8WIAAAAAAAAAAFnyJhFo4dFTkNPREVSRIeLTGF2YyBsaWJ2cHhnyKFFo4hEVVJBVElPTkSHkzAwOjAwOjAxLjAwMDAwMDAwMAAfQ7Z1QI3ngQCjqIEAAICwAgCdASpAACQAAEcIhYWIhYSIAgIABo5PzMeb8VgA/v+rUICjloEAyADRAQABEBAAGAAYWC/0AAiMAACjloEBkADRAQABEBAAGAAYWC/0AAiMAACjloECWADRAQABEBAAGAAYWC/0AAiMAACjloEDIADRAQABEBAAGAAYWC/0AAiMAAAcU7trkbuPs4EAt4r3gQHxggFh8IED', 'base64'));
+    fs.writeFileSync(`${site}/content/projects/blocks/article.md`, `---
+title: Blocks
+---
+
+Intro.
+
+## Loop
+
+<figure class="ar-fig wide"><video src="x.webm" poster="cover.jpg" data-ambient muted loop playsinline preload="metadata" width="1280" height="720" style="width:100%;height:auto"></video><figcaption>A loop.</figcaption></figure>
+
+## Numbers
+
+<div class="ar-stats">
+<div><b>3000 rpm</b><span>one</span></div>
+<div><b>50 / 50</b><span>two</span></div>
+<div><b>10 A</b><span>three</span></div>
+<div><b>1–2 %</b><span>four</span></div>
+</div>
+`);
+    server = await startServer(site);
+  });
+  test.afterAll(async () => { await server.close(); fs.rmSync(site, { recursive: true, force: true }); });
 
   /* project rule: respect prefers-reduced-motion. A data-ambient loop autoplays muted; with reduced motion it waits on its poster */
   test('ambient video loops by itself, but not with reduced motion', async ({ browser }) => {
     for (const reducedMotion of ['no-preference', 'reduce']) {
       const ctx = await browser.newContext({ reducedMotion });
       const page = await ctx.newPage();
-      await openArticle(page, server.url + url('solopix'));
+      await openArticle(page, server.url + BLOCKS);
       const v = page.locator('video[data-ambient]');
       await expect(v).toHaveCount(1);
       const s = await v.evaluate(v => ({ muted: v.muted, loop: v.loop, controls: v.controls, autoplay: v.autoplay }));
@@ -345,10 +372,39 @@ test.describe('the seven articles, as shipped', () => {
         await v.scrollIntoViewIfNeeded();
         await page.waitForTimeout(500);
         expect(await v.evaluate(v => v.paused && v.controls)).toBe(true);
-      } else expect(s.controls).toBe(false);
+      } else {
+        await v.scrollIntoViewIfNeeded();
+        await expect.poll(() => v.evaluate(v => !v.paused)).toBe(true);
+        expect(await v.evaluate(v => v.controls)).toBe(false);
+      }
       await ctx.close();
     }
   });
+
+  /* README: <div class="ar-stats">: numbers rise in and count up, and always land on what was written */
+  test('big numbers count up to the written values; with reduced motion they are simply there', async ({ browser }) => {
+    for (const reducedMotion of ['no-preference', 'reduce']) {
+      const ctx = await browser.newContext({ reducedMotion });
+      const page = await ctx.newPage();
+      await openArticle(page, server.url + BLOCKS);
+      const strip = page.locator('.ar-stats');
+      await strip.scrollIntoViewIfNeeded();
+      await expect(strip).toHaveClass(/\bon\b/);
+      await expect(strip.locator('div').last()).toHaveCSS('opacity', '1', { timeout: 3000 });
+      await page.waitForTimeout(reducedMotion === 'reduce' ? 0 : 1200);   // the count-up takes 0.9 s
+      await expect(strip.locator('b')).toHaveText(['3000 rpm', '50 / 50', '10 A', '1–2 %']);
+      await ctx.close();
+    }
+  });
+});
+
+/* ================================================================= */
+test.describe('the seven articles, as shipped', () => {
+  let server;
+  const SLUGS = ['vestibular-stimulator', 'avionics-2024', 'kyogre-spirit', 'micromouse', 'protoboard-avionics', 'water-rocket', 'rover'];
+  const url = slug => `content/projects/${slug}/index.html`;
+  test.beforeAll(async () => { server = await startServer(SITE); });
+  test.afterAll(async () => { await server.close(); });
 
   test('no picture is stored sideways or upside down (no EXIF rotation tag)', () => {
     const { orientation } = require('../tools/sizes');
@@ -402,11 +458,42 @@ test.describe('the seven articles, as shipped', () => {
     await ctx.close();
   });
 
-  test('each card links to its own article', async ({ page }) => {
+  /* a project with a public repo is kept up to date there, so its card opens the repo; the rest open their write-up */
+  const REPOS = {
+    'fc-som': 'AeroDesign-Flight-Controller-SoM', 'foc-controller': 'FOC-Motor-Controller', 'solopix': 'SoloPix',
+    'power-board': 'AeroDesign-Power-Board', 'dc-load': 'DC-Electronic-Load',
+  };
+  test('each card opens its GitHub repo, or its own article when there is no public repo', async ({ page }) => {
+    expect(PROJECTS.filter(p => p.repo).map(p => p.slug).sort()).toEqual(Object.keys(REPOS).sort());
+    expect(ARTICLES).toEqual(SLUGS);
     await offline(page);
     await page.goto(server.url + 'index.html');
     await page.evaluate(() => window.entriesReady);
-    for (const [i, slug] of SLUGS.entries()) await expect(page.locator('a.proj').nth(i)).toHaveAttribute('href', url(slug));
+    for (const [i, { slug, repo }] of PROJECTS.entries()) {
+      const card = page.locator('a.proj').nth(i);
+      await expect(card).toHaveAttribute('href', repo ? `https://github.com/WeymenKoo/${REPOS[slug]}` : url(slug));
+      await expect(card.locator('.more')).toHaveText(repo ? 'GitHub ▸' : 'Read ▸');
+      if (repo) await expect(card).toHaveAttribute('target', '_blank');
+      else await expect(card).not.toHaveAttribute('target');
+    }
+  });
+
+  test('the old address of a project that moved to GitHub forwards there, even without JavaScript', async ({ browser }) => {
+    const ctx = await browser.newContext({ javaScriptEnabled: false });
+    const page = await ctx.newPage();
+    await ctx.route(/^https:\/\/github\.com\//, r => r.fulfill({ contentType: 'text/html', body: 'repo' }));
+    for (const [slug, repo] of Object.entries(REPOS)) {
+      await page.goto(server.url + url(slug)).catch(() => {});   // the forward can cut the first load short
+      await page.waitForURL(`https://github.com/WeymenKoo/${repo}`);
+    }
+    await ctx.close();
+  });
+
+  test('no page still links to a write-up that moved', () => {
+    const pages = ['index.html', 'resume.html', 'contact.html', ...SLUGS.map(url)];
+    for (const f of pages) for (const slug of Object.keys(REPOS)) {
+      expect(fs.readFileSync(`${SITE}/${f}`, 'utf8'), f).not.toMatch(new RegExp(`href="[^"]*${slug}/index\\.html`));
+    }
   });
 
   for (const slug of SLUGS) {
@@ -464,32 +551,5 @@ test.describe('the seven articles, as shipped', () => {
         expect(Math.abs(im.drawn / im.own - 1), `${slug}: ${im.src} squashed`).toBeLessThan(0.02);
       }
     }
-  });
-
-  /* README: <div class="ar-stats">: numbers rise in and count up, and always land on what was written */
-  test('big numbers count up to the written values; with reduced motion they are simply there', async ({ browser }) => {
-    for (const reducedMotion of ['no-preference', 'reduce']) {
-      const ctx = await browser.newContext({ reducedMotion });
-      const page = await ctx.newPage();
-      await openArticle(page, server.url + url('foc-controller'));
-      const strip = page.locator('.ar-stats');
-      await strip.scrollIntoViewIfNeeded();
-      await expect(strip).toHaveClass(/\bon\b/);
-      await expect(strip.locator('div').last()).toHaveCSS('opacity', '1', { timeout: 3000 });
-      await page.waitForTimeout(reducedMotion === 'reduce' ? 0 : 1200);   // the count-up takes 0.9 s
-      await expect(strip.locator('b')).toHaveText(['3000 rpm', '50 / 50', '10 A', '1–2 %']);
-      await ctx.close();
-    }
-  });
-
-  test('power-board: one chapter per stage', async ({ page }) => {
-    await openArticle(page, server.url + url('power-board'));
-    await expect(page.locator('section.ar-ch h2')).toHaveText([
-      'From the chalkboard', 'Power flow', 'Input eFuse and reverse polarity', '5 V, 15 A: LM5146', 'Output eFuse and current sense',
-      'Connectors', 'PCB layout', 'The flight controller (not my design)', "The flight controller didn't fit", 'SAE Aero Design 2025', 'Bench tests',
-    ]);
-    // every schematic sheet after the top one is shown, and the results link goes to SAE
-    await expect(page.locator('img[src^="sch-"]')).toHaveCount(4);
-    await expect(page.locator('a[href*="saeaerodesign.com"]')).toHaveAttribute('target', '_blank');
   });
 });

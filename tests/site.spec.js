@@ -46,16 +46,16 @@ test.describe('as shipped', () => {
     expect((await request.get(server.url + 'portfolio/index.html')).status()).toBe(404);
   });
 
-  test('every card is a link to its write-up, with a visible Read button', async ({ page }) => {
+  test('every card is a link, with a visible button', async ({ page }) => {
     await open(page, server.url);
     const cards = page.locator('a.proj');
     await expect(cards).toHaveCount(TITLES.length);
     for (let i = 0; i < TITLES.length; i++) {
-      await expect(cards.nth(i)).toHaveAttribute('href', /^content\/projects\/[a-z0-9-]+\/index\.html$/);
+      await expect(cards.nth(i)).toHaveAttribute('href', /^(content\/projects\/[a-z0-9-]+\/index\.html|https:\/\/github\.com\/WeymenKoo\/[\w-]+)$/);
       await expect(cards.nth(i).locator('.more')).toBeVisible();
     }
-    await cards.nth(7).locator('.pic img').click();
-    await expect(page).toHaveURL(/content\/projects\/dc-load\/index\.html$/);
+    await cards.nth(8).locator('.pic img').click();
+    await expect(page).toHaveURL(/content\/projects\/micromouse\/index\.html$/);
   });
 
   test('every card picture loads, none falls back to the placeholder', async ({ page }) => {
@@ -177,7 +177,7 @@ test.describe('as shipped', () => {
   });
 
   test('the theme button is on every page, and the pets are gone', async ({ page }) => {
-    for (const url of ['index.html', 'contact.html', 'resume.html', 'content/projects/dc-load/index.html']) {
+    for (const url of ['index.html', 'contact.html', 'resume.html', 'content/projects/micromouse/index.html']) {
       await page.goto(server.url + url);
       await expect(page.locator('.dock #themeBtn')).toBeVisible();
       await expect(page.locator('.dock button')).toHaveCount(1);
@@ -375,7 +375,7 @@ test.describe('as shipped', () => {
     for (const h of await aero.evaluateAll(a => a.map(x => x.getAttribute('href')))) expect(h).toBe('https://ubcaerodesign.com/');
     const links = await page.locator('.job li a').evaluateAll(a => a.map(x => x.getAttribute('href')));
     expect(links.length).toBeGreaterThanOrEqual(4);
-    for (const h of links) expect(fs.existsSync(`${SITE}/${h}`), h).toBe(true);
+    for (const h of links) if (!h.startsWith('https://github.com/WeymenKoo/')) expect(fs.existsSync(`${SITE}/${h}`), h).toBe(true);
     expect(errors).toEqual([]);
   });
 
@@ -612,7 +612,7 @@ test.describe('adding projects by following the README', () => {
     await expect(foc.locator('.more')).toHaveCount(0);                     // link: "" — no button, not a link
     expect(await foc.evaluate(e => e.tagName)).toBe('ARTICLE');
     await expect(aero).toHaveAttribute('href', 'https://github.com/WeymenKoo');
-    await expect(aero.locator('.more')).toHaveText('Read ▸');
+    await expect(aero.locator('.more')).toHaveText('GitHub ▸');
     await expect(aero.locator('img')).toHaveAttribute('src', /photo\.jpg$/);   // tldr wins over cover
   });
 
