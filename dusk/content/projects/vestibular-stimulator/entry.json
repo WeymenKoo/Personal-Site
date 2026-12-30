@@ -1,10 +1,10 @@
 {
   "title": "Vestibular stimulator",
   "status": "wip",
-  "statusLabel": "Ordered",
+  "statusLabel": "Bring-up",
   "year": "2026",
   "spec": "Design: 4 channels · ±5 mA · ±100 V rails · 1 kHz · isolated",
-  "summary": "A four-channel, digitally controlled electrical vestibular stimulator. Rev 1 is a 165 × 138 mm, 6-layer board, ordered in December 2026, with bench tests on dummy loads from January 2027.",
+  "summary": "A four-channel, digitally controlled electrical vestibular stimulator. Rev 1 is a 165 × 138 mm, 6-layer board, in bring-up on electrical dummy loads.",
   "cover": {
     "src": "card.jpg",
     "alt": "Render of the Rev 1 board at an angle on a dark background: the FPGA header on the left, four red and one black safety jack on the right",
