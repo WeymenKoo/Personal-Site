@@ -82,7 +82,7 @@ condition) · `derived` (calculated from measurements) · `flown` · `not tested
 
 | Claim | Value | Label | Source | Status |
 |---|---|---|---|---|
-| State | Rev A ordered Dec 2026, not tested | — | README | ✅ 29 Dec |
+| State | Rev A arrived Dec 2026, in bring-up; no results yet | — | Weymen, 30 Dec 2026 | ✅ 30 Dec |
 | Firmware | none written; the UBC AeroDesign firmware team will port ArduPilot; Weymen designs the hardware and supports bring-up | — | Weymen, 16 Dec 2026 | ✅ 29 Dec |
 | Parts | 151 (60 top, 91 bottom), export 30 Nov 2026 | design | README | ✅ 29 Dec |
 | BGA | TFBGA-265 | design | README | ✅ 29 Dec |
@@ -93,7 +93,7 @@ condition) · `derived` (calculated from measurements) · `flown` · `not tested
 
 | Claim | Value | Label | Source | Status |
 |---|---|---|---|---|
-| State | Rev 1 ordered Dec 2026; dummy-load tests from Jan 2027 | — | article | ✅ |
+| State | Rev 1 arrived Dec 2026, in bring-up on dummy loads; no results yet | — | Weymen, 30 Dec 2026 | ✅ 30 Dec |
 | Output, rate, rails, isolation | ±5 mA ±1 %, ≥ 1 kHz, ±100 V rails, 7.0 mm barrier | design | article spec | ✅ labelled "Design" on card and article (17 Dec) |
 
 ## Shadow power modules (2023–24, other work)

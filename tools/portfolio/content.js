@@ -16,7 +16,7 @@ module.exports = ({ fig, scope, text, table, stats, key, kicker, grid, hero, pag
   <p class="lede">Electrical engineering, UBC (B.A.Sc. 2027). I design, lay out, build and test circuit boards: power electronics, motor control and flight avionics.</p>
   <div class="toc">${table([
     ['01', '<b>AeroDesign power board</b><br>5 V, 15 A design rating. Flown 2025.'],
-    ['02', '<b>Flight controller SoM</b><br>STM32H757, 8 layers. Rev A ordered, not tested.'],
+    ['02', '<b>Flight controller SoM</b><br>STM32H757, 8 layers. Rev A in bring-up.'],
     ['03', '<b>FOC motor controller</b><br>Designed for 12S, 10 A rms. Tested at 30 V, 10 A DC.'],
     ['04', '<b>DC electronic load</b><br>Programmable load, 1.93 A. On hiatus.'],
     ['05', '<b>Other work</b><br>Shadow power distribution, SolidWorks airframe.'],
@@ -142,10 +142,10 @@ ${key([
 
   /* ================= 02 flight controller SoM ================= */
   const SOM = 'Flight controller SoM';
-  P.push(hero(sec('02', SOM, 'Overview'), SOM, 'STM32H757 · 55 × 40 mm · 8 layers · 2 IMUs · 2 barometers · for ArduPilot · Rev A ordered, not tested', 'fc-hero', {}, `
+  P.push(hero(sec('02', SOM, 'Overview'), SOM, 'STM32H757 · 55 × 40 mm · 8 layers · 2 IMUs · 2 barometers · for ArduPilot · Rev A in bring-up, no results yet', 'fc-hero', {}, `
 ${stats([['55 × 40', 'mm, 8 layers'], ['151', 'parts: 60 top, 91 bottom'], ['2 + 2', 'IMUs and barometers on separate buses'], ['140', 'pins to the carrier, two DF17 connectors']])}
 <div>${kicker('What it is for')}<p>A flight computer for UBC AeroDesign, built as a module: processor, sensors, storage and power on one board that plugs into a carrier and a payload board.</p></div>
-<div>${kicker('My role')}<p>Lead hardware designer: architecture, schematic, layout, manufacturing release, and bring-up support for the team's firmware developers. I trained a newer member on the power path. Rev A ordered Dec 2026, not tested; renders shown.</p></div>`, [
+<div>${kicker('My role')}<p>Lead hardware designer: architecture, schematic, layout, manufacturing release, and bring-up support for the team's firmware developers. I trained a newer member on the power path. Rev A in bring-up, no results yet; renders shown.</p></div>`, [
     text(`${kicker('Specifications')}${table([
       ['Processor', 'STM32H757XIH6, Cortex-M7, 400 MHz'],
       ['Firmware', 'ArduPilot, by the team\'s firmware developers (not started)'],

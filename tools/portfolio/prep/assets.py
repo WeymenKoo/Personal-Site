@@ -36,7 +36,7 @@ LIST = {
     'pb-installed': (P / 'power-board/installed-2025.jpg', crop(0, 0.10, 1.0), CELL),
     'pb-bench': (P / 'power-board/bench-setup.jpg', full, CELL),
     # flight controller SoM (renders only: Rev A is not built yet)
-    'fc-hero': (P / 'fc-som/tldr.jpg', full, HERO),   # the site's card picture
+    'fc-hero': (P / 'fc-som/render-angle.jpg', full, HERO),   # the render; the site's card is a photo
     'fc-bottom': (P / 'fc-som/bottom-angle.jpg', crop(0.125, 0, 0.75), CELL),
     'fc-signal': (P / 'fc-som/all-signal-layers.jpg', pad, HERO),
     'fc-stack': (P / 'fc-som/layer-stack.jpg', pad, CELL),
