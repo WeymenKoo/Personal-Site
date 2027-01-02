@@ -82,11 +82,9 @@ async function render() {
     await snapshot(page, url + 'index.html', 'entriesReady');
     const g = await page.evaluate(() => ({
       grid: document.getElementById('projectGrid').innerHTML,
-      count: document.getElementById('projectCount').textContent,
     }));
     let home = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
     home = between(home, GSTART, END, '\n' + g.grid + '\n');
-    home = home.replace(/<span id="projectCount">\d+<\/span>/, `<span id="projectCount">${g.count}</span>`);
     out['index.html'] = home;
   } finally {
     await browser.close();

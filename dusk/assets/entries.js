@@ -25,7 +25,6 @@
     (kids || []).forEach(function (c) { if (c) n.appendChild(c); });
     return n;
   }
-  function pad(n) { return ("0" + n).slice(-2); }
   function getJSON(url) {
     return fetch(url, { cache: "no-cache" }).then(function (r) {
       if (!r.ok) throw new Error(url + " → " + r.status);
@@ -70,7 +69,6 @@
     var grid = document.getElementById("projectGrid");
     if (!cards.length) cards = [el("p", { class: "lede", text: "Nothing here yet." })];
     grid.replaceChildren.apply(grid, cards);
-    document.getElementById("projectCount").textContent = pad(list.filter(Boolean).length);
   }).catch(function (err) {
     console.error("[entries]", err);
     if (location.protocol === "file:") {
