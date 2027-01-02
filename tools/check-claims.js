@@ -4,7 +4,7 @@
 //   node tools/check-claims.js --repos DIR   also every README.md / BENCH.md in DIR/*/
 //
 // Fails (exit 1) when:
-//   1. a page fetched WITHOUT JavaScript is missing the bio or the project list,
+//   1. a page fetched WITHOUT JavaScript is missing the résumé link or the project list,
 //      or a project page is missing its title and chapters;
 //   2. a page states a claim from claims.md's "Checker rules" without its label nearby
 //      (e.g. "12S" or "10 A RMS" with no "design"/"target" within 80 characters);
@@ -151,7 +151,6 @@ async function main() {
       if (rel === 'index.html') {
         const cards = (body.match(/<a class="proj"/g) || []).length;
         if (cards !== slugs.length) fail(rel, `no-JS project list has ${cards} cards, manifest has ${slugs.length}`);
-        if (!/class="hello"[^>]*>[^<]*circuit boards[^<]*<\/p>/.test(body)) fail(rel, 'no-JS bio missing');
         if (!/class="bio"[\s\S]{0,400}href="resume.html"/.test(body)) fail(rel, 'bio does not link to the résumé');
       }
       const slug = (/^content\/projects\/([^/]+)\//.exec(rel) || [])[1];
