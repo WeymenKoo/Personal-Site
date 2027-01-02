@@ -24,9 +24,9 @@ test.describe('without JavaScript', () => {
     await page.goto(server.url);
     await expect(page.locator('.hero-text .hello')).toHaveCount(0);
     await expect(page.locator('.hero-text')).not.toContainText('graduating');
-    await expect(page.locator('.hero-text .bio a[href="resume.html"]')).toBeVisible();
+    await expect(page.locator('nav a.hl[href="resume.html"]')).toBeVisible();
     await expect(page.locator('#projectGrid a.proj')).toHaveCount(PROJECTS.length);
-    await expect(page.locator('#projectCount')).toHaveText(String(PROJECTS.length).padStart(2, '0'));
+    await expect(page.locator('.hero .cue[href="#projects"]')).toBeVisible();
     for (const { link } of PROJECTS) {
       await expect(page.locator(`#projectGrid a.proj[href="${link}"] h3`)).not.toBeEmpty();
     }

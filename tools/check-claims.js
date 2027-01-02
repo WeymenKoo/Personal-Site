@@ -151,7 +151,7 @@ async function main() {
       if (rel === 'index.html') {
         const cards = (body.match(/<a class="proj"/g) || []).length;
         if (cards !== slugs.length) fail(rel, `no-JS project list has ${cards} cards, manifest has ${slugs.length}`);
-        if (!/class="bio"[\s\S]{0,400}href="resume.html"/.test(body)) fail(rel, 'bio does not link to the résumé');
+        if (!/<nav>[\s\S]{0,200}href="resume.html"/.test(body)) fail(rel, 'nav does not link to the résumé');
       }
       const slug = (/^content\/projects\/([^/]+)\//.exec(rel) || [])[1];
       const link = slug && JSON.parse(fs.readFileSync(path.join(SITE, 'content', 'projects', slug, 'entry.json'), 'utf8')).link;

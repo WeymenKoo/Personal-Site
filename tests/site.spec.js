@@ -35,7 +35,10 @@ test.describe('as shipped', () => {
     await expect(page.locator('.hero h1')).toHaveText('Weymen Koo');
     await expect(page.locator('.proj h3')).toHaveText(TITLES);
     await expect(page.locator('.proj .no')).toHaveText(TITLES.map((_, i) => 'A' + (i + 1)));
-    await expect(page.locator('#projectCount')).toHaveText('12');
+    // no count, no hero résumé link: a scroll cue, and the nav's Résumé is the highlighted one
+    await expect(page.locator('#projectCount, .hero .bio')).toHaveCount(0);
+    await expect(page.locator('.hero .cue[href="#projects"]')).toBeVisible();
+    await expect(page.locator('nav a.hl[href="resume.html"]')).toBeVisible();
     // the old tape / record / hour machinery is gone
     for (const gone of ['.tape', '.rec', '.deck', '#side-b', '#records', '.tl']) await expect(page.locator(gone)).toHaveCount(0);
   });
@@ -596,7 +599,6 @@ test.describe('adding projects by following the README', () => {
     await open(page, server.url);
     await expect(page.locator('.proj h3')).toHaveText(['Field-oriented motor controller', 'AeroDesign — the aircraft', 'Micromouse']);
     await expect(page.locator('.proj .no')).toHaveText(['A1', 'A2', 'A3']);
-    await expect(page.locator('#projectCount')).toHaveText('03');
   });
 
   test('every field from the README table renders', async ({ page }) => {
