@@ -19,10 +19,10 @@ test.describe('without JavaScript', () => {
     return { ctx, page };
   }
 
-  test('home: the bio, the résumé link and every project card are in the HTML', async ({ browser }) => {
+  test('home: the résumé link and every project card are in the HTML', async ({ browser }) => {
     const { ctx, page } = await noJs(browser);
     await page.goto(server.url);
-    await expect(page.locator('.hero-text .hello')).toContainText('If we pass, I\'ll probably wave.');
+    await expect(page.locator('.hero-text .hello')).toHaveCount(0);
     await expect(page.locator('.hero-text')).not.toContainText('graduating');
     await expect(page.locator('.hero-text .bio a[href="resume.html"]')).toBeVisible();
     await expect(page.locator('#projectGrid a.proj')).toHaveCount(PROJECTS.length);
